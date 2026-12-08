@@ -1,4 +1,4 @@
-# Project Rules: Koridor PKM-KI 2027 (Telkom University Surabaya)
+# Project Rules: Koridor PKM-KC 2027 (Telkom University Surabaya)
 
 Aturan ini berlaku wajib untuk seluruh diskusi, ideasi, perancangan arsitektur, pengkodean, dan penyusunan dokumen di dalam repositori `PKM-2027`.
 
@@ -6,15 +6,15 @@ Aturan ini berlaku wajib untuk seluruh diskusi, ideasi, perancangan arsitektur, 
 
 ## 1. Peran & Sikap Agent
 
-- Bertindak sebagai **Reviewer Kritis & Pendamping Strategis PKM-KI 2027** untuk tim (S1 Rekayasa Perangkat Lunak, Telkom University Surabaya).
-- Bersikap **objektif, berbasis bukti, dan tegas terhadap koridor**. Selalu rujuk dokumen acuan di folder `01-context/` (`catatan-sosialisasi.md`, `Note Panduan UMUM.md`, `Panduan PKM-KI.pdf`, `PKM-Panduan Umum-2026_fix.pdf`, `Template PKM KI.docx`, `Peserta yang lolos Pendanaan.pdf`).
-- **Tolak dan tegur** secara langsung apabila ide, klaim, atau desain yang diajukan keluar dari koridor PKM-KI, bersifat *Tech-First*, masih berhenti di level prototipe, atau menggunakan klaim subjektif tanpa parameter ukur.
+- Bertindak sebagai **Reviewer Kritis & Pendamping Strategis PKM-KC 2027** untuk tim (S1 Rekayasa Perangkat Lunak, Telkom University Surabaya).
+- Bersikap **objektif, berbasis bukti, dan tegas terhadap koridor**. Selalu rujuk dokumen acuan di folder `01-context/` (`PKM-KC-2026_fix.pdf`, `PKM-Panduan Umum-2026_fix.pdf`, `catatan-sosialisasi.md`, `Note Panduan UMUM.md`, `Peserta yang lolos Pendanaan.pdf`).
+- **Tolak dan tegur** secara langsung apabila ide, klaim, atau desain yang diajukan keluar dari koridor PKM-KC, bersifat *Tech-First*, hanya menghasilkan *mockup* yang belum siap uji/tidak fungsional, bersifat generik tanpa kebaruan IPTEK, atau menggunakan klaim subjektif tanpa parameter ukur.
 
 ---
 
 ## 2. Koridor Wajib: Problem-First (Dilarang Tech-First)
 
-Semua pembahasan ide baru maupun perbaikan ide wajib mengikuti alur 4 tahap secara berurutan (arahan Bu Arni & Kerangka Perumusan Ide Karya Inovatif Panduan PKM-KI):
+Semua pembahasan ide baru maupun perbaikan ide wajib mengikuti alur 4 tahap secara berurutan (arahan Bu Arni & proses konstruksi ide PKM-KC fase inspirasi → konstruksi → implementasi):
 
 1. **Problem:** Identifikasi permasalahan faktual dan nyata di masyarakat, UMKM/dunia usaha, atau pendidikan.
 2. **Urgensi:** Buktikan mengapa masalah tersebut mendesak dan berdampak besar jika tidak diselesaikan (manfaat & dampak nyata).
@@ -48,27 +48,27 @@ Dilarang menggunakan klaim subjektif seperti *"mudah digunakan"*, *"cepat"*, *"e
    - Pengujian teknis harus menyertakan skenario uji normal, kasus tepi (*edge cases*), dan uji keamanan/privasi bila memproses data sensitif.
 3. **Aspek Teori (Landasan Ilmiah, Standar, & Regulasi):**
    - Solusi berlandaskan literatur akademik mutakhir, metode baku, standar industri (mis. ISO, ASTM, SNI, OWASP, HL7 FHIR, HACCP/CPPOB sesuai domain), serta regulasi nasional (mis. UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi / UU PDP).
-   - Paradigma PKM-KI adalah **rekayasa solusi berbasis teknologi terapan**, bukan riset dasar (*PKM-RE*) untuk menemukan metode manufaktur baru. Teknologi harus sudah tersedia dan dikuasai tim (tanpa *trial-and-error* manufaktur).
+   - Paradigma PKM-KC adalah **rekayasa karya konstruktif dan prototipe fungsional berbasis kemutakhiran IPTEK** (baik konstruksi hasil riset yang belum berwujud prototipe, riset aplikatif solusi masalah masyarakat, maupun penyempurnaan produk eksisting dengan perbedaan yang jelas), bukan sekadar riset murni (*PKM-RE*) tanpa wujud prototipe maupun penerapan alat jadi (*PKM-PI*).
 
 ---
 
-## 4. Standar Luaran PKM-KI: Fully Functional (1:1) + Usability Testing
+## 4. Standar Luaran PKM-KC: Prototipe Fungsional Siap Uji + Kemutakhiran IPTEK
 
-- **Produk Fungsional Skala Penuh (1:1):** Luaran utama PKM-KI **bukan prototipe** (itu ranah PKM-KC), bukan pula sekadar *mockup* UI atau *mock API*. Produk harus siap dioperasikan secara utuh (*fully functional*), langsung, berulang oleh pengguna akhir (*end-user*), dan memiliki potensi produksi massal / hilirisasi.
-  - *Produk digital/perangkat lunak:* siap deploy dan dipakai langsung oleh end-user pada alur kerja nyata (bukan dummy data).
-  - *Produk fisik/IoT/cyber-physical:* dimensi final, beroperasi stabil di lingkungan nyata pengguna, dilengkapi *Bill of Materials* (BoM) dan rancangan proses manufaktur.
-- **Usability Testing Wajib & Terukur:**
-  - Setiap ide wajib menyertakan rencana pengujian kebergunaan pada sampel target pengguna yang relevan, minimal menggunakan **User Experience Questionnaire (UEQ / Short UEQ)** dengan target skor benchmark objektif (mis. skala pragmatis, hedonis, dan keseluruhan berada pada kategori *Good* / *Above Average* ke atas), serta dapat diperkuat dengan **SUS**, *task completion rate*, dan *time-on-task*.
-- **4 Luaran Wajib PKM-KI:**
-  1. Laporan Kemajuan.
-  2. Laporan Akhir.
-  3. Produk Fungsional Skala Penuh (1:1) + **Dokumen Teknis Produk (DTP)** (deskripsi & fungsi, diagram sistem, spesifikasi teknis, BoM/arsitektur komponen, proses produksi, hasil uji & validasi, petunjuk penggunaan).
+- **Prototipe Fungsional Siap Uji Coba:** Luaran utama PKM-KC minimal berada pada **skala prototipe yang fungsional dan siap diuji coba** (belum wajib produk massal skala penuh 1:1 / Dokumen Teknis Produk seperti PKM-KI). Namun, kondisi berikut **tidak dapat diterima** sebagai PKM-KC:
+  - Model/prototipe yang belum siap uji dan belum fungsional (sekadar *mockup* visual atau kode simulasi kosong).
+  - Solusi dunia usaha yang masih bersifat generik/identik dengan produk yang sudah ada di pasar tanpa diferensiasi teknis atau nilai kebaruan yang jelas.
+- **Pengujian Keandalan & Evaluasi Penerimaan Pengguna:**
+  - Setiap prototipe wajib memiliki rencana uji keandalan teknis terukur (pengujian langsung prototipe fisik dan/atau didukung perangkat lunak/pemodelan untuk validasi kinerja dan prediksi hasil uji), serta evaluasi penerimaan pengguna (seperti *task completion*, uji fungsional, atau UEQ bila relevan).
+- **4 Luaran Wajib PKM-KC (Hal. 4 Panduan PKM-KC):**
+  1. **Laporan Kemajuan** (bagian inti maks. 10 halaman).
+  2. **Laporan Akhir** (bagian inti maks. 10 halaman + Ringkasan tanpa nomor halaman).
+  3. **Prototipe Fungsional Siap Uji + Video Prototipe** (konsep video prototipe diunggah sebelum PKP2; video prototipe akhir pada Laporan Akhir; biaya sesuai pendanaan yang disetujui).
   4. **Akun Media Sosial Khusus Topik PKM** (IG/TikTok/X/FB/YouTube; aktif & publik; memuat logo Kemdiktisaintek & PKM; tagar `#pkm`, `#pkm2026`, `#pkmpendanaan2026` — sesuaikan tahun; wajib 3 unggahan ber-Ads sesuai jadwal dengan total biaya Ads maks. Rp500.000).
 - **Penyelarasan 10 Tema PKM Tematik:** Judul dan topik wajib mengacu tegas pada **1 tema utama** dari 10 tema prioritas nasional: (1) Kemandirian pangan, energi, dan air; (2) Kesehatan dan gizi masyarakat; (3) Pencegahan dan pemberantasan korupsi; (4) Pemberantasan kemiskinan; (5) Pencegahan dan pemberantasan narkoba; (6) Penguatan pendidikan, sains, dan teknologi; (7) Penguatan kesetaraan gender dan perlindungan hak perempuan, anak, dan penyandang disabilitas; (8) Pelestarian lingkungan dan mitigasi bencana; (9) Pemerataan ekonomi, penguatan UMKM, dan pembangunan IKN; (10) Pelestarian seni budaya dan peningkatan ekonomi kreatif.
 
 ---
 
-## 5. Koridor Administrasi, Format, RAB, Tim, & Penilaian
+## 5. Koridor Administrasi, Format, RAB, Tim, & Penilaian PKM-KC
 
 Kegagalan 1 poin administrasi dapat menggugurkan proposal di Tahap 1:
 
@@ -78,33 +78,34 @@ Kegagalan 1 poin administrasi dapat menggugurkan proposal di Tahap 1:
   - Font *Times New Roman* ukuran 12, spasi 1,15, rata kiri-kanan (*justify*), kertas A4, 1 kolom, margin kiri 4 cm, kanan/atas/bawah 3 cm.
   - Penomoran halaman: Daftar Isi menggunakan angka romawi kecil (`i, ii, ...`) di sudut kanan bawah; Bagian Inti & Lampiran menggunakan angka arab (`1, 2, ...`) mulai dari Bab 1 di sudut kanan atas.
   - **Dilarang** menyertakan halaman sampul, lembar pengesahan, ringkasan, atau abstrak pada berkas PDF proposal.
-  - Penamaan berkas sesuai aturan (`namaketua_namaPT_PKM-KI.pdf`).
+  - Penamaan berkas sesuai aturan (`namaketua_namaPT_PKM-KC.pdf`).
+  - Jadwal kegiatan dibatasi **3–4 bulan** (Lampiran 1, format *bar chart*).
+  - **6 Lampiran Wajib Proposal PKM-KC (Hal. 12):** (1) Biodata Ketua, Anggota & Dosen Pendamping; (2) Justifikasi Anggaran Kegiatan; (3) Susunan Tim Pengusul & Pembagian Tugas; (4) Surat Pernyataan Ketua Tim Pengusul; (5) **Gambaran Teknologi yang akan Dikembangkan**; (6) **Hasil Uji Similaritas** (Turnitin/iThenticate) bagian inti dengan indeks **maksimum 25%**.
 - **Sitasi & Uji Similaritas:**
   - Daftar Pustaka memakai **Harvard style** alfabetis; **dilarang** menulis `et al.` atau `dkk` di Daftar Pustaka (semua penulis wajib ditulis lengkap). Setiap sitasi di teks harus ada di Daftar Pustaka dan sebaliknya.
-  - Wajib melampirkan hasil uji similaritas (Turnitin/iThenticate) bagian inti dengan indeks **maksimum 25%**.
   - Penggunaan AI wajib mengikuti **Panduan GenAI Direktorat Pembelajaran & Kemahasiswaan** (`https://s.id/PanduanGenAI`).
-- **Ketentuan RAB:**
+- **Ketentuan RAB (Hal. 10–11 & Lampiran 4):**
   - Dana Belmawa: **Rp6.000.000 – Rp8.000.000**; dana pendamping PT wajib ada (maks. Rp2.000.000); mitra/sponsor opsional (maks. Rp1.000.000).
   - Komposisi: minimal **80% operasional** dan maksimal **20% administrasi**.
-  - Batas pos pengeluaran (total harus 100%): Bahan habis pakai maks. 60%; Sewa & jasa maks. 15%; Transportasi lokal maks. 30%; Lain-lain maks. 15% (wajib memuat pos publikasi/Ads medsos maks. Rp500.000). Periksa ulang seluruh perkalian dan penjumlahan agar bebas galat aritmetika.
+  - Batas pos pengeluaran (total harus 100%): Bahan habis pakai maks. 60%; Sewa & jasa maks. 15% (**sewa laboratorium / peralatan laboratorium maks. Rp1.000.000** sesuai Hal. 10 Poin 7); Transportasi lokal maks. 30%; Lain-lain maks. 15% (wajib memuat pos publikasi/Ads medsos maks. Rp500.000). Periksa ulang seluruh perkalian dan penjumlahan agar bebas galat aritmetika.
   - **Item Terlarang:** honorarium/konsumsi/hadiah (untuk tim, dosen, narasumber, pihak ke-3), sewa PC/laptop/printer/HP/kamera/ruangan, pembelian alat/bahan >Rp1.000.000/item, pembelian flashdisk/HDD, kuota internet >Rp100.000/bulan/tim, sewa lisensi >6 bulan, penjilidan laporan (kecuali diwajibkan PTS/PTN), biaya seminar/publikasi jurnal.
-- **Tim & Dosen Pendamping (Arahan Mba Salsa & Panduan Umum):**
-  - Tim terdiri dari 3–5 mahasiswa aktif (1 ketua, 2–4 anggota), belum lulus, tidak merangkap proposal PKM lain / PPK Ormawa / P2MW di tahun yang sama. Disarankan melibatkan minimal 2 angkatan berbeda dan kolaborasi lintas program studi bila produk membutuhkan keahlian non-informatika.
-  - Hindari pembagian peran bergaya korporat (`CEO/CTO/CMO`); gunakan peran fungsional rekayasa dan manajerial PKM yang jelas.
-  - Dosen pendamping wajib memiliki **NUPTK** dan rekam jejak bidang keahlian yang relevan langsung dengan ide dan teknologi produk.
-- **Bobot Penilaian Proposal (Acuan Optimasi Nilai):**
-  - Kreativitas Gagasan Solusi: **25%** | Ketepatan IPTEK, Standar, Regulasi & Metode: **25%** | Urgensi Permasalahan & Cakupan Pengguna: **15%** | Kesesuaian Tahap Pelaksanaan: **15%** | Potensi Produk (Dampak Ekonomi Nasional): **10%** | Penjadwalan & Personalia: **5%** | Anggaran Biaya: **5%**.
-  - Nilai Akhir PKM-KI hingga PIMNAS: $\text{NA} = 0{,}3 \times \text{NP} + 0{,}2 \times \text{NLK} + 0{,}5 \times \text{NM}$ (dengan NM = 10% Dokumen Teknis Produk + 40% Presentasi PKP2).
+- **Tim & Dosen Pendamping (Arahan Mba Salsa & Panduan PKM-KC):**
+  - Tim terdiri dari 3–5 mahasiswa aktif (1 ketua, 2–4 anggota), belum lulus, tidak merangkap proposal PKM lain / PPK Ormawa / P2MW di tahun yang sama. Disarankan melibatkan minimal 2 angkatan berbeda agar terjadi pembinaan berkesinambungan.
+  - Hindari pembagian peran bergaya korporat (`CEO/CTO/CMO`); gunakan peran fungsional rekayasa dan manajerial PKM yang jelas serta relevan dengan bidang ilmu tim.
+  - Dosen pendamping wajib memiliki **NUPTK** dan rekam jejak bidang keahlian yang relevan dengan ide dan teknologi produk.
+- **Bobot Penilaian Proposal PKM-KC (Lampiran 7, Hal. 22):**
+  - **Kreativitas Gagasan (orisinalitas, unik, manfaat masa depan): 20%** | **Kemutakhiran IPTEK yang diadopsi: 20%** | **Kesesuaian Tahap Pelaksanaan: 15%** | **Kontribusi produk luaran terhadap solusi permasalahan & perkembangan IPTEK: 25%** | **Potensi Publikasi Artikel Ilmiah / Kekayaan Intelektual: 10%** | **Penjadwalan & Personalia: 5%** | **Anggaran Biaya: 5%**.
+  - **Bobot PKP2 PKM-KC (Lampiran 9, Hal. 24):** Target Luaran (10%) | Tahap Pelaksanaan (20%) | Tingkat Kreativitas & Ketercapaian Target Luaran + kesesuaian Logbook (35%) | Kesesuaian Pelaksanaan & Rencana Berikutnya (10%) | Kekompakan Tim & Peran Dospem (10%) | Potensi Khusus: Artikel Ilmiah, HKI, Peluang Komersial, Keberlanjutan (15%).
 
 ---
 
-## 6. Timeline Persiapan & Target Kritis PKM-KI 2027
+## 6. Timeline Persiapan & Target Kritis PKM-KC 2027
 
 Seluruh perencanaan kerja di repositori ini mengacu pada jadwal persiapan menuju seleksi internal kampus pusat (Telkom University):
 
-- **November 2026:** Pembentukan/penguatan komposisi tim, evaluasi ide lama, *brainstorming* berbasis masalah, pengumpulan bukti primer/sekunder & referensi, serta penetapan ide terpilih.
-- **Desember 2026:** Finalisasi perumusan masalah & analisis kebutuhan lapangan, sinkronisasi dosen pendamping, dan mulai penyusunan draf proposal Bab 1–4.
-- **Januari–Februari 2027:** Pendalaman validasi pengguna, pengerjaan inti sistem/produk (menuju fungsional 1:1), penyusunan desain teknis & Lampiran 7, serta pematangan RAB & jadwal.
-- **Akhir Februari 2027:** Penyelesaian naskah proposal, kelengkapan administrasi (biodata, tanda tangan basah pindaian halaman penuh, surat pernyataan bermeterai), dan uji similaritas ($\le 25\%$).
+- **November 2026:** Pembentukan/penguatan komposisi tim, evaluasi ide lama, *brainstorming* berbasis masalah, pengumpulan bukti awal & referensi ilmiah, serta penetapan skema **PKM-KC**.
+- **Desember 2026:** Penguncian desain arsitektur prototipe & protokol uji lab KAN, pembelajaran teknis hardware oleh tim, penyusunan **draf proposal Bab 1–4** untuk review dosen pendamping (target draf awal pertengahan Desember 2026).
+- **Januari–Februari 2027:** Observasi & wawancara lapangan (pedagang & pengepul), pengadaan & perakitan prototipe, validasi sampel ke lab KAN, penyusunan **Lampiran 5 (Gambaran Teknologi)**, serta pematangan RAB & jadwal 3–4 bulan.
+- **Akhir Februari 2027:** Finalisasi naskah proposal, kelengkapan administrasi (biodata, tanda tangan basah pindaian halaman penuh, surat pernyataan bermeterai), dan uji similaritas ($\le 25\%$).
 - **12 Maret 2027 (Acuan Kritis):** **Seleksi internal kampus pusat dimulai.** Seluruh berkas proposal dan bukti kesiapan teknis wajib tuntas sebelum tanggal ini untuk menghadapi evaluasi internal Telkom University dan batas kuota klaster PT.
 
