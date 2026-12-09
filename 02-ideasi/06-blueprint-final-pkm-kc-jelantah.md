@@ -1,7 +1,7 @@
-# Blueprint Final PKM-KC 2027: Prototipe Probe Cerdas 3-in-1 Deteksi Kelayakan Minyak Goreng & Jelantah
+# Blueprint Final PKM-KC 2027: Prototipe Probe Cerdas 3-in-1 Deteksi Kelayakan Minyak Goreng UMKM
 
-**Dokumen Acuan:** [PKM-KC-2026_fix.pdf](file:///d:/Project/PKM-2027/01-context/PKM-KC-2026_fix.pdf) | [GEMINI.md](file:///d:/Project/PKM-2027/GEMINI.md)  
-**Status Keputusan:** **FINAL PKM-KC** — Tanpa Corong *Pre-Filter*; Fokus **1 Tongkat Celup 3-in-1 (mirip *Testo 270*)** + **Edge-ML Offline (`ESP32`)** + **1 Aplikasi Pendamping Ringan**  
+**Dokumen Acuan:** [PKM-KC-2026_fix.pdf](file:///d:/Project/PKM-2027/01-context/PKM-KC-2026_fix.pdf) | [GEMINI.md](file:///d:/Project/PKM-2027/GEMINI.md) | **Draf Proposal v1:** [draft-proposal-pkm-kc-2027-v1.md](file:///d:/Project/PKM-2027/03-proposal/draft-proposal-pkm-kc-2027-v1.md)  
+**Status Keputusan:** **FINAL PKM-KC — Opsi 2 Dipilih Tim (Tema 2: Kesehatan dan Gizi Masyarakat)** — Tanpa Corong *Pre-Filter*; Fokus **1 Tongkat Celup 3-in-1 (mirip *Testo 270*)** + **Edge-ML Offline (`ESP32`)** + **1 Aplikasi Pendamping Ringan**  
 **Komposisi Tim:** Full Mahasiswa S1 Rekayasa Perangkat Lunak (Telkom University Surabaya)  
 **Target Terdekat:** Draf Proposal Review Minggu Depan (Pertengahan Desember 2026) → Seleksi Internal Kampus (**12 Maret 2027**)
 
@@ -32,15 +32,15 @@
 | **Integrasi Hilir** | Tidak ada (stand-alone) | Tidak ada | **Aplikasi Pendamping (BLE/Wi-Fi)** untuk log & penjadwalan setor jelantah ke pengepul biodiesel |
 | **Biaya Produksi** | Rp16.000.000 – Rp19.000.000 | ±Rp150.000 – Rp250.000 (belum tahan panas) | **±Rp410.000/unit** (ujung *Stainless Steel 316* + PTFE + *Epoxy >120°C*) |
 
-### D. 3 Opsi Draf Judul Baku PKM-KC (Sesuai Panduan Hal. 8)
+### D. Judul Final Terpilih & Alternatif Baku PKM-KC (Sesuai Voting Tim Opsi 2)
 *Aturan wajib: ≤ 20 kata, HURUF KAPITAL, Bahasa Indonesia baku, tanpa singkatan/akronim tidak baku, menonjolkan kegiatan & hasil utama.*
 
-1. **Opsi 1 *(Recommended — Tema 8: Pelestarian Lingkungan / Hulu–Hilir Biodiesel, 17 kata)*:**  
-   `PROTOTIPE ALAT DETEKSI DEGRADASI MINYAK GORENG BERBASIS FUSI MULTISENSOR DAN PEMBELAJARAN MESIN TEPI UNTUK RANTAI PASOK BIODIESEL`
-2. **Opsi 2 *(Alternatif Fokus Terkalibrasi — Tema 8, 17 kata)*:**  
-   `PROTOTIPE ALAT UJI KELAYAKAN MINYAK GORENG BERBASIS FUSI SENSOR DIELEKTRIK OPTIK TERKALIBRASI UNTUK PENYALURAN BIODIESEL`
-3. **Opsi 3 *(Jika Responsi Memilih Tema 2: Kesehatan & Gizi Masyarakat, 18 kata)*:**  
+1. **Judul Terpilih *(Voting Tim Opsi 2 — Tema 2: Kesehatan & Gizi Masyarakat, 18 kata)*:**  
+   `PROTOTIPE ALAT UJI KELAYAKAN MINYAK GORENG BERBASIS FUSI MULTISENSOR DAN PEMBELAJARAN MESIN TEPI UNTUK KEAMANAN PANGAN USAHA MIKRO`
+2. **Alternatif Tema 2 (18 kata):**  
    `RANCANG BANGUN PROTOTIPE UJI KELAYAKAN MINYAK GORENG BERBASIS SENSOR DIELEKTRIK OPTIK DAN SUHU UNTUK KEAMANAN PANGAN USAHA MIKRO`
+3. **Arsip Opsi Hulu–Hilir Biodiesel *(Tidak Dipilih)*:**  
+   `PROTOTIPE ALAT DETEKSI DEGRADASI MINYAK GORENG BERBASIS FUSI MULTISENSOR DAN PEMBELAJARAN MESIN TEPI UNTUK RANTAI PASOK BIODIESEL`
 
 ---
 
