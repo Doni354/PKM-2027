@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bedah Proposal Per Paragraf — PKM-KC 2027</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f9;
+      --border: #d8e0ea;
+      --text: #16202a;
+      --muted: #526273;
+      --accent: #0f766e;
+      --accent-soft: #e6f6f4;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --mark: #fef08a;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .top-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.35rem 0.72rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--surface-soft); }
+    .btn[aria-pressed="true"] {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.1rem 1rem 3rem;
+    }
+
+    .intro-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-banner p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .title-box {
+      margin-top: 0.65rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .filter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover { color: var(--text); background: var(--surface-soft); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .cards {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    article.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    article.card.is-done {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .badge-loc { background: var(--blue-soft); color: var(--blue); }
+    .badge-score { background: var(--amber-soft); color: var(--amber); }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .done-toggle input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    article.card h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.04rem;
+      line-height: 1.35;
+    }
+
+    .gist {
+      margin: 0 0 0.65rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--accent-soft);
+      border-radius: 9px;
+      font-size: 0.95rem;
+    }
+
+    .gist strong { color: var(--accent); }
+
+    .points {
+      margin: 0 0 0.7rem;
+      padding-left: 1.2rem;
+      font-size: 0.91rem;
+      color: #273444;
+    }
+
+    .points li + li { margin-top: 0.24rem; }
+
+    details {
+      border-top: 1px dashed var(--border);
+      padding-top: 0.55rem;
+      margin-top: 0.35rem;
+    }
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+      padding: 0.2rem 0;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::before {
+      content: "▸";
+      display: inline-block;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease;
+    }
+
+    details[open] > summary::before {
+      transform: rotate(90deg);
+    }
+
+    .detail-body {
+      margin-top: 0.55rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .raw-text {
+      margin: 0;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-soft);
+      border-radius: 8px;
+      font-size: 0.89rem;
+      color: #1f2937;
+    }
+
+    mark {
+      background: var(--mark);
+      padding: 0.05em 0.2em;
+      border-radius: 3px;
+    }
+
+    .qa-box {
+      padding: 0.65rem 0.85rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .qa-box strong { color: #92400e; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar { padding: 0.55rem 0.75rem; }
+      article.card { padding: 0.85rem 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-inner">
+      <div class="brand">
+        <h1>Bedah Proposal PKM-KC (Per Paragraf)</h1>
+        <span class="progress-pill" id="progress-pill">Sudah Paham: 0 / 0</span>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn" id="toggle-all-btn" aria-pressed="false">Buka Semua Teks Asli</button>
+        <button type="button" class="btn" id="reset-btn">Reset Ceklis</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-banner" aria-label="Ringkasan Dokumen">
+      <strong>Cara Pakai Cepat (Anti-Burnout):</strong>
+      <p>Kamu cukup baca kotak hijau <strong>"Intinya"</strong> dan <strong>3 poin angka</strong> di tiap kartu untuk langsung paham seluruh isi proposal. Klik <em>"Lihat Teks Asli &amp; Cara Jawab Juri"</em> hanya di bagian yang mau kamu perdalam.</p>
+      <div class="title-box">Judul Usulan (Tema 2 — Kesehatan &amp; Gizi Masyarakat): PROTOTIPE ALAT UJI KELAYAKAN MINYAK GORENG BERBASIS FUSI MULTISENSOR DAN PEMBELAJARAN MESIN TEPI UNTUK KEAMANAN PANGAN USAHA MIKRO</div>
+    </section>
+
+    <nav class="filter-nav" aria-label="Filter Bab Proposal">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua Bagian</button>
+      <button type="button" class="filter-btn" data-filter="bab1" aria-pressed="false">Bab 1</button>
+      <button type="button" class="filter-btn" data-filter="bab2" aria-pressed="false">Bab 2</button>
+      <button type="button" class="filter-btn" data-filter="bab3" aria-pressed="false">Bab 3</button>
+      <button type="button" class="filter-btn" data-filter="bab4" aria-pressed="false">Bab 4 (RAB &amp; Jadwal)</button>
+      <button type="button" class="filter-btn" data-filter="lampiran" aria-pressed="false">Lampiran 1–6</button>
+    </nav>
+
+    <section class="cards" id="cards-container" aria-label="Daftar Paragraf Proposal"></section>
+  </main>
+
+  <script>
+    const ITEMS = [
+      {
+        id: "b1-p1",
+        bab: "bab1",
+        loc: "Bab 1 • Paragraf 1",
+        score: "Urgensi Kesehatan (Tema 2)",
+        title: "Bahaya Kimia dari Minyak Goreng yang Dipakai Berulang",
+        gist: "Pedagang gorengan sering memakai minyak berulang-ulang sampai gelap demi hemat biaya, padahal secara kimia minyak itu berubah jadi racun pemicu kanker dan penyakit jantung.",
+        points: [
+          "Suhu goreng > 180°C memicu 3 reaksi rusak: oksidasi, hidrolisis, dan polimerisasi.",
+          "Muncul 3 zat berbahaya: FFA (asam lemak bebas), peroksida, dan TPM (senyawa polar total).",
+          "Dasar jurnal kuat: Ganesan, Sukalingam and Xu (2019)."
+        ],
+        raw: "Keamanan pangan pada jajanan berbasis penggorengan celup (deep-frying) masih menjadi persoalan kesehatan masyarakat yang serius di Indonesia. Pelaku usaha mikro kuliner seperti pedagang gorengan kaki lima, ayam goreng tepi jalan, dan katering skala mikro kerap menggunakan minyak goreng secara berulang hingga berwarna gelap pekat demi menekan biaya operasional harian. <mark>Pada suhu penggorengan tinggi di atas 180°C</mark>, trigliserida minyak mengalami reaksi oksidasi, hidrolisis, dan polimerisasi termal yang menghasilkan asam lemak bebas (FFA), senyawa peroksida, serta gugus senyawa polar total (TPM) (Ganesan, Sukalingam and Xu, 2019). Konsumsi pangan yang digoreng menggunakan minyak terdegradasi berulang memicu <mark>stres oksidatif, gangguan profil lipid kardiovaskular, serta paparan senyawa sitotoksik dan karsinogenik</mark>.",
+        qa: "Masalah utamanya bukan cuma minyak kelihatan hitam, Bu/Pak, tapi di suhu >180°C terbentuk senyawa polar TPM yang terbukti di jurnal kesehatan memicu kanker dan penyakit jantung."
+      },
+      {
+        id: "b1-p2",
+        bab: "bab1",
+        loc: "Bab 1 • Paragraf 2",
+        score: "Regulasi SNI & Celah Lapangan",
+        title: "Aturan SNI 7709:2019 vs Cara Tebak-Tebakan Pedagang",
+        gist: "Indonesia punya batas mutu minyak (SNI 7709:2019), tapi di lapangan pedagang cuma menebak pakai mata sehingga sering salah nilai minyak bumbu gelap atau malah menjernihkannya secara keliru.",
+        points: [
+          "Batas SNI 7709:2019: FFA maks. 0,3%, Peroksida maks. 10 mek O2/kg, Air maks. 0,1%.",
+          "Batas internasional TPM: ditolak jika >= 24%–25% (Segatin et al., 2020).",
+          "Penjernihan/pemucatan sederhana cuma memperbaiki warna, TIDAK membuang racun polar TPM."
+        ],
+        raw: "Secara regulatif, mutu minyak goreng sawit di Indonesia diatur dalam <mark>Standar Nasional Indonesia (SNI) 7709:2019</mark> dengan batas maksimum kadar asam lemak bebas sebesar <mark>0,3%</mark>, bilangan peroksida maksimum <mark>10 mek O2/kg</mark>, serta kadar air dan bahan menguap maksimum 0,1% (Badan Standardisasi Nasional, 2019). Sementara itu, ambang batas penolakan internasional untuk keamanan minyak goreng ditetapkan pada nilai <mark>TPM >= 24%–25%</mark> (Šegatin, Žontar and Ulrih, 2020). Di lapangan, pelaku usaha mikro tidak memiliki alat uji cepat yang terjangkau sehingga penentuan kelayakan minyak masih bergantung pada pengamatan visual subjektif, padahal minyak baru yang dipakai menggoreng bahan berbumbu gelap dapat tampak keruh meskipun secara kimiawi masih layak, sedangkan penjernihan visual memakai adsorben hanya memperbaiki warna tanpa menghilangkan senyawa polar berbahaya.",
+        qa: "Pedagang tidak punya alat ukur murah, jadi cuma mengira-ngira dari warna. Padahal minyak ayam bumbu baru bisa terlihat keruh walau masih sehat, sementara jelantah yang dijernihkan tampak bening tapi racun TPM-nya tetap tinggi."
+      },
+      {
+        id: "b1-p3",
+        bab: "bab1",
+        loc: "Bab 1 • Paragraf 3",
+        score: "Pembanding Produk Eksisting",
+        title: "Kenapa Alat Pabrik (testo 270) & Alat Jurnal Warna Belum Cukup?",
+        gist: "Alat standar pabrik (testo 270) terlalu mahal (Rp16–19 juta) buat UMKM, sedangkan alat murah dari penelitian lain cuma pakai sensor cahaya yang gampang tertipu bumbu gelap.",
+        points: [
+          "testo 270 (Testo SE & Co. KGaA): akurasi ±2,0% TPM (40–190°C), harga Rp16–19 juta.",
+          "Prototipe murah LED–LDR sebelumnya (Thye et al., 2026) cuma pakai sensor optik tunggal.",
+          "Panduan PKM-KC Hal. 9 mewajibkan menyebut nama pembuat produk pembanding."
+        ],
+        raw: "Di pasar komersial telah tersedia alat ukur kelayakan minyak goreng portabel standar industri, yaitu <mark>testo 270 yang diproduksi oleh Testo SE & Co. KGaA</mark>. Alat tersebut mengukur persentase TPM pada rentang 0,0%–40,0% dengan akurasi ±2,0% TPM pada suhu kerja 40–190°C berbasis sensor kapasitif dielektrik (Testo SE & Co. KGaA, 2024), namun berharga <mark>Rp16.000.000 hingga Rp19.000.000 per unit</mark> sehingga tidak terjangkau oleh usaha mikro. Di sisi lain, penelitian prototipe ekonomis terdahulu umumnya hanya mengandalkan sensor optik tunggal berbasis LED dan fotodetektor (Thye et al., 2026), yang rentan mengalami kesalahan klasifikasi ketika menguji minyak berbumbu gelap maupun minyak yang terkontaminasi tetesan air.",
+        qa: "Alat standarnya memang sudah ada yaitu testo 270 Jerman, tapi harganya belasan juta. Kalau alat murah di jurnal sebelumnya cuma pakai sensor warna, gampang tertipu kalau minyaknya kena bumbu gelap."
+      },
+      {
+        id: "b1-p4",
+        bab: "bab1",
+        loc: "Bab 1 • Paragraf 4",
+        score: "Kreativitas 20% + IPTEK 20%",
+        title: "Solusi & Kebaruan Alat Kita (Panggung Utama Anak RPL!)",
+        gist: "Kita bikin tongkat celup 3-in-1 mirip testo 270 seharga ±Rp410 ribu/unit yang menggabungkan 3 sensor sekaligus + AI offline (Edge-ML) di ESP32 untuk membedakan 4 kondisi minyak.",
+        points: [
+          "3 Sensor dalam 1 Ujung: Dielektrik (SS316–PTFE + TLC555), Optik (LED–fotodioda cor epoksi >120°C), Suhu (DS18B20).",
+          "Diproses offline oleh Edge Machine Learning di dalam chip ESP32.",
+          "Keluaran 4 kelas: Layak (termasuk bumbu gelap sehat), Waspada, Jelantah, Anomali Air."
+        ],
+        raw: "Gagasan PKM-KC ini merupakan <mark>pengembangan dan penyempurnaan prototipe</mark> alat uji kelayakan minyak goreng yang memadukan kepraktisan tongkat celup ala testo 270 dengan biaya komponen ekonomis (<mark>±Rp410.000 per unit</mark>) serta kecerdasan perangkat lunak (<mark>edge machine learning</mark>). Kebaruan utama karya ini terletak pada fusi tiga sensor dalam satu ujung celup tahan panas 3-in-1—elektroda koaksial stainless steel 316 berpenyekat PTFE untuk pembacaan dielektrik berbasis osilator TLC555, celah optik LED–fotodioda bersegel epoksi tahan panas (>120°C), dan sensor suhu kedap air DS18B20—yang diproses secara luring (offline) oleh mikrokontroler ESP32.",
+        qa: "Kebaruan kami bukan sekadar bikin sensor murah, tapi menggabungkan 3 sinyal fisik dan melatih Edge-ML di ESP32 agar tetap akurat membedakan minyak bumbu gelap yang sehat vs jelantah vs oplosan air."
+      },
+      {
+        id: "b1-p5",
+        bab: "bab1",
+        loc: "Bab 1 • Paragraf 5",
+        score: "Posisi Hukum + Potensi HKI 10%",
+        title: "Posisi Skrining Cepat, Manfaat ke UMKM, & Target Luaran",
+        gist: "Alat kita diposisikan sebagai skrining cepat (bukan pengganti BPOM/lab), membantu pedagang tidak salah buang minyak bumbu yang masih layak, dan menargetkan artikel ilmiah + HKI.",
+        points: [
+          "Posisi hukum: alat skrining cepat lapangan (early-warning), bukan penerbit sertifikat lab.",
+          "Manfaat ke pedagang: hemat minyak (cegah salah buang) + catatan riwayat uji di aplikasi.",
+          "Potensi HKI (bobot 10%): Artikel Ilmiah, Hak Cipta kode/model, & Paten Sederhana ujung 3-in-1."
+        ],
+        raw: "Alat ini diposisikan sebagai perangkat <mark>skrining cepat lapangan</mark> dan bukan pengganti sertifikasi resmi laboratorium pangan. Bagi pelaku usaha mikro kuliner, manfaat langsungnya adalah <mark>mencegah pembuangan dini minyak berbumbu yang masih layak</mark>, menjaga mutu gorengan, serta menyediakan riwayat uji digital melalui aplikasi pendamping ringan dan rekomendasi penyaluran aman saat minyak telah rusak. Program ini ditargetkan menuntaskan fase konstruksi hingga implementasi uji coba terbatas berupa prototipe fungsional siap uji, video prototipe, akun media sosial edukasi, serta potensi artikel ilmiah dan Hak Kekayaan Intelektual.",
+        qa: "Alat kami skrining cepat di gerobak, bukan pengganti uji lab resmi. Justru untungnya buat pedagang, mereka tidak rugi membuang minyak bumbu gelap yang sebenarnya masih layak pakai."
+      },
+      {
+        id: "b2-1",
+        bab: "bab2",
+        loc: "Bab 2 • Sub-bab 2.1",
+        score: "Landasan Teori Kimia",
+        title: "Reaksi Kimia Saat Minyak Dipanaskan Berulang",
+        gist: "Secara kimia, pemanasan berulang memecah trigliserida menjadi asam lemak bebas (FFA) dan gugus polar (TPM) yang menjadi dasar ukur alat kita.",
+        points: [
+          "3 reaksi rusak: hidrolisis (-> FFA), oksidasi, dan polimerisasi (-> polimer polar).",
+          "Acuan standar: SNI 7709:2019 (FFA <= 0,3%, Peroksida <= 10) dan TPM 24%–25%."
+        ],
+        raw: "Pemanasan minyak nabati secara berulang bersama bahan pangan yang mengandung air dan oksigen memicu tiga reaksi kerusakan utama, yaitu hidrolisis, oksidasi termal, dan polimerisasi (Ganesan, Sukalingam and Xu, 2019). Reaksi hidrolisis memecah ikatan ester trigliserida menghasilkan asam lemak bebas (FFA), sedangkan oksidasi dan polimerisasi membentuk hidroperoksida, aldehida, keton, serta polimer trigliserida yang lebih polar (Šegatin, Žontar and Ulrih, 2020).",
+        qa: "FFA dan TPM itu berbeda secara definisi, tapi keduanya naik beriringan saat minyak dipanaskan berulang, sehingga perubahan polaritas minyak bisa dikalibrasi terhadap standar SNI."
+      },
+      {
+        id: "b2-2",
+        bab: "bab2",
+        loc: "Bab 2 • Sub-bab 2.2",
+        score: "Bukti Jurnal Alat",
+        title: "Bukti Ilmiah Pipa Koaksial + IC TLC555 Bisa Baca %TPM",
+        gist: "Jurnal fisika & pertanian membuktikan konstanta dielektrik minyak naik saat jadi jelantah (3,0 -> 4,6), dan bisa dibaca murah pakai IC 555/TLC555 ke ESP32.",
+        points: [
+          "Konstanta dielektrik naik dari 3,0–3,2 ke >3,5–4,6 (Šegatin 2020; Usman 2023).",
+          "Sensor kapasitif punya korelasi R² = 0,83–0,95 terhadap testo 270 (Alkhaled 2015; Liu 2019).",
+          "IC 555 mengubah kapasitansi jadi frekuensi digital ke pin PCNT ESP32 (Misto 2019)."
+        ],
+        raw: "Minyak goreng baru bersifat non-polar dengan konstanta dielektrik relatif berkisar <mark>3,0–3,2</mark> (Šegatin, Žontar and Ulrih, 2020), dan melonjak hingga di atas <mark>3,5–4,6</mark> pada kondisi jelantah (Usman, Rahman dan Papilaya, 2023). Alkhaled, Aziz and Rokhani (2015) serta Liu et al. (2019) membuktikan sensor kapasitif portabel mampu memprediksi nilai %TPM dengan koefisien determinasi kuat (<mark>R² ≈ 0,83–0,95</mark>) terhadap testo 270. Agar ekonomis tanpa chip konverter impor, perubahan kapasitansi diubah menjadi frekuensi gelombang kotak menggunakan osilator multivibrator astabil IC 555/TLC555 (Misto, Muhtarom dan Supriyadi, 2019) dan dihitung presisi oleh Pulse Counter (PCNT) pada ESP32.",
+        qa: "Rangkaiannya tidak mengarang, Bu/Pak; ada rujukan jurnal internasional MDPI/Elsevier serta jurnal nasional ELKOM yang memakai multivibrator IC 555."
+      },
+      {
+        id: "b2-3",
+        bab: "bab2",
+        loc: "Bab 2 • Sub-bab 2.3 & Tabel 1",
+        score: "Justifikasi Fusi 3 Sensor + ML",
+        title: "Kenapa Harus Gabung 3 Sensor + Machine Learning?",
+        gist: "Sensor dielektrik saja gampang kacau kena suhu & air (εr ≈ 80), sensor cahaya saja ketipu bumbu gelap, maka jurnal Food Chemistry 2023 membuktikan perlu Machine Learning.",
+        points: [
+          "Air punya konstanta dielektrik ~80 -> bikin pembacaan dielektrik melonjak drastis.",
+          "Patil et al. (2023) di Food Chemistry sukses memprediksi TPC/TPM pakai supervised ML.",
+          "Tabel 1 membandingkan langsung alat kita vs testo 270 vs sensor optik tunggal."
+        ],
+        raw: "Pengukuran dielektrik tunggal sensitif terhadap fluktuasi suhu dan kontaminasi air (εr ≈ 80), sedangkan sensor optik berbasis hukum Beer–Lambert gagal membedakan minyak gelap berbumbu dari minyak rusak (Thye et al., 2026). <mark>Patil et al. (2023)</mark> menunjukkan bahwa algoritma supervised machine learning mampu memprediksi kadar TPC/TPM secara akurat melintasi berbagai jenis minyak dan durasi goreng. Oleh sebab itu, prototipe ini menggabungkan frekuensi dielektrik (TLC555), transmitansi cahaya (LED–fotodioda), dan suhu (DS18B20) ke model Edge Machine Learning luring pada ESP32.",
+        qa: "Justru di UMKM Indonesia minyak sering bercampur uap/tetesan air dan bumbu gelap. Fusi 3 sensor + ML menyelesaikan dua jebakan tersebut sekaligus."
+      },
+      {
+        id: "b3-1",
+        bab: "bab3",
+        loc: "Bab 3 • Sub-bab 3.1 & Gambar 1",
+        score: "Tahap Pelaksanaan (15%)",
+        title: "4 Tahap Konstruksi Prototipe Selama 4 Bulan",
+        gist: "Pengerjaan dibagi rapi menjadi 4 tahap berurutan: Desain -> Fabrikasi & Coding -> Uji Lab KAN -> Pelatihan AI & Uji Coba UMKM.",
+        points: [
+          "Tahap 1: Kajian literatur & desain mekanik-elektronik 3-in-1.",
+          "Tahap 2: Pemesinan ujung sensor, PCB lokal, casing 3D PETG, & firmware ESP32.",
+          "Tahap 3 & 4: Pengambilan sampel, uji Lab KAN, pelatihan Edge-ML, & uji UMKM."
+        ],
+        raw: "Pelaksanaan program dirancang selama empat bulan di laboratorium Telkom University Surabaya dan mitra pengujian eksternal sesuai tahapan pada Gambar 1 (Tahap 1 Kajian & Desain -> Tahap 2 Fabrikasi & Firmware -> Tahap 3 Sampel UMKM & Uji Lab KAN -> Tahap 4 Edge-ML, App, & Uji Keandalan).",
+        qa: "Alurnya berurutan sehingga firmware & hardware selesai dulu di bulan 1–2 sebelum sampel dibawa ke lab KAN dan dipakai melatih model ML di bulan 3."
+      },
+      {
+        id: "b3-2a",
+        bab: "bab3",
+        loc: "Bab 3 • Sub-bab 3.2 (Poin 1)",
+        score: "Desain Mekanis Anti-Panas",
+        title: "Konstruksi Ujung Celup 3-in-1 (0% Papan PCB Kena Minyak)",
+        gist: "Tidak ada papan elektronik yang masuk ke minyak panas; yang dicelup cuma pipa stainless 316 berpenyekat Teflon (260°C), LED+fotodioda tercor epoksi >120°C, dan probe DS18B20.",
+        points: [
+          "Suhu kerja aman: 25°C–80°C (minyak hangat setelah penggorengan).",
+          "Pipa luar SS316 12 mm (6 lubang sirkulasi) + as inti 6 mm + 2 cincin PTFE.",
+          "Celah optik 5 mm (LED & fotodioda berhadapan), disegel epoksi tahan panas & dicek OL di multimeter."
+        ],
+        raw: "Ujung celup berbentuk tongkat probe (suhu kerja 25°C–80°C) <mark>tanpa komponen PCB yang tercelup ke minyak</mark>. Bagian dielektrik terdiri atas pipa luar stainless steel 316 (diameter luar 12 mm, enam lubang sirkulasi) dan as inti 6 mm yang dipisahkan dua cincin PTFE (tahan hingga 260°C). Di bawahnya terdapat celah optik 5 mm dengan LED 5 mm dan fotodioda 5 mm berhadapan yang seluruh kakinya <mark>disegel resin epoksi tahan panas (>120°C)</mark> serta diuji bebas hubung singkat memakai multimeter. Probe suhu DS18B20 kedap air dipasang sejajar pada sisi luar ujung sensor.",
+        qa: "Ujung sensor kami tahan panas karena tidak ada chip PCB di ujung celupnya—hanya stainless 316, Teflon 260°C, dan kaki optik yang dicor penuh resin epoksi tahan panas."
+      },
+      {
+        id: "b3-2b",
+        bab: "bab3",
+        loc: "Bab 3 • Sub-bab 3.2 (Poin 2)",
+        score: "Arsitektur ESP32 & App",
+        title: "Isi Gagang Utama, Edge-ML Offline, & Aplikasi Pendamping",
+        gist: "Semua elektronik (ESP32, TLC555, OLED, 3 LED, baterai 18650, USB-C TP4056) masuk ke gagang 3D PETG, mengolah AI offline <10 detik, lalu sync ke aplikasi via BLE/Wi-Fi.",
+        points: [
+          "Pin utama: GPIO 4 (frekuensi TLC555), GPIO 34 (ADC1 fotodioda), GPIO 5 (DS18B20), GPIO 21/22 (OLED).",
+          "Thermal guard otomatis menolak ukur kalau minyak <25°C atau >80°C.",
+          "Model scikit-learn diekspor ke C++ statis di ESP32 (100% jalan tanpa internet)."
+        ],
+        raw: "Modul ESP32 DevKit V1, osilator TLC555 (DIP-8 pada PCB lokal), layar OLED 0,96\" (I2C GPIO 21/22), tiga LED indikator, buzzer, serta baterai 18650 dengan pengisi daya USB-C TP4056 ditempatkan dalam gagang cetak 3D berbahan filamen PETG. Sinyal frekuensi dielektrik masuk ke pin PCNT GPIO 4, pembagi tegangan fotodioda ke ADC1 GPIO 34, dan suhu DS18B20 ke GPIO 5. Model regresi polinomial dan Decision Tree yang dilatih di Python (scikit-learn) diekspor menjadi kode C++ statis pada ESP32 untuk <mark>klasifikasi luring (<10 detik)</mark> dan disinkronkan via BLE/Wi-Fi ke aplikasi pendamping ringan UMKM.",
+        qa: "Model AI-nya dilatih di laptop lalu diekspor jadi kode C++ di dalam ESP32, sehingga di gerobak pedagang alat tetap bisa memprediksi meski tanpa Wi-Fi atau paket data."
+      },
+      {
+        id: "b3-3",
+        bab: "bab3",
+        loc: "Bab 3 • Sub-bab 3.3",
+        score: "Validasi Lab KAN (Ground Truth)",
+        title: "Protokol Kalibrasi 5 Sampel Lab KAN -> >150 Titik Data ML",
+        gist: "Kita uji 5 sampel kunci di Lab terakreditasi KAN (BSPJI Surabaya / Sucofindo) mengacu SNI 7709:2019, lalu diperbanyak sah lewat pencampuran proporsional & variasi suhu jadi >150 data.",
+        points: [
+          "5 sampel uji lab: S1 (baru 0x), S2 (2x), S3 (kritis 4–5x), S4 (bumbu gelap 2x = edge case), S5 (jelantah >8x).",
+          "Diperbanyak jadi >150 titik data: campur S1:S5 (100:0 s.d. 0:100) × 5 suhu (35–75°C) × 5 ulangan + kontrol air 1–3%.",
+          "Anggaran uji lab dijaga pas Rp1.000.000 (batas maksimal aturan RAB PKM-KC)."
+        ],
+        raw: "Validasi ground truth dilakukan di <mark>Laboratorium Terakreditasi KAN (SNI ISO/IEC 17025)</mark>, yakni <mark>BSPJI Surabaya (Kemenperin) atau PT Sucofindo Cabang Surabaya</mark>, mengacu parameter SNI 7709:2019. Lima sampel kunci diuji resmi: S1 baru (0x), S2 pakai ringan (2x), S3 zona transisi (4–5x), <mark>S4 minyak berbumbu gelap (2x) sebagai edge case</mark>, dan S5 jelantah (>8x). Sampel tersertifikasi S1 dan S5 kemudian dicampur proporsional (100:0 s.d. 0:100), diukur lima kali pada lima tingkat suhu (35°C–75°C), dan ditambah kontrol air 1%–3% hingga membentuk <mark>>150 titik data valid</mark>.",
+        qa: "Lima sampel lab KAN itu jangkar kimia resminya (ground truth). Dari jangkar resmi itu kami buat kurva pencampuran dan sapuan suhu 35–75°C sehingga dataset ML jadi >150 titik tanpa menjebol batas biaya lab Rp1 juta."
+      },
+      {
+        id: "b3-4",
+        bab: "bab3",
+        loc: "Bab 3 • Sub-bab 3.4 & Tabel 2",
+        score: "Keterukuran Objektif",
+        title: "5 Target Angka Keberhasilan & Uji Coba ke 5–10 UMKM",
+        gist: "Tidak ada klaim subjektif; semua diukur lewat 5 ambang batas angka yang jelas plus uji kebergunaan UEQ-S pada 5–10 pelaku UMKM kuliner Surabaya.",
+        points: [
+          "Akurasi Regresi: R² >= 0,85 dan MAE <= 2,0% | Klasifikasi 4 kelas: akurasi >= 85%.",
+          "Kecepatan & Stabilitas: respons < 10 detik, RSD < 3%.",
+          "Ketahanan fisik: tahan 75°C selama 15 menit (tahanan OL) | Uji UMKM: task completion >= 90% & UEQ-S kategori Good."
+        ],
+        raw: "Pengujian mencakup validasi teknis laboratorium (Tabel 2) dan uji coba fungsional terbatas pada <mark>5–10 pelaku usaha mikro gorengan di Surabaya</mark> menggunakan instrumen Short User Experience Questionnaire (UEQ-S) serta pengukuran task completion. Target: <mark>R² >= 0,85, MAE <= 2,0%, akurasi >= 85%, waktu respons < 10 detik, RSD < 3%</mark>, serta ketahanan celup 75°C selama 15 menit.",
+        qa: "Setiap klaim akurat dan cepat kami ikat dengan angka terukur seperti R² >= 0,85 dan waktu baca <10 detik, bukan sekadar perasaan."
+      },
+      {
+        id: "b4-rab",
+        bab: "bab4",
+        loc: "Bab 4 • Sub-bab 4.1 (Tabel 3)",
+        score: "Anggaran Biaya (5%)",
+        title: "RAB Total Rp8.500.000 (Patuh Semua Batas Persentase PKM-KC)",
+        gist: "Total anggaran Rp8,5 juta (Belmawa Rp7,5 jt + PT Rp1 jt), dengan porsi operasional >90% dan sudah memasukkan uji lab KAN Rp1 juta serta ads medsos Rp450 ribu.",
+        points: [
+          "Bahan Habis Pakai: Rp4.950.000 (58,24% <= 60%).",
+          "Sewa & Jasa: Rp1.250.000 (14,71% <= 15% — Uji Lab KAN Rp1.000.000 + Server/Jurnal Rp250.000).",
+          "Transportasi: Rp1.050.000 (12,35% <= 30%) | Lain-lain: Rp1.250.000 (14,71% <= 15% — Bubut, 3D Print, Ads Rp450rb, Paket Data)."
+        ],
+        raw: "Sumber dana terdiri atas dana usulan Belmawa sebesar <mark>Rp7.500.000,00</mark> dan dana pendamping Perguruan Tinggi sebesar <mark>Rp1.000.000,00</mark> (total <mark>Rp8.500.000,00</mark>), dengan komposisi operasional >80% dan memenuhi seluruh batas persentase pos Lampiran 4 Panduan PKM-KC (Bahan 58,24%, Sewa & Jasa 14,71%, Transportasi 12,35%, Lain-lain 14,71%).",
+        qa: "Uji lab KAN pas di batas maksimal Rp1 juta dan pos sewa total tetap di bawah 15%; jasa bubut & 3D print masuk ke pos Lain-lain (jasa bengkel/percetakan produk) sesuai format Lampiran 4."
+      },
+      {
+        id: "b4-jad",
+        bab: "bab4",
+        loc: "Bab 4 • Sub-bab 4.2 (Tabel 4)",
+        score: "Penjadwalan & Personalia (5%)",
+        title: "Jadwal 4 Bulan & Pembagian Peran Tim Full S1 RPL",
+        gist: "Jadwal 4 bulan dibagi untuk 7 kegiatan utama dan 4 peran fungsional (Ketua/Edge-ML, Firmware ESP32, Mekanik Probe & Lab KAN, App Pendamping & Publikasi).",
+        points: [
+          "Bulan 1–2: Desain, bubut SS316–PTFE, casing PETG, & firmware ESP32.",
+          "Bulan 2–3: Sampel UMKM, uji Lab KAN, & pelatihan model Edge-ML.",
+          "Bulan 3–4: Aplikasi pendamping BLE/Wi-Fi, uji coba UMKM, video prototipe, & ads medsos."
+        ],
+        raw: "Pelaksanaan kegiatan PKM-KC dijadwalkan selama 4 (empat) bulan sesuai format bar chart pada Tabel 4, mencakup kajian desain, pemesinan SS316–PTFE, perakitan TLC555 & firmware ESP32, uji Lab KAN, pelatihan Edge-ML, aplikasi pendamping & uji UMKM, serta publikasi ber-ads.",
+        qa: "Pembagian tugas dirancang agar anggota S1 RPL fokus di firmware, Edge-ML, dan aplikasi, sementara pemesinan logam dan casing 3D memanfaatkan bengkel bubut & jasa 3D print lokal Surabaya."
+      },
+      {
+        id: "lamp",
+        bab: "lampiran",
+        loc: "Lampiran 1–6 & Daftar Pustaka",
+        score: "Syarat Lolos Tahap 1",
+        title: "6 Lampiran Wajib + 10 Referensi Harvard Anti-Diskualifikasi",
+        gist: "Daftar Pustaka memakai 10 sumber asli tanpa 'et al.'/'dkk', dan 6 Lampiran wajib sudah lengkap termasuk gambar 3D di Lampiran 5.",
+        points: [
+          "Daftar Pustaka: 10 sumber asli (Ganesan, BSN SNI 7709:2019, Segatin, Alkhaled, Liu, Misto, Usman, Patil, Testo, Thye), semua penulis ditulis lengkap.",
+          "Lampiran 1 & 4: WAJIB tanda tangan basah asli & scan 1 halaman penuh (plus materai Rp10.000 di Lampiran 4).",
+          "Lampiran 5: Sudah tertanam 2 render 3D + tabel pinout ESP32 | Lampiran 6: Cek Turnitin/iThenticate <= 25%."
+        ],
+        raw: "Bagian akhir memuat 10 pustaka gaya Harvard terurut alfabetis tanpa singkatan et al./dkk, diikuti 6 Lampiran wajib PKM-KC: (1) Biodata Ketua, Anggota & Dosen Pendamping, (2) Justifikasi Anggaran rinci Rp8,5 juta, (3) Susunan Tim, (4) Surat Pernyataan Ketua bermeterai Rp10.000, (5) Gambaran Teknologi lengkap dengan 2 gambar 3D & pinout ESP32, serta (6) Hasil Uji Similaritas <= 25%.",
+        qa: "Semua syarat administrasi Tahap 1—mulai dari format TNR 12 spasi 1,15, batas <=10 halaman inti (saat ini 7 halaman inti), tanpa sampul/abstrak, hingga tanda tangan basah 1 halaman penuh—sudah disiapkan di template Word."
+      }
+    ];
+
+    const STORAGE_KEY = "pkmkc2027_understood_ids_v1";
+    let understood = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeFilter = "all";
+    let allOpen = false;
+
+    const container = document.getElementById("cards-container");
+    const progressPill = document.getElementById("progress-pill");
+    const toggleAllBtn = document.getElementById("toggle-all-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...understood]));
+      const validCount = ITEMS.filter(item => understood.has(item.id)).length;
+      progressPill.textContent = `Sudah Paham: ${validCount} / ${ITEMS.length}`;
+    }
+
+    function renderCards() {
+      container.innerHTML = "";
+      const visible = activeFilter === "all" ? ITEMS : ITEMS.filter(i => i.bab === activeFilter);
+
+      for (const item of visible) {
+        const card = document.createElement("article");
+        card.className = "card" + (understood.has(item.id) ? " is-done" : "");
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const badges = document.createElement("div");
+        badges.className = "badges";
+        const bLoc = document.createElement("span");
+        bLoc.className = "badge badge-loc";
+        bLoc.textContent = item.loc;
+        const bScore = document.createElement("span");
+        bScore.className = "badge badge-score";
+        bScore.textContent = item.score;
+        badges.append(bLoc, bScore);
+
+        const doneLabel = document.createElement("label");
+        doneLabel.className = "done-toggle";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = understood.has(item.id);
+        cb.addEventListener("change", () => {
+          if (cb.checked) understood.add(item.id);
+          else understood.delete(item.id);
+          card.classList.toggle("is-done", cb.checked);
+          saveProgress();
+        });
+        doneLabel.append(cb, document.createTextNode("Sudah Paham"));
+        top.append(badges, doneLabel);
+
+        const h2 = document.createElement("h2");
+        h2.textContent = item.title;
+
+        const gist = document.createElement("p");
+        gist.className = "gist";
+        const strongGist = document.createElement("strong");
+        strongGist.textContent = "Intinya: ";
+        gist.append(strongGist, document.createTextNode(item.gist));
+
+        const ul = document.createElement("ul");
+        ul.className = "points";
+        for (const pt of item.points) {
+          const li = document.createElement("li");
+          li.textContent = pt;
+          ul.appendChild(li);
+        }
+
+        const details = document.createElement("details");
+        if (allOpen) details.open = true;
+
+        const summary = document.createElement("summary");
+        summary.textContent = "Lihat Teks Asli Proposal & Cara Jawab Jika Ditanya";
+
+        const detailBody = document.createElement("div");
+        detailBody.className = "detail-body";
+
+        const rawP = document.createElement("p");
+        rawP.className = "raw-text";
+        rawP.innerHTML = item.raw;
+
+        const qaBox = document.createElement("div");
+        qaBox.className = "qa-box";
+        const qaStrong = document.createElement("strong");
+        qaStrong.textContent = "Cara Jawab ke Bu Arni / Juri: ";
+        qaBox.append(qaStrong, document.createTextNode(`"${item.qa}"`));
+
+        detailBody.append(rawP, qaBox);
+        details.append(summary, detailBody);
+
+        card.append(top, h2, gist, ul, details);
+        container.appendChild(card);
+      }
+      saveProgress();
+    }
+
+    for (const btn of filterBtns) {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        for (const b of filterBtns) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        }
+        renderCards();
+      });
+    }
+
+    toggleAllBtn.addEventListener("click", () => {
+      allOpen = !allOpen;
+      toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
+      toggleAllBtn.textContent = allOpen ? "Tutup Semua Teks Asli" : "Buka Semua Teks Asli";
+      for (const d of container.querySelectorAll("details")) {
+        d.open = allOpen;
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      understood.clear();
+      saveProgress();
+      renderCards();
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
+
