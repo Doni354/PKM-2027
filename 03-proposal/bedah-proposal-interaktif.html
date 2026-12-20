@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bedah Proposal Per Paragraf — PKM-KC 2027</title>
+  <title>Bedah Proposal v2 Per Paragraf — PKM-KC 2027</title>
   <style>
     :root {
       --bg: #f6f8fa;
@@ -18,6 +18,8 @@
       --blue-soft: #eff6ff;
       --amber: #b45309;
       --amber-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
       --mark: #fef08a;
       --radius: 14px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
@@ -37,10 +39,10 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 1rem;
     }
 
     .top-inner {
@@ -50,7 +52,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .brand {
@@ -101,7 +103,7 @@
     }
 
     .btn:hover { background: var(--surface-soft); }
-    .btn[aria-pressed="true"] {
+    .btn[aria-expanded="true"] {
       background: var(--text);
       color: #ffffff;
       border-color: var(--text);
@@ -125,18 +127,38 @@
     .intro-banner p {
       margin: 0.35rem 0 0;
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .title-box {
-      margin-top: 0.65rem;
-      padding: 0.6rem 0.8rem;
+      margin-top: 0.7rem;
+      padding: 0.7rem 0.85rem;
       background: var(--surface-soft);
       border-left: 4px solid var(--accent);
       border-radius: 6px;
       font-size: 0.88rem;
       font-weight: 700;
+      line-height: 1.45;
     }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+    }
+
+    .meta-chip {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .meta-chip.green { background: var(--accent-soft); color: var(--accent); }
+    .meta-chip.amber { background: var(--amber-soft); color: var(--amber); }
 
     .filter-nav {
       display: flex;
@@ -151,7 +173,7 @@
       background: var(--surface);
       color: var(--muted);
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 0.38rem 0.8rem;
       border-radius: 999px;
@@ -184,6 +206,10 @@
       background: #fcfffd;
     }
 
+    article.card.is-highlight {
+      border-left: 4px solid var(--purple);
+    }
+
     .card-top {
       display: flex;
       flex-wrap: wrap;
@@ -209,6 +235,7 @@
 
     .badge-loc { background: var(--blue-soft); color: var(--blue); }
     .badge-score { background: var(--amber-soft); color: var(--amber); }
+    .badge-faq { background: var(--purple-soft); color: var(--purple); }
 
     .done-toggle {
       display: inline-flex;
@@ -239,7 +266,7 @@
       padding: 0.65rem 0.85rem;
       background: var(--accent-soft);
       border-radius: 9px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .gist strong { color: var(--accent); }
@@ -251,12 +278,54 @@
       color: #273444;
     }
 
-    .points li + li { margin-top: 0.24rem; }
+    .points li + li { margin-top: 0.25rem; }
+
+    .diagram-wrap {
+      margin: 0.55rem 0 0.75rem;
+      padding: 0.5rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .diagram-wrap img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+
+    .diagram-wrap figcaption {
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
 
     details {
       border-top: 1px dashed var(--border);
       padding-top: 0.55rem;
       margin-top: 0.35rem;
+    }
+
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details::details-content {
+        transition: block-size 0.25s ease, content-visibility 0.25s ease allow-discrete;
+      }
+      summary::before {
+        transition: rotate 0.18s ease;
+      }
     }
 
     summary {
@@ -277,11 +346,11 @@
       content: "▸";
       display: inline-block;
       font-size: 0.95rem;
-      transition: transform 0.18s ease;
+      rotate: 0deg;
     }
 
     details[open] > summary::before {
-      transform: rotate(90deg);
+      rotate: 90deg;
     }
 
     .detail-body {
@@ -315,10 +384,6 @@
 
     .qa-box strong { color: #92400e; }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; }
-    }
-
     @media (max-width: 640px) {
       .top-bar { padding: 0.55rem 0.75rem; }
       article.card { padding: 0.85rem 0.95rem; }
@@ -329,282 +394,329 @@
   <header class="top-bar">
     <div class="top-inner">
       <div class="brand">
-        <h1>Bedah Proposal PKM-KC (Per Paragraf)</h1>
+        <h1>Bedah Proposal v2 PKM-KC 2027 (Per Paragraf)</h1>
         <span class="progress-pill" id="progress-pill">Sudah Paham: 0 / 0</span>
       </div>
       <div class="controls">
-        <button type="button" class="btn" id="toggle-all-btn" aria-pressed="false">Buka Semua Teks Asli</button>
+        <button type="button" class="btn" id="toggle-all-btn" aria-expanded="false">Buka Semua Teks Asli</button>
         <button type="button" class="btn" id="reset-btn">Reset Ceklis</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="intro-banner" aria-label="Ringkasan Dokumen">
-      <strong>Cara Pakai Cepat (Anti-Burnout):</strong>
-      <p>Kamu cukup baca kotak hijau <strong>"Intinya"</strong> dan <strong>3 poin angka</strong> di tiap kartu untuk langsung paham seluruh isi proposal. Klik <em>"Lihat Teks Asli &amp; Cara Jawab Juri"</em> hanya di bagian yang mau kamu perdalam.</p>
-      <div class="title-box">Judul Usulan (Tema 2 — Kesehatan &amp; Gizi Masyarakat): PROTOTIPE ALAT UJI KELAYAKAN MINYAK GORENG BERBASIS FUSI MULTISENSOR DAN PEMBELAJARAN MESIN TEPI UNTUK KEAMANAN PANGAN USAHA MIKRO</div>
+    <section class="intro-banner" aria-label="Ringkasan Dokumen Proposal v2">
+      <strong>Panduan Paham Cepat Proposal v2 (Khusus Persiapan Bimbingan &amp; Presentasi):</strong>
+      <p>Cukup baca kotak hijau <strong>"Intinya"</strong> dan <strong>poin angka</strong> di tiap kartu untuk langsung menguasai isi seluruh proposal (termasuk bagian dalam Bab 2 &amp; Bab 3!). Mulai dari tab <strong>Konsep Inti &amp; FAQ</strong> kalau mau langsung paham kenapa cek FFA/Air/TPM dan kenapa butuh 3 sensor.</p>
+      <div class="title-box">
+        JUDUL FINAL (19 Kata): PROTOTIPE ALAT UJI KELAYAKAN MINYAK GORENG BERBASIS FUSI MULTISENSOR DAN EDGE MACHINE LEARNING TERINTEGRASI APLIKASI UNTUK KEAMANAN PANGAN UMKM
+      </div>
+      <div class="meta-chips">
+        <span class="meta-chip green">Bagian Inti: 10 Halaman Pas (Maks. 10)</span>
+        <span class="meta-chip">Tema 2 (Kesehatan &amp; Gizi) + Tema 9 (Penguatan UMKM)</span>
+        <span class="meta-chip amber">17 Referensi Terverifikasi (10 Lokal/Surabaya + 7 Global)</span>
+        <span class="meta-chip green">RAB Rp8,5 Juta • 0% Kuota/Konsumsi Tim</span>
+      </div>
     </section>
 
     <nav class="filter-nav" aria-label="Filter Bab Proposal">
       <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua Bagian</button>
-      <button type="button" class="filter-btn" data-filter="bab1" aria-pressed="false">Bab 1</button>
-      <button type="button" class="filter-btn" data-filter="bab2" aria-pressed="false">Bab 2</button>
-      <button type="button" class="filter-btn" data-filter="bab3" aria-pressed="false">Bab 3</button>
+      <button type="button" class="filter-btn" data-filter="faq" aria-pressed="false">Konsep Inti &amp; FAQ</button>
+      <button type="button" class="filter-btn" data-filter="bab1" aria-pressed="false">Bab 1 (Inspirasi)</button>
+      <button type="button" class="filter-btn" data-filter="bab2" aria-pressed="false">Bab 2 (Teori &amp; ML)</button>
+      <button type="button" class="filter-btn" data-filter="bab3" aria-pressed="false">Bab 3 (Alur, App &amp; Uji)</button>
       <button type="button" class="filter-btn" data-filter="bab4" aria-pressed="false">Bab 4 (RAB &amp; Jadwal)</button>
       <button type="button" class="filter-btn" data-filter="lampiran" aria-pressed="false">Lampiran 1–6</button>
     </nav>
 
-    <section class="cards" id="cards-container" aria-label="Daftar Paragraf Proposal"></section>
+    <section class="cards" id="cards-container" aria-label="Daftar Kartu Bedah Proposal"></section>
   </main>
 
   <script>
     const ITEMS = [
       {
+        id: "faq-kimia",
+        bab: "faq",
+        highlight: true,
+        loc: "Konsep Inti • FAQ #1",
+        score: "Wajib Paham untuk Bimbingan",
+        isFaq: true,
+        title: "Kenapa Uji Lab Pakai FFA & Kadar Air (Bukan TPM), tapi Alat Cek 3 Sensor Sekaligus?",
+        gist: "Di Lab KAN Indonesia (BSPJI Surabaya/Sucofindo), standar resmi pemerintah adalah SNI 7709:2019 (FFA, Peroksida, Air) yang muat di pagu Rp1 juta; sementara di alat kita, 3 sensor fisika (Dielektrik + Optik + Suhu) saling mengoreksi agar tidak tertipu bumbu gelap, suhu, maupun cipratan air!",
+        points: [
+          "Kenapa Lab KAN cek FFA, Peroksida, & Air (bukan TPM kimia)? Uji kimia TPM murni pakai kromatografi kolom (ISO 8420) yang mahal & langka di lab lokal, sedangkan uji SNI 7709:2019 tersedia rutin di BSPJI Surabaya (~Rp200rb/sampel, pas batas maks. Rp1 juta).",
+          "Kenapa alat kita TETAP bisa estimasi %TPM? Sensor dielektrik membaca polaritas listrik (εr) yang naik seiring %TPM — dan secara ilmiah FFA/peroksida naik beriringan dengan %TPM, jadi hasil SNI lab jadi jangkar kalibrasi resmi kita.",
+          "Kenapa butuh 3 sensor sekaligus (tidak cuma 1)? (1) Dielektrik baca racun polar; (2) Air punya εr ≈ 80 (25× lipat minyak!) jadi kalau kena cipratan air, fusi sensor menandainya sebagai 'Anomali Air' bukan jelantah palsu; (3) Optik + Dielektrik mencegah salah vonis minyak bumbu kecap/rempah yang gelap tapi masih sehat; (4) Suhu DS18B20 menormalkan angka karena nilai dielektrik berubah kalau minyak hangat vs dingin."
+        ],
+        raw: "Ringkasan logika fusi 4 kelas di alat kita: <mark>Bumbu gelap sehat</mark> = optik gelap + dielektrik rendah -> <b>LAYAK</b>. <mark>Jelantah / jelantah dijernihkan</mark> = dielektrik tinggi (walau warna bening) -> <b>JELANTAH</b>. <mark>Terciprat air</mark> = dielektrik melonjak ekstrem jauh di atas jelantah biasa -> <b>ANOMALI AIR</b>. <mark>Minyak hangat vs dingin</mark> = dikoreksi otomatis oleh sensor suhu DS18B20.",
+        qa: "Lab KAN Surabaya standarnya SNI 7709:2019 (FFA, Peroksida, Air) yang masuk batas anggaran Rp1 juta. Di alat kami, 3 sensor fisika itu bukan uji kimia terpisah, melainkan saling jaga supaya alat nggak ketipu warna bumbu gelap, perubahan suhu, atau cipratan air."
+      },
+      {
+        id: "faq-tema",
+        bab: "faq",
+        highlight: true,
+        loc: "Konsep Inti • FAQ #2",
+        score: "Bahan Diskusi Bu Arni",
+        isFaq: true,
+        title: "Tema 2 (Kesehatan & Gizi) vs Tema 9 (Penguatan UMKM): Mana yang Jadi Tema Utama?",
+        gist: "Di naskah v2, kedua tema sudah dikunci kuat di Bab 1. Saat bimbingan Bu Arni nanti, cukup pilih 1 dropdown utama di Simbelmawa: Tema 2 kuat di urgensi bahaya gorengan (SKI 2023), sedangkan Tema 9 sangat 'kena' untuk tim S1 RPL karena fokusnya alat kontrol mutu & efisiensi biaya UMKM!",
+        points: [
+          "Keunggulan Tema 2 (Kesehatan & Gizi): Didukung data SKI 2023 Kemenkes (37,4% warga makan gorengan tiap hari) & riset bahaya kanker/jantung. Catatan: tekankan alat kami skrining preventif, bukan alat medis.",
+          "Keunggulan Tema 9 (Pemerataan Ekonomi & Penguatan UMKM): Sangat natural untuk anak S1 RPL — langsung bantu UMKM hemat biaya (cegah salah buang minyak bumbu), jaga kepercayaan pembeli, dan setor jelantah ke Bank Sampah Induk Surabaya (BSIS).",
+          "Judul baru kita ('...UNTUK KEAMANAN PANGAN UMKM') cocok dipakai di Tema 2 maupun Tema 9 tanpa perlu ubah judul lagi!"
+        ],
+        raw: "Karya ini secara tegas mendukung <mark>10 Tema Prioritas PKM 2026</mark>, khususnya <mark>Tema 2 (Kesehatan dan Gizi Masyarakat)</mark> melalui pencegahan paparan minyak jelantah pada pangan siap saji, sekaligus berdampak langsung pada <mark>Tema 9 (Pemerataan Ekonomi, Penguatan UMKM, dan Pembangunan IKN)</mark> melalui efisiensi biaya operasional UMKM, peningkatan higienitas dagangan, dan penyaluran minyak rusak ke BSIS.",
+        qa: "Bu Arni, di naskah kami sudah mengaitkan Tema 2 dan Tema 9. Menurut Ibu untuk dropdown 1 tema utama di Simbelmawa lebih kuat dikunci ke Tema 9 (Penguatan UMKM) agar sangat pas dengan profil tim S1 RPL, atau tetap di Tema 2 (Kesehatan)?"
+      },
+      {
         id: "b1-p1",
         bab: "bab1",
-        loc: "Bab 1 • Paragraf 1",
-        score: "Urgensi Kesehatan (Tema 2)",
-        title: "Bahaya Kimia dari Minyak Goreng yang Dipakai Berulang",
-        gist: "Pedagang gorengan sering memakai minyak berulang-ulang sampai gelap demi hemat biaya, padahal secara kimia minyak itu berubah jadi racun pemicu kanker dan penyakit jantung.",
+        loc: "Bab 1 • Paragraf 1 (Hal. 1)",
+        score: "Fase Inspirasi — Bukti Lokal Surabaya",
+        title: "Fakta Nasional (SKI 2023) & Bukti Lapangan Penyetan Surabaya–Sidoarjo",
+        gist: "Hampir semua orang Indonesia rutin makan gorengan, sementara riset lab di Rungkut Surabaya dan Sidoarjo membuktikan minyak pedagang penyetan/pecel lele sudah melewati batas aman SNI dan memicu risiko kanker/jantung.",
         points: [
-          "Suhu goreng > 180°C memicu 3 reaksi rusak: oksidasi, hidrolisis, dan polimerisasi.",
-          "Muncul 3 zat berbahaya: FFA (asam lemak bebas), peroksida, dan TPM (senyawa polar total).",
-          "Dasar jurnal kuat: Ganesan, Sukalingam and Xu (2019)."
+          "SKI 2023 Kemenkes (2024): 37,4% penduduk makan gorengan/berlemak tiap hari + 51,7% makan 1–6× seminggu.",
+          "Riset lokal Surabaya: 5/5 sampel penyetan Rungkut Surabaya melewati batas SNI (Fanani & Ningsih, 2018); pecel lele Sidoarjo melewati SNI mulai gorengan ke-4 (Ayudia & Ulfah, 2025).",
+          "Pemanasan >180°C menghasilkan FFA, peroksida, dan TPM pemicu kanker & kardiovaskular (Ganesan et al., 2019)."
         ],
-        raw: "Keamanan pangan pada jajanan berbasis penggorengan celup (deep-frying) masih menjadi persoalan kesehatan masyarakat yang serius di Indonesia. Pelaku usaha mikro kuliner seperti pedagang gorengan kaki lima, ayam goreng tepi jalan, dan katering skala mikro kerap menggunakan minyak goreng secara berulang hingga berwarna gelap pekat demi menekan biaya operasional harian. <mark>Pada suhu penggorengan tinggi di atas 180°C</mark>, trigliserida minyak mengalami reaksi oksidasi, hidrolisis, dan polimerisasi termal yang menghasilkan asam lemak bebas (FFA), senyawa peroksida, serta gugus senyawa polar total (TPM) (Ganesan, Sukalingam and Xu, 2019). Konsumsi pangan yang digoreng menggunakan minyak terdegradasi berulang memicu <mark>stres oksidatif, gangguan profil lipid kardiovaskular, serta paparan senyawa sitotoksik dan karsinogenik</mark>.",
-        qa: "Masalah utamanya bukan cuma minyak kelihatan hitam, Bu/Pak, tapi di suhu >180°C terbentuk senyawa polar TPM yang terbukti di jurnal kesehatan memicu kanker dan penyakit jantung."
+        raw: "Data <mark>Survei Kesehatan Indonesia (SKI) 2023</mark> menunjukkan bahwa <mark>37,4%</mark> penduduk Indonesia usia tiga tahun ke atas mengonsumsi makanan berlemak atau gorengan setiap hari, sedangkan <mark>51,7%</mark> lainnya mengonsumsinya 1–6 kali per minggu. Pengujian laboratorium dari lima pedagang penyetan di <mark>kawasan Rungkut Surabaya</mark> membuktikan seluruh sampel telah melampaui batas mutu SNI (Fanani dan Ningsih, 2018), dan pedagang pecel lele di Sidoarjo melewati ambang <mark>SNI 7709:2019</mark> mulai penggorengan keempat dan keenam (Ayudia dan Ulfah, 2025).",
+        qa: "Masalah ini bukan asumsi, Bu/Pak—ada data nasional Kemenkes SKI 2023 dan bukti uji lab nyata di pedagang penyetan Rungkut Surabaya serta Sidoarjo."
       },
       {
         id: "b1-p2",
         bab: "bab1",
-        loc: "Bab 1 • Paragraf 2",
-        score: "Regulasi SNI & Celah Lapangan",
-        title: "Aturan SNI 7709:2019 vs Cara Tebak-Tebakan Pedagang",
-        gist: "Indonesia punya batas mutu minyak (SNI 7709:2019), tapi di lapangan pedagang cuma menebak pakai mata sehingga sering salah nilai minyak bumbu gelap atau malah menjernihkannya secara keliru.",
+        loc: "Bab 1 • Paragraf 2 (Hal. 1)",
+        score: "Dilema UMKM & Ekonomi Sirkular BSIS",
+        title: "Rugi Salah Buang Minyak Bumbu + Potensi 14.000 KL Jelantah Surabaya",
+        gist: "Pedagang UMKM jadi korban tebak-tebakan visual: kadang rugi membuang minyak bumbu gelap yang masih layak, kadang telat ganti; padahal Surabaya punya potensi hampir 14.000 KL jelantah/tahun dan Bank Sampah Induk Surabaya (BSIS).",
         points: [
-          "Batas SNI 7709:2019: FFA maks. 0,3%, Peroksida maks. 10 mek O2/kg, Air maks. 0,1%.",
-          "Batas internasional TPM: ditolak jika >= 24%–25% (Segatin et al., 2020).",
-          "Penjernihan/pemucatan sederhana cuma memperbaiki warna, TIDAK membuang racun polar TPM."
+          "Dua kerugian tebak visual: (1) rugi buang minyak bumbu kecap/rempah yang masih sehat; (2) jelantah yang dijernihkan tampak bening tapi racun TPM tetap ada.",
+          "Traction Energy Asia (Sudaryadi et al., 2022): potensi jelantah nasional 1,2 juta KL/tahun; Surabaya peringkat ke-3 Jawa–Bali (hampir 14.000 KL/tahun).",
+          "Ekosistem ekonomi sirkular Surabaya sudah ada (BSIS — Santoso et al., 2022; Amadea et al., 2024), tapi UMKM butuh penanda objektif kapan wajib setor."
         ],
-        raw: "Secara regulatif, mutu minyak goreng sawit di Indonesia diatur dalam <mark>Standar Nasional Indonesia (SNI) 7709:2019</mark> dengan batas maksimum kadar asam lemak bebas sebesar <mark>0,3%</mark>, bilangan peroksida maksimum <mark>10 mek O2/kg</mark>, serta kadar air dan bahan menguap maksimum 0,1% (Badan Standardisasi Nasional, 2019). Sementara itu, ambang batas penolakan internasional untuk keamanan minyak goreng ditetapkan pada nilai <mark>TPM >= 24%–25%</mark> (Šegatin, Žontar and Ulrih, 2020). Di lapangan, pelaku usaha mikro tidak memiliki alat uji cepat yang terjangkau sehingga penentuan kelayakan minyak masih bergantung pada pengamatan visual subjektif, padahal minyak baru yang dipakai menggoreng bahan berbumbu gelap dapat tampak keruh meskipun secara kimiawi masih layak, sedangkan penjernihan visual memakai adsorben hanya memperbaiki warna tanpa menghilangkan senyawa polar berbahaya.",
-        qa: "Pedagang tidak punya alat ukur murah, jadi cuma mengira-ngira dari warna. Padahal minyak ayam bumbu baru bisa terlihat keruh walau masih sehat, sementara jelantah yang dijernihkan tampak bening tapi racun TPM-nya tetap tinggi."
+        raw: "Cara subjektif ini menimbulkan dua kerugian sekaligus: pertama, minyak yang baru dipakai menggoreng ayam berbumbu kecap atau rempah gelap kerap terlihat keruh sehingga <mark>dibuang terlalu dini padahal secara kimiawi masih layak</mark>; kedua, penjernihan sederhana memakai adsorben tidak membuang senyawa polar beracun. Potensi limbah minyak jelantah <mark>Kota Surabaya menempati peringkat ketiga terbesar di Jawa–Bali (hampir 14.000 kiloliter per tahun)</mark> dan Surabaya telah memiliki ekosistem penyaluran seperti <mark>Bank Sampah Induk Surabaya (BSIS)</mark>.",
+        qa: "Alat kami membantu UMKM dari dua sisi sekaligus: hemat biaya biar tidak salah buang minyak bumbu sehat, dan saat benar-benar rusak langsung diarahkan setor ke BSIS/pengepul."
       },
       {
         id: "b1-p3",
         bab: "bab1",
-        loc: "Bab 1 • Paragraf 3",
+        loc: "Bab 1 • Paragraf 3 (Hal. 2)",
         score: "Pembanding Produk Eksisting",
-        title: "Kenapa Alat Pabrik (testo 270) & Alat Jurnal Warna Belum Cukup?",
-        gist: "Alat standar pabrik (testo 270) terlalu mahal (Rp16–19 juta) buat UMKM, sedangkan alat murah dari penelitian lain cuma pakai sensor cahaya yang gampang tertipu bumbu gelap.",
+        title: "Celah Pasar: testo 270 Rp16–19 Juta vs Sensor Warna Tunggal TCS3200",
+        gist: "Alat standar industri (testo 270 Jerman) terlalu mahal dan tanpa aplikasi, sedangkan prototipe murah berbasis sensor warna tunggal (TCS3200) gampang tertipu warna bumbu gelap & air.",
         points: [
-          "testo 270 (Testo SE & Co. KGaA): akurasi ±2,0% TPM (40–190°C), harga Rp16–19 juta.",
-          "Prototipe murah LED–LDR sebelumnya (Thye et al., 2026) cuma pakai sensor optik tunggal.",
-          "Panduan PKM-KC Hal. 9 mewajibkan menyebut nama pembuat produk pembanding."
+          "testo 270 (Testo SE & Co. KGaA, 2024): akurat (±2,0% TPM), tapi harga Rp16–19 juta dan stand-alone (tanpa aplikasi/log/panduan BSIS).",
+          "Pembanding riset terverifikasi (mengganti Thye IJRISS): Dendi, Sugiarto dan Wiharso (2024) di Jurnal FUSE-Teknik Elektro memakai sensor warna RGB TCS3200 — rentan bias bumbu gelap & tanpa deteksi air."
         ],
-        raw: "Di pasar komersial telah tersedia alat ukur kelayakan minyak goreng portabel standar industri, yaitu <mark>testo 270 yang diproduksi oleh Testo SE & Co. KGaA</mark>. Alat tersebut mengukur persentase TPM pada rentang 0,0%–40,0% dengan akurasi ±2,0% TPM pada suhu kerja 40–190°C berbasis sensor kapasitif dielektrik (Testo SE & Co. KGaA, 2024), namun berharga <mark>Rp16.000.000 hingga Rp19.000.000 per unit</mark> sehingga tidak terjangkau oleh usaha mikro. Di sisi lain, penelitian prototipe ekonomis terdahulu umumnya hanya mengandalkan sensor optik tunggal berbasis LED dan fotodetektor (Thye et al., 2026), yang rentan mengalami kesalahan klasifikasi ketika menguji minyak berbumbu gelap maupun minyak yang terkontaminasi tetesan air.",
-        qa: "Alat standarnya memang sudah ada yaitu testo 270 Jerman, tapi harganya belasan juta. Kalau alat murah di jurnal sebelumnya cuma pakai sensor warna, gampang tertipu kalau minyaknya kena bumbu gelap."
+        raw: "Di pasar komersial telah tersedia alat uji cepat standar industri, yaitu <mark>testo 270 yang diproduksi oleh Testo SE & Co. KGaA</mark> seharga <mark>Rp16.000.000 hingga Rp19.000.000 per unit</mark> dan bekerja secara mandiri (stand-alone). Sementara itu, prototipe ekonomis terdahulu umumnya hanya mengandalkan sensor warna atau optik tunggal, seperti <mark>sensor RGB TCS3200 (Dendi, Sugiarto dan Wiharso, 2024)</mark>, yang rentan mengalami kesalahan klasifikasi pada minyak berbumbu gelap maupun kontaminasi air.",
+        qa: "Pembanding jurnal sebelumnya sudah kami ganti dari jurnal sosial IJRISS ke jurnal teknik elektro SINTA (Dendi et al., 2024) yang memakai sensor warna TCS3200, sehingga gap teknologinya jauh lebih kredibel."
       },
       {
         id: "b1-p4",
         bab: "bab1",
-        loc: "Bab 1 • Paragraf 4",
-        score: "Kreativitas 20% + IPTEK 20%",
-        title: "Solusi & Kebaruan Alat Kita (Panggung Utama Anak RPL!)",
-        gist: "Kita bikin tongkat celup 3-in-1 mirip testo 270 seharga ±Rp410 ribu/unit yang menggabungkan 3 sensor sekaligus + AI offline (Edge-ML) di ESP32 untuk membedakan 4 kondisi minyak.",
+        loc: "Bab 1 • Paragraf 4–5 (Hal. 2)",
+        score: "Karsa Cipta (40%) + Tema + HKI (10%)",
+        title: "Solusi Terpadu (Hardware 3-in-1 + Edge-ML + App) & Target Luaran",
+        gist: "Tim S1 RPL menggabungkan tongkat celup 3-in-1 ekonomis (±Rp410 rb) dengan otak Edge Machine Learning offline di ESP32 dan Aplikasi Pendamping UMKM, mendukung Tema 2 & Tema 9, serta menargetkan prototipe siap uji, video, medsos, artikel, dan HKI.",
         points: [
-          "3 Sensor dalam 1 Ujung: Dielektrik (SS316–PTFE + TLC555), Optik (LED–fotodioda cor epoksi >120°C), Suhu (DS18B20).",
-          "Diproses offline oleh Edge Machine Learning di dalam chip ESP32.",
-          "Keluaran 4 kelas: Layak (termasuk bumbu gelap sehat), Waspada, Jelantah, Anomali Air."
+          "Fusi 3 sensor + Edge-ML luring ESP32 membedakan 4 kondisi nyata: Layak (termasuk bumbu gelap sehat), Waspada, Jelantah, Anomali Air.",
+          "Posisi hukum jujur: alat skrining cepat lapangan (rapid screening), bukan pengganti sertifikasi resmi lab pangan.",
+          "Target akhir: fase konstruksi hingga implementasi uji coba terbatas pada 5–10 UMKM Surabaya + Hak Cipta software/ML/app & Paten Sederhana probe 3-in-1."
         ],
-        raw: "Gagasan PKM-KC ini merupakan <mark>pengembangan dan penyempurnaan prototipe</mark> alat uji kelayakan minyak goreng yang memadukan kepraktisan tongkat celup ala testo 270 dengan biaya komponen ekonomis (<mark>±Rp410.000 per unit</mark>) serta kecerdasan perangkat lunak (<mark>edge machine learning</mark>). Kebaruan utama karya ini terletak pada fusi tiga sensor dalam satu ujung celup tahan panas 3-in-1—elektroda koaksial stainless steel 316 berpenyekat PTFE untuk pembacaan dielektrik berbasis osilator TLC555, celah optik LED–fotodioda bersegel epoksi tahan panas (>120°C), dan sensor suhu kedap air DS18B20—yang diproses secara luring (offline) oleh mikrokontroler ESP32.",
-        qa: "Kebaruan kami bukan sekadar bikin sensor murah, tapi menggabungkan 3 sinyal fisik dan melatih Edge-ML di ESP32 agar tetap akurat membedakan minyak bumbu gelap yang sehat vs jelantah vs oplosan air."
-      },
-      {
-        id: "b1-p5",
-        bab: "bab1",
-        loc: "Bab 1 • Paragraf 5",
-        score: "Posisi Hukum + Potensi HKI 10%",
-        title: "Posisi Skrining Cepat, Manfaat ke UMKM, & Target Luaran",
-        gist: "Alat kita diposisikan sebagai skrining cepat (bukan pengganti BPOM/lab), membantu pedagang tidak salah buang minyak bumbu yang masih layak, dan menargetkan artikel ilmiah + HKI.",
-        points: [
-          "Posisi hukum: alat skrining cepat lapangan (early-warning), bukan penerbit sertifikat lab.",
-          "Manfaat ke pedagang: hemat minyak (cegah salah buang) + catatan riwayat uji di aplikasi.",
-          "Potensi HKI (bobot 10%): Artikel Ilmiah, Hak Cipta kode/model, & Paten Sederhana ujung 3-in-1."
-        ],
-        raw: "Alat ini diposisikan sebagai perangkat <mark>skrining cepat lapangan</mark> dan bukan pengganti sertifikasi resmi laboratorium pangan. Bagi pelaku usaha mikro kuliner, manfaat langsungnya adalah <mark>mencegah pembuangan dini minyak berbumbu yang masih layak</mark>, menjaga mutu gorengan, serta menyediakan riwayat uji digital melalui aplikasi pendamping ringan dan rekomendasi penyaluran aman saat minyak telah rusak. Program ini ditargetkan menuntaskan fase konstruksi hingga implementasi uji coba terbatas berupa prototipe fungsional siap uji, video prototipe, akun media sosial edukasi, serta potensi artikel ilmiah dan Hak Kekayaan Intelektual.",
-        qa: "Alat kami skrining cepat di gerobak, bukan pengganti uji lab resmi. Justru untungnya buat pedagang, mereka tidak rugi membuang minyak bumbu gelap yang sebenarnya masih layak pakai."
+        raw: "Program PKM-KC ini merancang dan mewujudkan (<mark>fase konstruksi</mark>) prototipe terpadu ujung celup 3-in-1 ekonomis (<mark>±Rp410.000/unit</mark>) dengan <mark>Edge Machine Learning luring pada ESP32</mark> dan <mark>Aplikasi Pendamping UMKM terintegrasi BLE/Wi-Fi</mark>. Karya ini mendukung <mark>10 Tema Prioritas PKM 2026</mark> (Tema 2 &amp; Tema 9) hingga <mark>fase implementasi uji coba terbatas pada 5–10 UMKM Surabaya</mark>.",
+        qa: "Sebagai tim S1 RPL, nilai jual utama kami bukan bikin tongkat besi semata, melainkan kecerdasan Edge-ML koreksi silang di ESP32 yang terhubung ke aplikasi pencatat mutu dan penyaluran jelantah UMKM."
       },
       {
         id: "b2-1",
         bab: "bab2",
-        loc: "Bab 2 • Sub-bab 2.1",
-        score: "Landasan Teori Kimia",
-        title: "Reaksi Kimia Saat Minyak Dipanaskan Berulang",
-        gist: "Secara kimia, pemanasan berulang memecah trigliserida menjadi asam lemak bebas (FFA) dan gugus polar (TPM) yang menjadi dasar ukur alat kita.",
+        loc: "Bab 2 • Sub-bab 2.1 (Hal. 3)",
+        score: "Teori Pangan & Konteks Surabaya",
+        title: "Apa yang Terjadi di Minyak Saat Dipakai Berulang & Batas SNI 7709:2019",
+        gist: "Bagian ini menjelaskan teori dasar kimianya: minyak panas ketemu air makanan dan udara akan terpecah jadi FFA dan senyawa polar (TPM), lalu dibandingkannya dengan aturan SNI 7709:2019 dan realita UMKM Surabaya.",
         points: [
-          "3 reaksi rusak: hidrolisis (-> FFA), oksidasi, dan polimerisasi (-> polimer polar).",
-          "Acuan standar: SNI 7709:2019 (FFA <= 0,3%, Peroksida <= 10) dan TPM 24%–25%."
+          "3 reaksi perusak minyak: Hidrolisis (-> jadi FFA), Oksidasi, dan Polimerisasi (-> jadi senyawa polar/TPM).",
+          "Batas standar internasional: TPM >= 24%–25% wajib buang (Šegatin et al., 2020).",
+          "Batas standar Indonesia (SNI 7709:2019): FFA maks. 0,3%, Peroksida maks. 10 mek O2/kg, Kadar Air maks. 0,1%."
         ],
-        raw: "Pemanasan minyak nabati secara berulang bersama bahan pangan yang mengandung air dan oksigen memicu tiga reaksi kerusakan utama, yaitu hidrolisis, oksidasi termal, dan polimerisasi (Ganesan, Sukalingam and Xu, 2019). Reaksi hidrolisis memecah ikatan ester trigliserida menghasilkan asam lemak bebas (FFA), sedangkan oksidasi dan polimerisasi membentuk hidroperoksida, aldehida, keton, serta polimer trigliserida yang lebih polar (Šegatin, Žontar and Ulrih, 2020).",
-        qa: "FFA dan TPM itu berbeda secara definisi, tapi keduanya naik beriringan saat minyak dipanaskan berulang, sehingga perubahan polaritas minyak bisa dikalibrasi terhadap standar SNI."
+        raw: "Selama penggorengan celup berulang, trigliserida mengalami <mark>hidrolisis, oksidasi termal, dan polimerisasi</mark>. Di Indonesia, <mark>SNI 7709:2019</mark> menetapkan syarat FFA maksimum 0,3%, bilangan peroksida maksimum 10 mek O2/kg, dan kadar air maksimum 0,1%. Pengujian di Rungkut Surabaya dan Sidoarjo membuktikan minyak UMKM cepat melewati batas tersebut, sementara potensi jelantah Surabaya hampir 14.000 KL/tahun dapat diserap BSIS.",
+        qa: "Inti Bab 2.1 cuma menjelaskan kenapa minyak rusak secara kimia, angka batas resminya (SNI 0,3% FFA & 24–25% TPM), dan kenapa masalah itu nyata di Surabaya."
       },
       {
         id: "b2-2",
         bab: "bab2",
-        loc: "Bab 2 • Sub-bab 2.2",
-        score: "Bukti Jurnal Alat",
-        title: "Bukti Ilmiah Pipa Koaksial + IC TLC555 Bisa Baca %TPM",
-        gist: "Jurnal fisika & pertanian membuktikan konstanta dielektrik minyak naik saat jadi jelantah (3,0 -> 4,6), dan bisa dibaca murah pakai IC 555/TLC555 ke ESP32.",
+        loc: "Bab 2 • Sub-bab 2.2 (Hal. 3–4)",
+        score: "Teori Fisika 3 Sensor (Bahasa Simpel)",
+        title: "Kenapa Pipa Logam + IC TLC555 + Lampu Optik + Sensor Suhu Bisa Baca Rusaknya Minyak?",
+        gist: "Minyak rusak itu makin 'bermuatan listrik' (konstanta dielektrik naik dari ~3 ke ~4,67). Perubahan listrik itu diubah IC murah TLC555 jadi detak frekuensi untuk ESP32, lalu digabung cahaya optik dan suhu biar tidak salah baca.",
         points: [
-          "Konstanta dielektrik naik dari 3,0–3,2 ke >3,5–4,6 (Šegatin 2020; Usman 2023).",
-          "Sensor kapasitif punya korelasi R² = 0,83–0,95 terhadap testo 270 (Alkhaled 2015; Liu 2019).",
-          "IC 555 mengubah kapasitansi jadi frekuensi digital ke pin PCNT ESP32 (Misto 2019)."
+          "Analogi simpel dielektrik: Pipa luar & batang tengah itu seperti 2 pelat penampung muatan (kapasitor) yang celahnya diisi minyak. Makin rusak minyaknya, muatannya makin besar (εr naik 2,8 -> 4,67; Usman et al., 2023).",
+          "Bukti jurnal internasional (Khaled et al., 2015; Liu et al., 2019): sensor kapasitif punya akurasi korelasi kuat R² = 0,83–0,95 terhadap testo 270; dan IC 555 terbukti bisa dipakai membacanya dengan murah (Misto et al., 2019).",
+          "Titik buta sensor tunggal: dielektrik saja kacau kena air (εr ≈ 80) & suhu; optik saja (TCS3200, Dendi et al., 2024) tertipu warna bumbu -> makanya wajib digabung 3 sensor!"
         ],
-        raw: "Minyak goreng baru bersifat non-polar dengan konstanta dielektrik relatif berkisar <mark>3,0–3,2</mark> (Šegatin, Žontar and Ulrih, 2020), dan melonjak hingga di atas <mark>3,5–4,6</mark> pada kondisi jelantah (Usman, Rahman dan Papilaya, 2023). Alkhaled, Aziz and Rokhani (2015) serta Liu et al. (2019) membuktikan sensor kapasitif portabel mampu memprediksi nilai %TPM dengan koefisien determinasi kuat (<mark>R² ≈ 0,83–0,95</mark>) terhadap testo 270. Agar ekonomis tanpa chip konverter impor, perubahan kapasitansi diubah menjadi frekuensi gelombang kotak menggunakan osilator multivibrator astabil IC 555/TLC555 (Misto, Muhtarom dan Supriyadi, 2019) dan dihitung presisi oleh Pulse Counter (PCNT) pada ESP32.",
-        qa: "Rangkaiannya tidak mengarang, Bu/Pak; ada rujukan jurnal internasional MDPI/Elsevier serta jurnal nasional ELKOM yang memakai multivibrator IC 555."
+        raw: "Minyak goreng baru memiliki konstanta dielektrik sekitar <mark>2,8–3,2</mark> lalu melonjak hingga <mark>3,5–4,67</mark> pada kondisi jelantah (Usman, Rahman dan Papilaya, 2023). Perubahan kapasitansi diubah menjadi frekuensi memakai <mark>multivibrator IC 555/TLC555</mark> (Misto et al., 2019) lalu dihitung oleh <mark>Pulse Counter (PCNT) ESP32</mark>. Fusi 3 kanal (dielektrik + optik + DS18B20) mengatasi titik buta kontaminasi air (εr ≈ 80) dan bias bumbu gelap.",
+        qa: "Kami tidak mengarang prinsip sensornya: jurnal Elsevier, MDPI Sensors, dan jurnal Indonesia ELKOM sudah membuktikan dielektrik + IC 555 berkorelasi R² sampai 0,95 terhadap testo 270."
       },
       {
         id: "b2-3",
         bab: "bab2",
-        loc: "Bab 2 • Sub-bab 2.3 & Tabel 1",
-        score: "Justifikasi Fusi 3 Sensor + ML",
-        title: "Kenapa Harus Gabung 3 Sensor + Machine Learning?",
-        gist: "Sensor dielektrik saja gampang kacau kena suhu & air (εr ≈ 80), sensor cahaya saja ketipu bumbu gelap, maka jurnal Food Chemistry 2023 membuktikan perlu Machine Learning.",
+        loc: "Bab 2 • Sub-bab 2.3 & Tabel 1 (Hal. 4)",
+        score: "Panggung Utama Tim S1 RPL!",
+        title: "Kenapa Pakai Edge Machine Learning Offline + Aplikasi + UEQ-S?",
+        gist: "Kalau cuma pakai rumus 'if > angka sekian', alat gampang salah kalau jenis minyak dan suhunya beda-beda. Maka kita pakai AI ringan (Edge-ML) yang ditanam langsung di chip ESP32 supaya bisa mikir sendiri tanpa internet, lalu sync ke aplikasi UMKM.",
         points: [
-          "Air punya konstanta dielektrik ~80 -> bikin pembacaan dielektrik melonjak drastis.",
-          "Patil et al. (2023) di Food Chemistry sukses memprediksi TPC/TPM pakai supervised ML.",
-          "Tabel 1 membandingkan langsung alat kita vs testo 270 vs sensor optik tunggal."
+          "Bukti jurnal (Patil et al., 2023 di Food Chemistry): Machine Learning sukses memprediksi TPC/TPM dengan R² = 0,93–0,97 lintas 6 jenis minyak.",
+          "2 model ringan C++ di ESP32: (1) Regresi Polinomial buat tebak angka %TPM, (2) Decision Tree buat putuskan 4 kelas status secara tegas & bisa dijelaskan.",
+          "UEQ-S (Schrepp et al., 2017): kuesioner 8 pertanyaan singkat buat mengukur apakah pedagang UMKM merasa alat & aplikasi kita mudah dan nyaman dipakai.",
+          "Tabel 1 membandingkan 6 aspek: testo 270 vs sensor warna TCS3200 vs alat kita (unggul di Edge-ML + App + rekomendasi BSIS + harga ±Rp410rb)."
         ],
-        raw: "Pengukuran dielektrik tunggal sensitif terhadap fluktuasi suhu dan kontaminasi air (εr ≈ 80), sedangkan sensor optik berbasis hukum Beer–Lambert gagal membedakan minyak gelap berbumbu dari minyak rusak (Thye et al., 2026). <mark>Patil et al. (2023)</mark> menunjukkan bahwa algoritma supervised machine learning mampu memprediksi kadar TPC/TPM secara akurat melintasi berbagai jenis minyak dan durasi goreng. Oleh sebab itu, prototipe ini menggabungkan frekuensi dielektrik (TLC555), transmitansi cahaya (LED–fotodioda), dan suhu (DS18B20) ke model Edge Machine Learning luring pada ESP32.",
-        qa: "Justru di UMKM Indonesia minyak sering bercampur uap/tetesan air dan bumbu gelap. Fusi 3 sensor + ML menyelesaikan dua jebakan tersebut sekaligus."
+        raw: "<mark>Patil et al. (2023)</mark> membuktikan algoritma supervised machine learning memprediksi kadar TPC/TPM secara presisi (<mark>R² = 0,93–0,97</mark>). Pendekatan ini diadaptasi menjadi <mark>Edge Machine Learning 100% luring di ESP32</mark> dengan fitur koreksi silang (Δf_comp &amp; A_opt), disinkronkan via BLE/Wi-Fi ke Aplikasi UMKM, dan dievaluasi memakai <mark>UEQ-S (Schrepp, Hinderks dan Thomaschewski, 2017)</mark>.",
+        qa: "Di Bab 2.3 ini porsi keilmuan RPL kami: bukan sekadar threshold statis, tapi feature engineering koreksi silang dan model ganda C++ offline di ESP32 plus kuesioner UEQ-S terstandar."
       },
       {
         id: "b3-1",
         bab: "bab3",
-        loc: "Bab 3 • Sub-bab 3.1 & Gambar 1",
-        score: "Tahap Pelaksanaan (15%)",
-        title: "4 Tahap Konstruksi Prototipe Selama 4 Bulan",
-        gist: "Pengerjaan dibagi rapi menjadi 4 tahap berurutan: Desain -> Fabrikasi & Coding -> Uji Lab KAN -> Pelatihan AI & Uji Coba UMKM.",
+        loc: "Bab 3 • Sub-bab 3.1 & Gambar 1 (Hal. 5)",
+        score: "Wajib Panduan (Data Sekunder + Alur)",
+        title: "Langkah Awal: Kumpulkan Data Sekunder, Survei UMKM, & 4 Tahap Kerja",
+        gist: "Sebelum bikin alat, tim wajib mengumpulkan data sekunder (aturan SNI, datasheet komponen, daftar bank sampah BSIS Surabaya) dan survei kebiasaan UMKM, lalu mengeksekusinya dalam 4 tahap selama 4 bulan.",
         points: [
-          "Tahap 1: Kajian literatur & desain mekanik-elektronik 3-in-1.",
-          "Tahap 2: Pemesinan ujung sensor, PCB lokal, casing 3D PETG, & firmware ESP32.",
-          "Tahap 3 & 4: Pengambilan sampel, uji Lab KAN, pelatihan Edge-ML, & uji UMKM."
+          "Panduan PKM-KC Hal. 10 mewajibkan Bab 3 dimulai dari pengumpulan data sekunder untuk desain awal.",
+          "Pemetaan lapangan: cari tahu suhu minyak hangat pasca-angkat (25–80°C), menu berbumbu gelap, dan direktori lokasi setor jelantah (BSIS & pengepul Surabaya).",
+          "4 Tahap berurutan (Gambar 1): Tahap 1 Inspirasi/Desain -> Tahap 2 Konstruksi Probe & Firmware -> Tahap 3 Validasi Lab KAN -> Tahap 4 Edge-ML, App & Uji UMKM."
         ],
-        raw: "Pelaksanaan program dirancang selama empat bulan di laboratorium Telkom University Surabaya dan mitra pengujian eksternal sesuai tahapan pada Gambar 1 (Tahap 1 Kajian & Desain -> Tahap 2 Fabrikasi & Firmware -> Tahap 3 Sampel UMKM & Uji Lab KAN -> Tahap 4 Edge-ML, App, & Uji Keandalan).",
-        qa: "Alurnya berurutan sehingga firmware & hardware selesai dulu di bulan 1–2 sebelum sampel dibawa ke lab KAN dan dipakai melatih model ML di bulan 3."
+        img: { src: "alur-pelaksanaan-pkm-kc.png", w: 1640, h: 320, alt: "Gambar 1. Bagan Alir Empat Tahap Konstruksi dan Validasi Prototipe PKM-KC", cap: "Gambar 1 pada Proposal v2 — Bagan Alir 4 Tahap Konstruksi & Validasi" },
+        raw: "Pelaksanaan diawali dengan <mark>pengumpulan data sekunder</mark> meliputi regulasi SNI 7709:2019, batas TPM 24%–25%, datasheet komponen, literatur kalibrasi, serta pemetaan kebutuhan praktis pelaku UMKM dan <mark>direktori titik setor minyak jelantah Surabaya (BSIS dan pengepul biodiesel)</mark>.",
+        qa: "Sesuai panduan PKM-KC, kami tidak langsung menyolder komponen—Tahap 1 kami mulai dari kajian data sekunder SNI/datasheet dan pemetaan kebutuhan nyata UMKM serta titik setor BSIS Surabaya."
       },
       {
         id: "b3-2a",
         bab: "bab3",
-        loc: "Bab 3 • Sub-bab 3.2 (Poin 1)",
-        score: "Desain Mekanis Anti-Panas",
-        title: "Konstruksi Ujung Celup 3-in-1 (0% Papan PCB Kena Minyak)",
-        gist: "Tidak ada papan elektronik yang masuk ke minyak panas; yang dicelup cuma pipa stainless 316 berpenyekat Teflon (260°C), LED+fotodioda tercor epoksi >120°C, dan probe DS18B20.",
+        loc: "Bab 3 • Sub-bab 3.2 & Gambar 2 (Hal. 5–6)",
+        score: "Arsitektur End-to-End (S1 RPL)",
+        title: "Peta Besar Cara Kerja Alat dari Ujung Celup Sampai Aplikasi HP (Gambar 2)",
+        gist: "Bayangkan 3 blok berurutan: (1) Ujung tongkat celup 3 sensor ambil data -> (2) Chip ESP32 saring derau & jalankan AI offline (<10 detik) -> (3) Kirim lewat Bluetooth/Wi-Fi ke Aplikasi HP pedagang.",
         points: [
-          "Suhu kerja aman: 25°C–80°C (minyak hangat setelah penggorengan).",
-          "Pipa luar SS316 12 mm (6 lubang sirkulasi) + as inti 6 mm + 2 cincin PTFE.",
-          "Celah optik 5 mm (LED & fotodioda berhadapan), disegel epoksi tahan panas & dicek OL di multimeter."
+          "Blok 1 (Hardware aman panas): TIDAK ADA papan PCB yang dicelup ke minyak! Yang masuk minyak hanya pipa Stainless 316 + cincin Teflon (tahan 260°C), LED–fotodioda dicor resin epoksi (>120°C), dan probe suhu DS18B20.",
+          "Semua elektronik (ESP32, TLC555, OLED, 3 LED, buzzer, baterai 18650 + USB-C) aman di dalam gagang cetak 3D bahan PETG.",
+          "Detail pin ESP32 & foto 3D lengkapnya ditaruh di Lampiran 5 supaya Bab 3 fokus pada kecerdasan sistem."
         ],
-        raw: "Ujung celup berbentuk tongkat probe (suhu kerja 25°C–80°C) <mark>tanpa komponen PCB yang tercelup ke minyak</mark>. Bagian dielektrik terdiri atas pipa luar stainless steel 316 (diameter luar 12 mm, enam lubang sirkulasi) dan as inti 6 mm yang dipisahkan dua cincin PTFE (tahan hingga 260°C). Di bawahnya terdapat celah optik 5 mm dengan LED 5 mm dan fotodioda 5 mm berhadapan yang seluruh kakinya <mark>disegel resin epoksi tahan panas (>120°C)</mark> serta diuji bebas hubung singkat memakai multimeter. Probe suhu DS18B20 kedap air dipasang sejajar pada sisi luar ujung sensor.",
-        qa: "Ujung sensor kami tahan panas karena tidak ada chip PCB di ujung celupnya—hanya stainless 316, Teflon 260°C, dan kaki optik yang dicor penuh resin epoksi tahan panas."
+        img: { src: "arsitektur-sistem-terpadu.png", w: 1800, h: 740, alt: "Gambar 2. Diagram Blok Arsitektur Sistem Terpadu", cap: "Gambar 2 (Baru di Proposal v2) — Arsitektur End-to-End Hardware + Edge-ML + App UMKM" },
+        raw: "Selaras dengan kompetensi S1 Rekayasa Perangkat Lunak tim, prototipe dirancang dalam <mark>arsitektur berlapis (end-to-end)</mark> mulai dari akuisisi sensor celup 3-in-1 (tanpa PCB tercelup, suhu kerja 25°C–80°C), pemrosesan <mark>Edge-ML luring di ESP32</mark>, komunikasi BLE/Wi-Fi, hingga Aplikasi Pendamping UMKM.",
+        qa: "Gambar 2 ini rangkuman utuh sistem kami dari kiri ke kanan: ujung sensor celup tahan panas -> pengolahan Edge-ML di ESP32 -> sinkronisasi BLE/Wi-Fi ke aplikasi UMKM."
       },
       {
         id: "b3-2b",
         bab: "bab3",
-        loc: "Bab 3 • Sub-bab 3.2 (Poin 2)",
-        score: "Arsitektur ESP32 & App",
-        title: "Isi Gagang Utama, Edge-ML Offline, & Aplikasi Pendamping",
-        gist: "Semua elektronik (ESP32, TLC555, OLED, 3 LED, baterai 18650, USB-C TP4056) masuk ke gagang 3D PETG, mengolah AI offline <10 detik, lalu sync ke aplikasi via BLE/Wi-Fi.",
+        loc: "Bab 3 • Sub-bab 3.2 Poin 2 (Hal. 6)",
+        score: "Bedah Dalam: Pipeline Edge-ML",
+        title: "5 Langkah Kerja Otak AI Offline di Dalam ESP32 (Dijelaskan Sederhana!)",
+        gist: "Saat pedagang pencet tombol ukur, kode di ESP32 melakukan 5 langkah otomatis dalam <10 detik: ambil 20 bacaan -> cek suhu aman -> hitung rasio silang dielektrik vs warna -> jalankan AI -> simpan log di memori.",
         points: [
-          "Pin utama: GPIO 4 (frekuensi TLC555), GPIO 34 (ADC1 fotodioda), GPIO 5 (DS18B20), GPIO 21/22 (OLED).",
-          "Thermal guard otomatis menolak ukur kalau minyak <25°C atau >80°C.",
-          "Model scikit-learn diekspor ke C++ statis di ESP32 (100% jalan tanpa internet)."
+          "Langkah 1 (Trimmed Moving Average): Ambil 20 bacaan cepat lalu buang angka ekstrem atas-bawah supaya tidak goyang kena gelembung minyak.",
+          "Langkah 2 (Thermal Guard): Kalau minyak >80°C (terlalu panas) atau <25°C, layar otomatis menolak ukur biar akurat dan sensor awet.",
+          "Langkah 3 (Fitur Silang R_cross = Δf_comp / (A_opt + ε)): Ini rumus 'jurus pamungkas'! Kalau warna gelap (A_opt tinggi) tapi dielektrik normal (Δf_comp rendah), rasio kecil -> AI tahu itu minyak bumbu sehat!",
+          "Langkah 4–5 (Dual-Model C++ Statis + Ring Buffer): Model Python (scikit-learn) diubah jadi kode C++ murni (tanpa internet, anti-crash memori) untuk prediksi %TPM + 4 kelas, lalu 200 log terakhir disimpan di memori NVS ESP32."
         ],
-        raw: "Modul ESP32 DevKit V1, osilator TLC555 (DIP-8 pada PCB lokal), layar OLED 0,96\" (I2C GPIO 21/22), tiga LED indikator, buzzer, serta baterai 18650 dengan pengisi daya USB-C TP4056 ditempatkan dalam gagang cetak 3D berbahan filamen PETG. Sinyal frekuensi dielektrik masuk ke pin PCNT GPIO 4, pembagi tegangan fotodioda ke ADC1 GPIO 34, dan suhu DS18B20 ke GPIO 5. Model regresi polinomial dan Decision Tree yang dilatih di Python (scikit-learn) diekspor menjadi kode C++ statis pada ESP32 untuk <mark>klasifikasi luring (<10 detik)</mark> dan disinkronkan via BLE/Wi-Fi ke aplikasi pendamping ringan UMKM.",
-        qa: "Model AI-nya dilatih di laptop lalu diekspor jadi kode C++ di dalam ESP32, sehingga di gerobak pedagang alat tetap bisa memprediksi meski tanpa Wi-Fi atau paket data."
+        raw: "Kecerdasan analitis berjalan 100% luring di ESP32 melalui lima tahap: (i) akuisisi 20 sampel <mark>trimmed moving average</mark>; (ii) <mark>thermal guard</mark> 25°C–80°C; (iii) ekstraksi 4 fitur termasuk fitur koreksi silang <mark>R_cross = Δf_comp / (A_opt + ε)</mark>; (iv) inferensi dual-model C++ statis (<mark>Regresi Polinomial + Decision Tree 4 kelas</mark>) <10 detik; dan (v) penyimpanan <mark>ring buffer 200 log</mark> di NVS/SPIFFS.",
+        qa: "Inti Edge-ML kami ada di 5 tahap itu, Bu/Pak: saring noise 20 sampel, kunci suhu lewat thermal guard, hitung rasio silang dielektrik-optik biar tidak tertipu bumbu gelap, jalankan model C++ statis tanpa internet, dan simpan 200 log lokal."
+      },
+      {
+        id: "b3-2c",
+        bab: "bab3",
+        loc: "Bab 3 • Sub-bab 3.2 Poin 3 (Hal. 6)",
+        score: "Bedah Dalam: BLE & Aplikasi UMKM",
+        title: "Cara Kirim Data ke HP & 4 Fitur Aplikasi Pendamping UMKM",
+        gist: "Alat kirim data ringkas via Bluetooth hemat daya (BLE) atau Wi-Fi lokal ke aplikasi ringan (PWA) di HP pedagang yang berisi status bahasa awam, grafik tren, edukasi, dan tombol panduan setor jelantah ke BSIS.",
+        points: [
+          "Komunikasi hemat daya: Bluetooth Low Energy (BLE GATT) kirim data JSON kecil ({id, tpm, cls, temp, opt}) + cadangan Wi-Fi lokal.",
+          "Offline-first PWA: jalan ringan di HP Android murah pedagang meski sedang tidak ada kuota/sinyal.",
+          "4 Fitur Aplikasi: (a) Status warna + pesan tindakan non-teknis; (b) Riwayat & grafik harian per wajan (cegah salah buang); (c) Edukasi penyaringan/suhu; (d) Rekomendasi penyaluran ke BSIS & pengepul biodiesel Surabaya saat status JELANTAH."
+        ],
+        raw: "Data disinkronkan melalui <mark>BLE GATT</mark> dengan muatan JSON ringkas ({id, tpm, cls, temp, opt}) serta fallback Wi-Fi lokal menuju Aplikasi Pendamping UMKM (<mark>PWA/seluler offline-first</mark>) dengan empat fitur: dasbor non-teknis, riwayat &amp; tren harian, edukasi keamanan pangan, serta <mark>rekomendasi penyaluran jelantah ke BSIS &amp; pengepul Surabaya</mark>.",
+        qa: "Pedagang tidak perlu paham angka dielektrik atau TPM—aplikasi menerjemahkannya ke bahasa sehari-hari, mencatat tren harian, dan kalau sudah jelantah langsung memunculkan panduan serta daftar lokasi setor ke BSIS Surabaya."
       },
       {
         id: "b3-3",
         bab: "bab3",
-        loc: "Bab 3 • Sub-bab 3.3",
+        loc: "Bab 3 • Sub-bab 3.3 (Hal. 6–7)",
         score: "Validasi Lab KAN (Ground Truth)",
-        title: "Protokol Kalibrasi 5 Sampel Lab KAN -> >150 Titik Data ML",
-        gist: "Kita uji 5 sampel kunci di Lab terakreditasi KAN (BSPJI Surabaya / Sucofindo) mengacu SNI 7709:2019, lalu diperbanyak sah lewat pencampuran proporsional & variasi suhu jadi >150 data.",
+        title: "Protokol Kalibrasi 5 Sampel Lab KAN -> Jadi >150 Titik Data ML",
+        gist: "Kita kirim 5 sampel minyak kunci ke Lab Terakreditasi KAN (BSPJI Surabaya / Sucofindo) untuk dapat hasil resmi SNI 7709:2019, lalu kita campur bertahap & ukur di 5 suhu sampai terkumpul >150 data latih AI yang sah.",
         points: [
-          "5 sampel uji lab: S1 (baru 0x), S2 (2x), S3 (kritis 4–5x), S4 (bumbu gelap 2x = edge case), S5 (jelantah >8x).",
-          "Diperbanyak jadi >150 titik data: campur S1:S5 (100:0 s.d. 0:100) × 5 suhu (35–75°C) × 5 ulangan + kontrol air 1–3%.",
-          "Anggaran uji lab dijaga pas Rp1.000.000 (batas maksimal aturan RAB PKM-KC)."
+          "5 sampel resmi Lab KAN (Rp1.000.000 pas batas maksimal!): S1 (baru 0×), S2 (2× goreng), S3 (kritis 4–5×), S4 (bumbu gelap 2× = uji kasus tepi!), S5 (jelantah >8×).",
+          "Trik ilmiah hemat biaya: campur S1 (baru) & S5 (jelantah) pada rasio 100:0, 75:25, 50:50, 25:75, 0:100 × 5 suhu (35–75°C) × 5 ulangan + kontrol air 1–3% -> terkumpul >150 data kalibrasi valid!"
         ],
-        raw: "Validasi ground truth dilakukan di <mark>Laboratorium Terakreditasi KAN (SNI ISO/IEC 17025)</mark>, yakni <mark>BSPJI Surabaya (Kemenperin) atau PT Sucofindo Cabang Surabaya</mark>, mengacu parameter SNI 7709:2019. Lima sampel kunci diuji resmi: S1 baru (0x), S2 pakai ringan (2x), S3 zona transisi (4–5x), <mark>S4 minyak berbumbu gelap (2x) sebagai edge case</mark>, dan S5 jelantah (>8x). Sampel tersertifikasi S1 dan S5 kemudian dicampur proporsional (100:0 s.d. 0:100), diukur lima kali pada lima tingkat suhu (35°C–75°C), dan ditambah kontrol air 1%–3% hingga membentuk <mark>>150 titik data valid</mark>.",
-        qa: "Lima sampel lab KAN itu jangkar kimia resminya (ground truth). Dari jangkar resmi itu kami buat kurva pencampuran dan sapuan suhu 35–75°C sehingga dataset ML jadi >150 titik tanpa menjebol batas biaya lab Rp1 juta."
+        raw: "Pengujian resmi di <mark>BSPJI Surabaya / PT Sucofindo Surabaya (SNI 7709:2019)</mark> pada 5 sampel kunci (S1 baru, S2 2×, S3 4–5×, <mark>S4 bumbu gelap 2× sebagai edge case</mark>, S5 jelantah >8×). Pencampuran proporsional S1:S5 pada 5 suhu (35°C–75°C) × 5 ulangan + kontrol air 1%–3% menghasilkan <mark>>150 titik data valid</mark>.",
+        qa: "Karena batas sewa lab PKM maksimal Rp1 juta, 5 sampel kunci itu jadi jangkar kimia resmi Lab KAN, lalu kami bentuk kurva pencampuran dan sapuan suhu agar dataset ML >150 titik tetap valid secara ilmiah."
       },
       {
         id: "b3-4",
         bab: "bab3",
-        loc: "Bab 3 • Sub-bab 3.4 & Tabel 2",
-        score: "Keterukuran Objektif",
-        title: "5 Target Angka Keberhasilan & Uji Coba ke 5–10 UMKM",
-        gist: "Tidak ada klaim subjektif; semua diukur lewat 5 ambang batas angka yang jelas plus uji kebergunaan UEQ-S pada 5–10 pelaku UMKM kuliner Surabaya.",
+        loc: "Bab 3 • Sub-bab 3.4 & Tabel 2 (Hal. 7)",
+        score: "6 Target Angka Keterukuran",
+        title: "6 Indikator Lulus Uji (Hardware, AI, Bluetooth, & Pedagang UMKM)",
+        gist: "Tidak ada klaim 'cepat/mudah' tanpa angka! Semua komponen sistem diikat dengan 6 target angka terukur, termasuk uji sinkronisasi BLE dan uji coba ke 5–10 UMKM Surabaya.",
         points: [
-          "Akurasi Regresi: R² >= 0,85 dan MAE <= 2,0% | Klasifikasi 4 kelas: akurasi >= 85%.",
-          "Kecepatan & Stabilitas: respons < 10 detik, RSD < 3%.",
-          "Ketahanan fisik: tahan 75°C selama 15 menit (tahanan OL) | Uji UMKM: task completion >= 90% & UEQ-S kategori Good."
+          "AI Regresi & Klasifikasi: R² >= 0,85, MAE <= 2,0%, Akurasi 4 kelas >= 85%, bias bumbu gelap < 10%.",
+          "Hardware & Kecepatan: waktu ukur < 10 detik, stabilitas RSD < 3%, tahan celup minyak 75°C selama 15 menit (tahanan OL / tak konslet).",
+          "Software & Pengguna: kirim log BLE/Wi-Fi >= 95% sukses (< 3 detik); uji UMKM 5–10 pedagang: task completion >= 90% & skor UEQ-S kategori Good."
         ],
-        raw: "Pengujian mencakup validasi teknis laboratorium (Tabel 2) dan uji coba fungsional terbatas pada <mark>5–10 pelaku usaha mikro gorengan di Surabaya</mark> menggunakan instrumen Short User Experience Questionnaire (UEQ-S) serta pengukuran task completion. Target: <mark>R² >= 0,85, MAE <= 2,0%, akurasi >= 85%, waktu respons < 10 detik, RSD < 3%</mark>, serta ketahanan celup 75°C selama 15 menit.",
-        qa: "Setiap klaim akurat dan cepat kami ikat dengan angka terukur seperti R² >= 0,85 dan waktu baca <10 detik, bukan sekadar perasaan."
+        raw: "Tabel 2 mengikat enam kategori uji: <mark>Akurasi Regresi Edge-ML</mark> (R² >= 0,85; MAE <= 2,0%), <mark>Klasifikasi 4 Kelas</mark> (>= 85%; bias bumbu < 10%), <mark>Stabilitas</mark> (< 10 dtk; RSD < 3%), <mark>Ketahanan Celup 75°C</mark> (OL), <mark>Sinkronisasi BLE &amp; App</mark> (>= 95%; < 3 dtk), serta <mark>Penerimaan UMKM</mark> (task completion >= 90%; UEQ-S Good).",
+        qa: "Setiap aspek—mulai dari fisika ujung celup, akurasi ML, stabilitas Bluetooth/aplikasi, sampai kemudahan pakai bagi pedagang—sudah punya angka target lulus uji di Tabel 2."
       },
       {
         id: "b4-rab",
         bab: "bab4",
-        loc: "Bab 4 • Sub-bab 4.1 (Tabel 3)",
-        score: "Anggaran Biaya (5%)",
-        title: "RAB Total Rp8.500.000 (Patuh Semua Batas Persentase PKM-KC)",
-        gist: "Total anggaran Rp8,5 juta (Belmawa Rp7,5 jt + PT Rp1 jt), dengan porsi operasional >90% dan sudah memasukkan uji lab KAN Rp1 juta serta ads medsos Rp450 ribu.",
+        loc: "Bab 4 • Sub-bab 4.1 (Tabel 3 & Lampiran 2)",
+        score: "RAB Bersih • 0% Kuota/Konsumsi",
+        title: "RAB Total Rp8.500.000 (Sudah Pecah Satuan & Hapus Pos Kuota Tim!)",
+        gist: "Total Rp8,5 juta (Belmawa Rp7,5 jt + PT Rp1 jt), operasional 92,35% (>=80%), SEMUA item dipecah satuan (<Rp500 rb/item), dan NOL biaya makan/honor/kuota internet untuk mahasiswa!",
         points: [
-          "Bahan Habis Pakai: Rp4.950.000 (58,24% <= 60%).",
-          "Sewa & Jasa: Rp1.250.000 (14,71% <= 15% — Uji Lab KAN Rp1.000.000 + Server/Jurnal Rp250.000).",
-          "Transportasi: Rp1.050.000 (12,35% <= 30%) | Lain-lain: Rp1.250.000 (14,71% <= 15% — Bubut, 3D Print, Ads Rp450rb, Paket Data)."
+          "Bahan Habis Pakai: Rp4.950.000 (58,24% <= 60%) — dipecah jadi 10 pos rinci (ESP32, sensor, baterai, SS316/PTFE, PETG, PCB, 30 L minyak uji, botol/alkohol, solder/multimeter, 2 rim HVS & ATK).",
+          "Sewa & Jasa: Rp1.250.000 (14,71% <= 15%) — Uji Lab KAN Rp1.000.000 + server/hosting/domain 4 bln Rp250.000.",
+          "Transportasi: Rp1.050.000 (12,35% <= 30%) | Lain-lain: Rp1.250.000 (14,71% <= 15%) — Jasa bubut Rp420rb + Jasa 3D print/PCB Rp380rb + Ads wajib medsos Rp450rb (pos kuota tim sudah dihapus bersih!)."
         ],
-        raw: "Sumber dana terdiri atas dana usulan Belmawa sebesar <mark>Rp7.500.000,00</mark> dan dana pendamping Perguruan Tinggi sebesar <mark>Rp1.000.000,00</mark> (total <mark>Rp8.500.000,00</mark>), dengan komposisi operasional >80% dan memenuhi seluruh batas persentase pos Lampiran 4 Panduan PKM-KC (Bahan 58,24%, Sewa & Jasa 14,71%, Transportasi 12,35%, Lain-lain 14,71%).",
-        qa: "Uji lab KAN pas di batas maksimal Rp1 juta dan pos sewa total tetap di bawah 15%; jasa bubut & 3D print masuk ke pos Lain-lain (jasa bengkel/percetakan produk) sesuai format Lampiran 4."
+        raw: "Total anggaran <mark>Rp8.500.000,00</mark> (Belmawa Rp7.500.000 + PT Rp1.000.000) dengan proporsi operasional <mark>92,35% (>= 80%)</mark>, administrasi 7,65% (<= 20%), seluruh harga satuan &lt;Rp500.000/item, serta bebas item terlarang (<mark>nol honorarium, konsumsi, dan kuota pribadi tim</mark>).",
+        qa: "Seluruh anggaran sudah dipecah per item satuan tanpa paket gelondongan, uji lab pas Rp1 juta, ads medsos Rp450 ribu, dan tidak ada satu rupiah pun untuk konsumsi, honor, atau kuota pribadi mahasiswa."
       },
       {
         id: "b4-jad",
         bab: "bab4",
-        loc: "Bab 4 • Sub-bab 4.2 (Tabel 4)",
-        score: "Penjadwalan & Personalia (5%)",
-        title: "Jadwal 4 Bulan & Pembagian Peran Tim Full S1 RPL",
-        gist: "Jadwal 4 bulan dibagi untuk 7 kegiatan utama dan 4 peran fungsional (Ketua/Edge-ML, Firmware ESP32, Mekanik Probe & Lab KAN, App Pendamping & Publikasi).",
+        loc: "Bab 4 • Sub-bab 4.2 (Tabel 4 & Lampiran 3)",
+        score: "Jadwal 4 Bulan & Peran 4 Anak RPL",
+        title: "Jadwal 4 Bulan (Repeat Header Rows) & Pembagian 4 Peran S1 RPL",
+        gist: "Pekerjaan 4 bulan dibagi rata ke 4 mahasiswa S1 RPL (Edge-ML, Firmware/BLE, Integrasi Probe/Lab KAN, Aplikasi UMKM/UEQ-S/Medsos) dan tabel jadwal sudah mengulang judul kolom otomatis antar halaman.",
         points: [
-          "Bulan 1–2: Desain, bubut SS316–PTFE, casing PETG, & firmware ESP32.",
-          "Bulan 2–3: Sampel UMKM, uji Lab KAN, & pelatihan model Edge-ML.",
-          "Bulan 3–4: Aplikasi pendamping BLE/Wi-Fi, uji coba UMKM, video prototipe, & ads medsos."
+          "Ketua (12 jam/mgg): Koordinasi, arsitektur sistem, pelatihan Edge-ML Python -> C++, & kalibrasi Lab KAN.",
+          "Anggota 1 (10 jam/mgg): Rangkaian TLC555/PCB lokal, firmware ESP32 (PCNT, ADC1, thermal guard, NVS), & protokol BLE/Wi-Fi.",
+          "Anggota 2 (10 jam/mgg): Data sekunder, koordinasi bengkel bubut SS316–PTFE & 3D print PETG, sampel Lab KAN, & uji keandalan.",
+          "Anggota 3 (10 jam/mgg): Aplikasi Pendamping UMKM (PWA/Mobile + rekomendasi BSIS), evaluasi UEQ-S, video prototipe, & medsos ber-ads."
         ],
-        raw: "Pelaksanaan kegiatan PKM-KC dijadwalkan selama 4 (empat) bulan sesuai format bar chart pada Tabel 4, mencakup kajian desain, pemesinan SS316–PTFE, perakitan TLC555 & firmware ESP32, uji Lab KAN, pelatihan Edge-ML, aplikasi pendamping & uji UMKM, serta publikasi ber-ads.",
-        qa: "Pembagian tugas dirancang agar anggota S1 RPL fokus di firmware, Edge-ML, dan aplikasi, sementara pemesinan logam dan casing 3D memanfaatkan bengkel bubut & jasa 3D print lokal Surabaya."
+        raw: "Tabel 4 memetakan 7 kegiatan selama 4 bulan dengan fitur <mark>Repeat Header Rows</mark> aktif saat melintasi halaman 8–9. Lampiran 3 memuat 4 peran fungsional S1 RPL ditambah <mark>pengingat agar 4 mahasiswa berasal dari minimal 2 angkatan berbeda</mark>.",
+        qa: "Pembagian tugas dirancang sesuai kekuatan anak RPL: 3 anggota fokus di Edge-ML, firmware/BLE, dan aplikasi UMKM, sedangkan pengerjaan logam presisi & cetak 3D memanfaatkan jasa bengkel lokal."
       },
       {
         id: "lamp",
         bab: "lampiran",
-        loc: "Lampiran 1–6 & Daftar Pustaka",
-        score: "Syarat Lolos Tahap 1",
-        title: "6 Lampiran Wajib + 10 Referensi Harvard Anti-Diskualifikasi",
-        gist: "Daftar Pustaka memakai 10 sumber asli tanpa 'et al.'/'dkk', dan 6 Lampiran wajib sudah lengkap termasuk gambar 3D di Lampiran 5.",
+        loc: "Lampiran 1–6 & 17 Daftar Pustaka",
+        score: "Audit Administrasi Lolos Tahap 1",
+        title: "Checklist Lengkap 6 Lampiran & 17 Referensi Harvard Anti-Gugur Tahap 1",
+        gist: "Seluruh celah administratif di v1 sudah dibereskan 100%: 5 lembar biodata lengkap tanda tangan basah, NIP/NUPTK, RAB rinci, Surat Pernyataan 1 halaman utuh dengan tautan PanduanGenAI, dan Gambar L5.2 rapi bebas terpotong.",
         points: [
-          "Daftar Pustaka: 10 sumber asli (Ganesan, BSN SNI 7709:2019, Segatin, Alkhaled, Liu, Misto, Usman, Patil, Testo, Thye), semua penulis ditulis lengkap.",
-          "Lampiran 1 & 4: WAJIB tanda tangan basah asli & scan 1 halaman penuh (plus materai Rp10.000 di Lampiran 4).",
-          "Lampiran 5: Sudah tertanam 2 render 3D + tabel pinout ESP32 | Lampiran 6: Cek Turnitin/iThenticate <= 25%."
+          "Daftar Pustaka (Hal. 9–10): 17 pustaka terverifikasi (10 Indonesia/Surabaya + 7 Global), seragam Harvard ('dan', 'hlm.', tanpa 'et al.'/'dkk'), Thye IJRISS sudah diganti Dendi et al. (2024), Khaled (2015) & DOI Liu/Misto/Usman sudah dibetulkan.",
+          "Lampiran 1 (Hal. 11–15): 5 lembar terpisah utuh 1 halaman (Ketua, Anggota 1, Anggota 2, Anggota 3, Dosen Pendamping berkolom NIP/NUPTK) lengkap blok tanda tangan basah! Ingat: minimal 2 angkatan berbeda.",
+          "Lampiran 4 (Hal. 18): SURAT PERNYATAAN KETUA TIM PENGUSUL utuh 1 halaman, tahun 2027, sudah ada tautan (https://s.id/PanduanGenAI), nol kalimat duplikat!",
+          "Lampiran 5 (Hal. 19–20): Gambar L5.1 & L5.2 + Tabel L5.1 Pin ESP32 tertata rapi tanpa caption terpotong | Lampiran 6 (Hal. 21): Uji similaritas <= 25%."
         ],
-        raw: "Bagian akhir memuat 10 pustaka gaya Harvard terurut alfabetis tanpa singkatan et al./dkk, diikuti 6 Lampiran wajib PKM-KC: (1) Biodata Ketua, Anggota & Dosen Pendamping, (2) Justifikasi Anggaran rinci Rp8,5 juta, (3) Susunan Tim, (4) Surat Pernyataan Ketua bermeterai Rp10.000, (5) Gambaran Teknologi lengkap dengan 2 gambar 3D & pinout ESP32, serta (6) Hasil Uji Similaritas <= 25%.",
-        qa: "Semua syarat administrasi Tahap 1—mulai dari format TNR 12 spasi 1,15, batas <=10 halaman inti (saat ini 7 halaman inti), tanpa sampul/abstrak, hingga tanda tangan basah 1 halaman penuh—sudah disiapkan di template Word."
+        raw: "Format resmi terpenuhi 100%: <mark>Bagian Inti pas 10 halaman (hal. 1–10)</mark>, TNR 12 pt, spasi 1,15, margin 4-3-3-3 cm, nomor halaman romawi sudut kanan bawah (i) dan arab sudut kanan atas (1–21), tanpa halaman sampul/abstrak/pengesahan.",
+        qa: "Semua syarat rawan gugur Tahap 1—jumlah halaman <=10, biodata terpisah per anggota, NIP/NUPTK, tautan PanduanGenAI, tanda tangan basah 1 halaman penuh, dan akurasi hitung RAB—sudah lolos audit."
       }
     ];
 
-    const STORAGE_KEY = "pkmkc2027_understood_ids_v1";
+    const STORAGE_KEY = "pkmkc2027_understood_ids_v2";
     let understood = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
     let activeFilter = "all";
-    let allOpen = false;
 
     const container = document.getElementById("cards-container");
     const progressPill = document.getElementById("progress-pill");
@@ -618,13 +730,23 @@
       progressPill.textContent = `Sudah Paham: ${validCount} / ${ITEMS.length}`;
     }
 
+    function syncToggleAllState() {
+      const detailsEls = [...container.querySelectorAll("details")];
+      const allOpen = detailsEls.length > 0 && detailsEls.every(d => d.open);
+      toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+      toggleAllBtn.textContent = allOpen ? "Tutup Semua Teks Asli" : "Buka Semua Teks Asli";
+    }
+
     function renderCards() {
       container.innerHTML = "";
       const visible = activeFilter === "all" ? ITEMS : ITEMS.filter(i => i.bab === activeFilter);
+      const wantOpen = toggleAllBtn.getAttribute("aria-expanded") === "true";
 
       for (const item of visible) {
         const card = document.createElement("article");
-        card.className = "card" + (understood.has(item.id) ? " is-done" : "");
+        card.className = "card"
+          + (understood.has(item.id) ? " is-done" : "")
+          + (item.highlight ? " is-highlight" : "");
 
         const top = document.createElement("div");
         top.className = "card-top";
@@ -632,7 +754,7 @@
         const badges = document.createElement("div");
         badges.className = "badges";
         const bLoc = document.createElement("span");
-        bLoc.className = "badge badge-loc";
+        bLoc.className = "badge " + (item.isFaq ? "badge-faq" : "badge-loc");
         bLoc.textContent = item.loc;
         const bScore = document.createElement("span");
         bScore.className = "badge badge-score";
@@ -670,11 +792,28 @@
           ul.appendChild(li);
         }
 
+        card.append(top, h2, gist, ul);
+
+        if (item.img) {
+          const fig = document.createElement("figure");
+          fig.className = "diagram-wrap";
+          const imgEl = document.createElement("img");
+          imgEl.src = item.img.src;
+          imgEl.width = item.img.w;
+          imgEl.height = item.img.h;
+          imgEl.alt = item.img.alt;
+          imgEl.loading = "lazy";
+          const cap = document.createElement("figcaption");
+          cap.textContent = item.img.cap;
+          fig.append(imgEl, cap);
+          card.append(fig);
+        }
+
         const details = document.createElement("details");
-        if (allOpen) details.open = true;
+        if (wantOpen) details.open = true;
 
         const summary = document.createElement("summary");
-        summary.textContent = "Lihat Teks Asli Proposal & Cara Jawab Jika Ditanya";
+        summary.textContent = "Lihat Teks Asli Proposal v2 & Cara Jawab Saat Ditanya";
 
         const detailBody = document.createElement("div");
         detailBody.className = "detail-body";
@@ -692,11 +831,18 @@
         detailBody.append(rawP, qaBox);
         details.append(summary, detailBody);
 
-        card.append(top, h2, gist, ul, details);
+        card.append(details);
         container.appendChild(card);
       }
       saveProgress();
+      syncToggleAllState();
     }
+
+    container.addEventListener("toggle", (e) => {
+      if (e.target instanceof HTMLDetailsElement) {
+        syncToggleAllState();
+      }
+    }, { capture: true });
 
     for (const btn of filterBtns) {
       btn.addEventListener("click", () => {
@@ -709,12 +855,11 @@
     }
 
     toggleAllBtn.addEventListener("click", () => {
-      allOpen = !allOpen;
-      toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
-      toggleAllBtn.textContent = allOpen ? "Tutup Semua Teks Asli" : "Buka Semua Teks Asli";
+      const expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
       for (const d of container.querySelectorAll("details")) {
-        d.open = allOpen;
+        d.open = expand;
       }
+      syncToggleAllState();
     });
 
     resetBtn.addEventListener("click", () => {
@@ -727,4 +872,3 @@
   </script>
 </body>
 </html>
-
