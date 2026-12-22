@@ -48,15 +48,27 @@ JUDUL_FINAL = (
 
 DEFAULT_TOC_PAGES = {
     "bab1": "1",
+    "sub11": "1",
+    "sub12": "2",
+    "sub13": "2",
+    "sub14": "2",
+    "sub15": "3",
     "bab2": "3",
+    "sub21": "3",
+    "sub22": "3",
+    "sub23": "4",
     "bab3": "5",
+    "sub31": "5",
+    "sub32": "5",
+    "sub33": "7",
+    "sub34": "7",
     "bab4": "8",
     "sub41": "8",
     "sub42": "8",
     "dapus": "9",
     "lampiran": "11",
     "g1": "5",
-    "g2": "5",
+    "g2": "6",
     "gl51": "19",
     "gl52": "20",
     "t1": "4",
@@ -99,10 +111,10 @@ def create_flowchart_png(out_path: Path) -> None:
     f_tag = ImageFont.truetype(bp, 16) if bp else ImageFont.load_default()
 
     stages = [
-        ("TAHAP 1 • INSPIRASI", "Data Sekunder, Survei\nUMKM & Desain Sistem", "#E8F1FA", "#1F4E79"),
-        ("TAHAP 2 • KONSTRUKSI", "Probe 3-in-1, Firmware\nESP32 & Protokol BLE", "#E8F6EF", "#1E6B47"),
-        ("TAHAP 3 • VALIDASI", "Sampel UMKM Surabaya &\nUji Lab KAN (SNI 7709)", "#FEF5E7", "#8E570E"),
-        ("TAHAP 4 • IMPLEMENTASI", "Edge-ML, Aplikasi UMKM,\nUji Keandalan & UEQ-S", "#F4ECF7", "#5B2C6F"),
+        ("TAHAP 1 • KAJIAN & DESAIN", "Data Sekunder, Survei\nUMKM & Desain Sistem", "#E8F1FA", "#1F4E79"),
+        ("TAHAP 2 • FABRIKASI & KODE", "Probe 3-in-1, Firmware\nESP32 & Protokol BLE", "#E8F6EF", "#1E6B47"),
+        ("TAHAP 3 • KALIBRASI LAB", "Sampel UMKM Surabaya &\nUji Lab KAN (SNI 7709)", "#FEF5E7", "#8E570E"),
+        ("TAHAP 4 • EDGE-ML & UJI", "Edge-ML, Aplikasi UMKM,\nUji Keandalan & UEQ-S", "#F4ECF7", "#5B2C6F"),
     ]
 
     box_w, box_h = 345, 220
@@ -833,12 +845,24 @@ def build_docx(toc_pages: dict | None = None) -> None:
 
     toc_entries = [
         ("DAFTAR ISI", "i", True),
-        ("DAFTAR GAMBAR", "i", True),
-        ("DAFTAR TABEL", "i", True),
-        ("DAFTAR LAMPIRAN", "i", True),
+        ("DAFTAR GAMBAR", "ii", True),
+        ("DAFTAR TABEL", "ii", True),
+        ("DAFTAR LAMPIRAN", "ii", True),
         ("BAB 1. PENDAHULUAN", pg["bab1"], True),
+        ("   1.1 Latar Belakang", pg["sub11"], False),
+        ("   1.2 Rumusan Masalah", pg["sub12"], False),
+        ("   1.3 Tujuan", pg["sub13"], False),
+        ("   1.4 Manfaat", pg["sub14"], False),
+        ("   1.5 Target Luaran", pg["sub15"], False),
         ("BAB 2. TINJAUAN PUSTAKA", pg["bab2"], True),
+        ("   2.1 Degradasi Termal Minyak Goreng dan Konteks UMKM Surabaya", pg["sub21"], False),
+        ("   2.2 Prinsip Fusi Multisensor 3-in-1 (Dielektrik, Optik, dan Suhu)", pg["sub22"], False),
+        ("   2.3 Arsitektur Edge Machine Learning dan Aplikasi Pendamping UMKM", pg["sub23"], False),
         ("BAB 3. TAHAP PELAKSANAAN", pg["bab3"], True),
+        ("   3.1 Pengumpulan Data Sekunder, Pemetaan Kebutuhan, dan Alur Program", pg["sub31"], False),
+        ("   3.2 Arsitektur Sistem Terpadu: Hardware 3-in-1, Edge-ML, dan Aplikasi", pg["sub32"], False),
+        ("   3.3 Protokol Kalibrasi Laboratorium Terakreditasi KAN (SNI 7709:2019)", pg["sub33"], False),
+        ("   3.4 Pengujian Keandalan Sistem Terpadu dan Evaluasi Penerimaan UMKM", pg["sub34"], False),
         ("BAB 4. BIAYA DAN JADWAL KEGIATAN", pg["bab4"], True),
         ("   4.1 Anggaran Biaya", pg["sub41"], False),
         ("   4.2 Jadwal Kegiatan", pg["sub42"], False),
@@ -848,7 +872,8 @@ def build_docx(toc_pages: dict | None = None) -> None:
     for title_txt, p_num, is_b in toc_entries:
         add_toc_line_before(p_daftar_gambar, title_txt, p_num, bold=is_b, space_after=2)
 
-    set_paragraph_rich(p_daftar_gambar, [("DAFTAR GAMBAR", True, False)], align=WD_ALIGN_PARAGRAPH.CENTER, size=12, space_before=8, space_after=4)
+    p_daftar_gambar.paragraph_format.page_break_before = True
+    set_paragraph_rich(p_daftar_gambar, [("DAFTAR GAMBAR", True, False)], align=WD_ALIGN_PARAGRAPH.CENTER, size=12, space_before=0, space_after=4)
     remove_paragraph(p_gambar_empty)
     add_toc_line_before(p_daftar_tabel, "Gambar 1. Bagan Alir Empat Tahap Konstruksi dan Validasi Prototipe", pg["g1"], bold=False, space_after=2)
     add_toc_line_before(p_daftar_tabel, "Gambar 2. Diagram Blok Arsitektur Sistem Terpadu", pg["g2"], bold=False, space_after=2)
@@ -893,71 +918,75 @@ def build_docx(toc_pages: dict | None = None) -> None:
     format_run(r_last, bold=False, italic=False, size=12, color=RGBColor(0, 0, 0))
 
     # ------------------------------------------------------------------
-    # BAB 1. PENDAHULUAN
+    # BAB 1. PENDAHULUAN (Terstruktur rapi dengan Sub-bab 1.1 – 1.5)
     # ------------------------------------------------------------------
-    set_paragraph_rich(p_bab1, [("BAB 1. PENDAHULUAN", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=0, space_after=5, keep_with_next=True)
+    set_paragraph_rich(p_bab1, [("BAB 1. PENDAHULUAN", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=0, space_after=4, keep_with_next=True)
     for p in p_bab1_inst:
         remove_paragraph(p)
 
-    bab1_paras = [
-        [
+    bab1_blocks = [
+        ("heading", [("1.1 Latar Belakang", True, False)]),
+        ("para", [
             ("Jajanan gorengan, penyetan, dan lauk penggorengan celup (", False, False),
             ("deep-frying", False, True),
-            (") merupakan bagian tak terpisahkan dari pola konsumsi pangan harian masyarakat Indonesia. Data Survei Kesehatan Indonesia (SKI) 2023 menunjukkan bahwa 37,4% penduduk Indonesia usia tiga tahun ke atas mengonsumsi makanan berlemak atau gorengan setiap hari, sedangkan 51,7% lainnya mengonsumsinya 1–6 kali per minggu (Kementerian Kesehatan Republik Indonesia, 2024). Tingginya konsumsi tersebut menyimpan ancaman kesehatan masyarakat karena banyak pelaku usaha mikro, kecil, dan menengah (UMKM) kuliner masih memakai minyak goreng secara berulang demi menekan biaya operasional. Di wilayah Surabaya dan sekitarnya, pengujian laboratorium terhadap sampel minyak goreng habis pakai dari lima pedagang penyetan di kawasan Rungkut membuktikan seluruh sampel telah melampaui batas mutu Standar Nasional Indonesia (SNI) ditinjau dari kadar air dan asam lemak bebas (Fanani dan Ningsih, 2018). Temuan mutakhir pada pedagang pecel lele di Sidoarjo juga mengonfirmasi bahwa kadar asam lemak bebas minyak goreng sawit telah melewati ambang SNI 7709:2019 mulai penggorengan keempat dan keenam (Ayudia dan Ulfah, 2025). Secara toksikologis, pemanasan minyak berulang di atas 180°C memicu oksidasi, hidrolisis, dan polimerisasi termal yang membentuk asam lemak bebas (", False, False),
+            (") merupakan bagian tak terpisahkan dari pola konsumsi pangan harian masyarakat Indonesia. Data Survei Kesehatan Indonesia (SKI) 2023 menunjukkan bahwa 37,4% penduduk usia tiga tahun ke atas mengonsumsi makanan berlemak atau gorengan setiap hari, sedangkan 51,7% lainnya mengonsumsinya 1–6 kali per minggu (Kementerian Kesehatan Republik Indonesia, 2024). Tingginya konsumsi ini menyimpan ancaman kesehatan serius karena banyak pelaku usaha mikro, kecil, dan menengah (UMKM) kuliner masih memakai minyak goreng secara berulang demi menekan biaya operasional. Di Surabaya dan sekitarnya, uji laboratorium terhadap sampel minyak bekas lima pedagang penyetan di kawasan Rungkut membuktikan seluruh sampel melampaui batas mutu SNI ditinjau dari kadar air dan asam lemak bebas (Fanani dan Ningsih, 2018), sedangkan penelitian pada pedagang pecel lele di Sidoarjo mengonfirmasi kadar asam lemak bebas telah melampaui SNI 7709:2019 sejak penggorengan keempat dan keenam (Ayudia dan Ulfah, 2025). Secara toksikologis, pemanasan berulang di atas 180°C memicu hidrolisis, oksidasi, dan polimerisasi termal yang menghasilkan asam lemak bebas (", False, False),
             ("free fatty acids", False, True),
-            (", FFA), peroksida, serta senyawa polar total (", False, False),
+            (", FFA), peroksida, dan senyawa polar total (", False, False),
             ("total polar materials", False, True),
             (", TPM) pemicu stres oksidatif, gangguan kardiovaskular, hingga risiko karsinogenik (Ganesan, Sukalingam dan Xu, 2019).", False, False),
-        ],
-        [
-            ("Persoalan di lapangan sejatinya bukan sekadar isu kesehatan konsumen, melainkan juga dilema ekonomi dan pengelolaan limbah yang dihadapi pelaku UMKM kuliner sehari-hari (", False, False),
-            ("fase inspirasi", True, False),
-            ("). Tanpa alat ukur cepat yang terjangkau, pedagang terpaksa menebak kelayakan minyak secara visual berdasarkan warna gelap, kekentalan, atau buih. Cara subjektif ini menimbulkan dua kerugian sekaligus: pertama, minyak yang baru dipakai menggoreng ayam berbumbu kecap atau rempah gelap kerap terlihat keruh sehingga dibuang terlalu dini padahal secara kimiawi masih layak, yang langsung menggerus margin usaha mikro; kedua, pedagang yang menunda penggantian minyak atau menjernihkannya memakai adsorben sederhana justru menyalurkan pangan berisiko karena senyawa polar beracun tetap tertinggal. Di sisi hilir, kajian Traction Energy Asia mencatat potensi limbah minyak jelantah dari rumah tangga dan usaha mikro nasional mencapai 1,2 juta kiloliter per tahun, dengan Kota Surabaya menempati peringkat ketiga terbesar di Jawa–Bali (hampir 14.000 kiloliter per tahun) pada rasio timbulan usaha mikro 0,32 liter jelantah per liter minyak (Sudaryadi ", False, False),
+        ]),
+        ("para", [
+            ("Di lapangan, pelaku UMKM kuliner juga menghadapi dilema ekonomi dan pengelolaan limbah. Tanpa alat uji cepat yang terjangkau, pedagang menilai kelayakan minyak secara visual dari warna gelap, kekentalan, atau buih. Cara subjektif ini merugikan dari dua sisi: minyak baru yang dipakai menggoreng ayam berbumbu kecap atau rempah gelap kerap dibuang terlalu dini padahal secara kimiawi masih layak, sementara jelantah yang dijernihkan secara fisik tetap mengandung senyawa polar berbahaya. Kajian Traction Energy Asia mencatat potensi limbah jelantah rumah tangga dan usaha mikro nasional mencapai 1,2 juta kiloliter/tahun, dengan Kota Surabaya menempati peringkat ketiga terbesar di Jawa–Bali (hampir 14.000 kiloliter/tahun; rasio usaha mikro 0,32 liter/liter minyak) (Sudaryadi ", False, False),
             ("et al.", False, True),
-            (", 2022). Meskipun Surabaya telah memiliki ekosistem penyaluran jelantah bernilai ekonomi seperti Bank Sampah Induk Surabaya (BSIS) (Santoso, Sugiarti dan Arisandi, 2022; Amadea, Syifa dan Kusumaningrum, 2024), pelaku UMKM belum memiliki penanda objektif untuk mengetahui kapan minyak wajib dihentikan dari wajan dan disalurkan ke jalur ekonomi sirkular.", False, False),
-        ],
-        [
-            ("Di pasar komersial telah tersedia alat uji cepat standar industri, yaitu ", False, False),
+            (", 2022). Meski Surabaya sudah memiliki kanal penyaluran bernilai ekonomi seperti Bank Sampah Induk Surabaya (BSIS) (Santoso, Sugiarti dan Arisandi, 2022; Amadea, Syifa dan Kusumaningrum, 2024), UMKM belum memiliki penanda objektif untuk memutuskan kapan minyak wajib diganti dan disalurkan ke jalur ekonomi sirkular.", False, False),
+        ]),
+        ("para", [
+            ("Alat ukur standar industri sebenarnya telah tersedia di pasar, yaitu ", False, False),
             ("testo 270", True, True),
-            (" yang diproduksi oleh ", False, False),
+            (" buatan ", False, False),
             ("Testo SE & Co. KGaA", True, False),
-            (". Perangkat ini mengukur %TPM pada rentang 0,0%–40,0% dengan akurasi ±2,0% TPM berbasis sensor kapasitif dielektrik (Testo SE & Co. KGaA, 2024), tetapi berharga Rp16.000.000 hingga Rp19.000.000 per unit dan bekerja secara mandiri (", False, False),
+            (" (rentang 0,0%–40,0% TPM, akurasi ±2,0% TPM berbasis sensor dielektrik) (Testo SE & Co. KGaA, 2024), tetapi harganya Rp16.000.000–Rp19.000.000/unit dan bekerja mandiri (", False, False),
             ("stand-alone", False, True),
-            (") tanpa pencatatan riwayat digital maupun panduan penyaluran jelantah sehingga tidak terjangkau oleh UMKM. Sementara itu, berbagai prototipe ekonomis berbasis mikrokontroler terdahulu umumnya hanya mengandalkan sensor warna atau optik tunggal, seperti sensor RGB TCS3200 (Dendi, Sugiarto dan Wiharso, 2024), yang rentan mengalami kesalahan klasifikasi ketika menguji minyak berbumbu gelap yang masih sehat maupun minyak yang terkontaminasi tetesan air.", False, False),
-        ],
-        [
-            ("Berangkat dari celah tersebut, program PKM-KC ini merancang dan mewujudkan (", False, False),
-            ("fase konstruksi", True, False),
-            (") prototipe alat uji kelayakan minyak goreng terpadu yang menggabungkan perangkat ujung celup 3-in-1 ekonomis (±Rp410.000/unit) dengan kekuatan rekayasa perangkat lunak berupa ", False, False),
-            ("Edge Machine Learning", True, True),
-            (" luring pada mikrokontroler ESP32 dan ", False, False),
-            ("Aplikasi Pendamping UMKM terintegrasi BLE/Wi-Fi", True, False),
-            (". Kebaruan karya ini terletak pada fusi tiga kanal sensor dalam satu ujung celup tahan panas (dielektrik koaksial, optik transmisi, dan suhu) yang diolah algoritma koreksi silang ", False, False),
+            (") tanpa aplikasi riwayat maupun panduan penyaluran jelantah. Di sisi lain, prototipe ekonomis terdahulu umumnya hanya memakai sensor warna atau optik tunggal seperti RGB TCS3200 (Dendi, Sugiarto dan Wiharso, 2024) yang rawan tertipu warna bumbu gelap dan kontaminasi air. Menjawab celah tersebut, program PKM-KC ini mengembangkan prototipe alat uji kelayakan minyak goreng celup 3-in-1 ekonomis (±Rp410.000/unit) berbasis fusi multisensor (dielektrik koaksial, optik transmisi, dan suhu) yang diproses luring oleh ", False, False),
             ("Edge Machine Learning", False, True),
-            (" terkalibrasi laboratorium terakreditasi Komite Akreditasi Nasional (KAN) mengacu SNI 7709:2019 untuk membedakan empat kondisi nyata minyak: layak pakai (termasuk minyak berbumbu gelap yang sehat), waspada, jelantah tidak layak konsumsi, dan anomali kontaminasi air. Karya ini secara tegas mendukung ", False, False),
+            (" pada ESP32 dan terintegrasi Aplikasi Pendamping UMKM via BLE/Wi-Fi. Karya ini mendukung ", False, False),
             ("10 Tema Prioritas PKM 2026", True, False),
             (", khususnya ", False, False),
             ("Tema 2 (Kesehatan dan Gizi Masyarakat)", True, False),
-            (" melalui pencegahan paparan minyak jelantah pada pangan siap saji, sekaligus berdampak langsung pada ", False, False),
+            (" sekaligus ", False, False),
             ("Tema 9 (Pemerataan Ekonomi, Penguatan UMKM, dan Pembangunan IKN)", True, False),
-            (" melalui efisiensi biaya operasional UMKM (mencegah salah buang minyak), peningkatan higienitas dagangan, dan integrasi fitur rekomendasi penyaluran minyak rusak ke bank sampah atau pengepul lokal (BSIS).", False, False),
-        ],
-        [
-            ("Alat ini diposisikan secara proporsional sebagai perangkat ", False, False),
-            ("skrining cepat lapangan", True, False),
-            (" (", False, False),
+            (", serta diposisikan sebagai perangkat skrining cepat lapangan (", False, False),
             ("rapid screening", False, True),
-            (") bagi pelaku usaha mikro, bukan pengganti uji sertifikasi resmi laboratorium pangan. Program PKM-KC ini ditargetkan menuntaskan fase konstruksi hingga ", False, False),
-            ("fase implementasi uji coba terbatas", True, False),
-            (" pada 5–10 pelaku UMKM kuliner di Surabaya. Luaran wajib yang dihasilkan mencakup laporan kemajuan, laporan akhir, prototipe fungsional siap uji beserta video prototipe, dan akun media sosial edukasi publik beriklan (", False, False),
+            ("), bukan pengganti uji sertifikasi resmi laboratorium pangan.", False, False),
+        ]),
+        ("heading", [("1.2 Rumusan Masalah", True, False)]),
+        ("list", [("1. ", True, False), ("Bagaimana merancang ujung sensor celup 3-in-1 tahan panas yang memadukan kanal dielektrik koaksial, optik transmisi, dan suhu secara ekonomis agar tahan terhadap bias minyak berbumbu gelap maupun kontaminasi air?", False, False)]),
+        ("list", [("2. ", True, False), ("Bagaimana membangun pipeline ", False, False), ("Edge Machine Learning", False, True), (" luring pada mikrokontroler ESP32 terkalibrasi laboratorium terakreditasi KAN (SNI 7709:2019) beserta integrasi komunikasi BLE/Wi-Fi ke Aplikasi Pendamping UMKM?", False, False)]),
+        ("list", [("3. ", True, False), ("Bagaimana memvalidasi keandalan teknis sistem serta mengevaluasi kemudahan penerimaan prototipe secara langsung pada pelaku UMKM kuliner di Surabaya?", False, False)]),
+        ("heading", [("1.3 Tujuan", True, False)]),
+        ("list", [("1. ", True, False), ("Mewujudkan prototipe tongkat celup 3-in-1 tahan panas (25°C–80°C) tanpa komponen PCB tercelup yang mampu membedakan empat kondisi minyak: layak pakai (termasuk bumbu gelap sehat), waspada, jelantah, dan anomali air.", False, False)]),
+        ("list", [("2. ", True, False), ("Menghasilkan firmware ", False, False), ("Edge Machine Learning", False, True), (" luring (<10 detik) terkalibrasi Lab KAN yang terintegrasi dengan Aplikasi Pendamping UMKM untuk pencatatan riwayat uji, edukasi ambang batas, dan rekomendasi penyaluran jelantah ke BSIS/pengepul.", False, False)]),
+        ("list", [("3. ", True, False), ("Menuntaskan tahapan konstruksi hingga uji coba fungsional terbatas pada 5–10 pelaku UMKM kuliner di Surabaya guna mengukur kinerja teknis dan penerimaan pengguna (UEQ-S).", False, False)]),
+        ("heading", [("1.4 Manfaat", True, False)]),
+        ("list", [("1. ", True, False), ("Bagi Pelaku UMKM Kuliner: ", True, False), ("Mencegah kerugian akibat pembuangan dini minyak berbumbu gelap yang masih layak, menjaga cita rasa gorengan, serta mempermudah penyaluran minyak rusak ke BSIS/pengepul bernilai ekonomi.", False, False)]),
+        ("list", [("2. ", True, False), ("Bagi Masyarakat Konsumen: ", True, False), ("Mengurangi risiko paparan pangan yang digoreng memakai minyak jelantah terdegradasi tinggi.", False, False)]),
+        ("list", [("3. ", True, False), ("Bagi Pengembangan IPTEK: ", True, False), ("Menyediakan model referensi rekayasa fusi multisensor ekonomis dan ", False, False), ("Edge Machine Learning", False, True), (" di bidang keamanan pangan.", False, False)]),
+        ("heading", [("1.5 Target Luaran", True, False)]),
+        ("para", [
+            ("Luaran wajib PKM-KC yang ditargetkan meliputi: (1) Laporan Kemajuan; (2) Laporan Akhir; (3) Prototipe fungsional siap uji coba beserta video prototipe; dan (4) Akun media sosial edukasi publik aktif beriklan (", False, False),
             ("ads", False, True),
-            ("), disertai potensi luaran tambahan berupa artikel ilmiah serta Hak Kekayaan Intelektual (Hak Cipta perangkat lunak tertanam, model ", False, False),
+            ("). Selain itu, karya ini memiliki potensi luaran tambahan berupa artikel ilmiah serta Hak Kekayaan Intelektual (Hak Cipta kode sumber tertanam, model ", False, False),
             ("Edge-ML", False, True),
-            (", dan aplikasi pendamping UMKM, serta potensi Paten Sederhana desain ujung sensor celup 3-in-1).", False, False),
-        ],
+            (", dan aplikasi pendamping UMKM, serta potensi Paten Sederhana desain ujung sensor 3-in-1).", False, False),
+        ]),
     ]
-    for segs in bab1_paras:
-        add_rich_paragraph_before(p_bab2, segs, align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=12, space_after=4)
+    for kind, segs in bab1_blocks:
+        if kind == "heading":
+            add_rich_paragraph_before(p_bab2, segs, align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=4, space_after=2, keep_with_next=True)
+        elif kind == "list":
+            add_rich_paragraph_before(p_bab2, segs, align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=12, space_after=2, left_indent=0.55, first_line_indent=-0.55)
+        else:
+            add_rich_paragraph_before(p_bab2, segs, align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=12, space_after=3)
 
     # ------------------------------------------------------------------
     # BAB 2. TINJAUAN PUSTAKA
@@ -1166,9 +1195,9 @@ def build_docx(toc_pages: dict | None = None) -> None:
     # ------------------------------------------------------------------
     # BAB 4. BIAYA DAN JADWAL KEGIATAN
     # ------------------------------------------------------------------
-    # Keep Tabel 3 intact on 1 page by starting BAB 4 cleanly at top of Page 8
-    p_bab4.paragraph_format.page_break_before = True
-    set_paragraph_rich(p_bab4, [("BAB 4. BIAYA DAN JADWAL KEGIATAN", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=0, space_after=4, keep_with_next=True)
+    # Allow BAB 4 to flow naturally (keep Tabel 3 intact via keep_with_next on caption + compact rows)
+    p_bab4.paragraph_format.page_break_before = False
+    set_paragraph_rich(p_bab4, [("BAB 4. BIAYA DAN JADWAL KEGIATAN", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=6, space_after=4, keep_with_next=True)
     set_paragraph_rich(p_41, [("4.1 Anggaran Biaya", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=2, space_after=2, keep_with_next=True)
     for p in p_bab4_inst:
         remove_paragraph(p)

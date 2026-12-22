@@ -1,0 +1,7 @@
+PubMed Database Skill License Notice
+Recorded: 2026-12-22T10:12:00+07:00
+Please check the terms of use at:
+- https://pubmed.ncbi.nlm.nih.gov/disclaimer/
+- https://www.ncbi.nlm.nih.gov/home/about/policies/
+Always verify the license of each retrieved paper for any reuse or redistribution restrictions.
+
