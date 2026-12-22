@@ -18,7 +18,7 @@ Di wilayah Surabaya dan Sidoarjo, praktik penggorengan berulang terbukti melampa
 
 *`[Gambar 3. (A) Kadar ALB Pedagang Surabaya vs SNI 7709:2019 dan (B) Signifikansi Statistika Suhu & pH (−log10 p-value)]`*
 
-Alat uji standar industri ***testo 270*** buatan **Testo SE & Co. KGaA** ($\pm 2{,}0\%\text{ TPM}$) berharga Rp16.000.000–Rp19.000.000/unit dan bekerja *stand-alone* tanpa pencatatan digital (Testo SE & Co. KGaA, 2024), sedangkan prototipe ekonomis berbasis sensor warna tunggal seperti `TCS3200` (Dendi, Sugiarto dan Wiharso, 2024) rentan bias warna bumbu gelap serta kontaminasi air. Untuk menjawab celah ini, program PKM-KC ini—yang mengunci **Tema 2: Kesehatan dan Gizi Masyarakat**—mengembangkan prototipe tongkat celup 3-in-1 ekonomis ($\pm\text{Rp410.000/unit}$) berbasis fusi multisensor (dielektrik koaksial, optik transmisi, suhu) dan ***Edge Machine Learning*** luring pada `ESP32` yang terintegrasi aplikasi pendamping **`MinyCek`** (BLE/Wi-Fi). Alat ini diposisikan sebagai perangkat skrining cepat lapangan (*rapid screening*), bukan pengganti uji sertifikasi resmi laboratorium pangan.
+Alat uji standar industri ***testo 270*** buatan **Testo SE & Co. KGaA** ($\pm 2{,}0\%\text{ TPM}$) berharga Rp16.000.000–Rp19.000.000/unit dan bekerja *stand-alone* tanpa pencatatan digital (Testo SE & Co. KGaA, 2024), sedangkan prototipe ekonomis berbasis sensor warna tunggal seperti `TCS3200` (Dendi, Sugiarto dan Wiharso, 2024) rentan bias warna bumbu gelap serta kontaminasi air. Untuk menjawab celah ini, program PKM-KC ini—yang mengunci **Tema 2: Kesehatan dan Gizi Masyarakat**—mengembangkan prototipe tongkat celup 3-in-1 ekonomis ($\pm\text{Rp635.000/unit}$) berbasis fusi multisensor (dielektrik koaksial, optik transmisi, suhu) dan ***Edge Machine Learning*** luring pada `ESP32` yang terintegrasi aplikasi pendamping **`MinyCek`** (BLE/Wi-Fi). Alat ini diposisikan sebagai perangkat skrining cepat lapangan (*rapid screening*), bukan pengganti uji sertifikasi resmi laboratorium pangan.
 
 ## 1.2 Rumusan Masalah
 1. Bagaimana merancang ujung sensor celup 3-in-1 tahan panas ($25^\circ\text{C–}80^\circ\text{C}$) yang memadukan kanal dielektrik koaksial, optik transmisi, dan suhu agar tahan terhadap bias bumbu gelap maupun kontaminasi air?
@@ -80,7 +80,7 @@ Pemetaan non-linear multisensor membutuhkan pemodelan cerdas. Patil *et al.* (20
 | Patil *et al.* (2023) | Impedansi + *supervised ML* | $R^2 = 0{,}93\text{–}0{,}97$ lintas 6 minyak | Skala instrumen lab; belum tertanam (*edge*) & non-UMKM |
 | Dendi, Sugiarto dan Wiharso (2024) | Sensor warna `TCS3200` + *Fuzzy* | Klasifikasi warna minyak murah | Bias berat pada bumbu gelap; tidak mendeteksi air/polaritas |
 | *testo 270* (Testo SE & Co. KGaA, 2024) | Kapasitif dielektrik + PTC | Standar industri ($\pm 2{,}0\%\text{ TPM}$) | Harga Rp16–19 juta; *stand-alone* tanpa aplikasi/sirkular |
-| **Prototipe Usulan + `MinyCek`** | **Fusi 3-in-1 + *Edge-ML* C++ `ESP32` + BLE/Wi-Fi** | **4 kelas status $<10\text{ dtk}$, $\pm\text{Rp410 rb}$** | **Tahan bumbu gelap & air, terkalibrasi KAN, + App `MinyCek` & BSIS** |
+| **Prototipe Usulan + `MinyCek`** | **Fusi 3-in-1 + *Edge-ML* C++ `ESP32` + BLE/Wi-Fi** | **4 kelas status $<10\text{ dtk}$, $\pm\text{Rp635 rb}$** | **Tahan bumbu gelap & air, terkalibrasi KAN, + App `MinyCek` & BSIS** |
 
 ---
 
@@ -94,24 +94,24 @@ Tahap awal menghimpun data sekunder: baku mutu SNI 7709:2019, *datasheet* kompon
 ## 3.2 Desain Perangkat Keras 3-in-1, *Pipeline Edge-ML*, dan Aplikasi `MinyCek`
 Sistem dibangun berarsitektur *end-to-end* yang memadukan rekayasa ujung celup tahan panas (Gambar 6) dengan kecerdasan perangkat lunak tertanam dan aplikasi **`MinyCek`** (Gambar 7):
 
-1. **Ujung Sensor Celup 3-in-1 & Gagang PETG (0% PCB Tercelup):** Pipa luar `SS316` ($\varnothing 12\text{ mm}$, 6 lubang sirkulasi) dan as inti `SS316` ($\varnothing 6\text{ mm}$) dipisahkan 2 cincin penyekat `PTFE` ($260^\circ\text{C}$) dihubungkan kabel `RG174` ke IC osilator CMOS `TLC555CP` DIP-8 (konversi kapasitansi ke frekuensi `GPIO 4 PCNT`). Celah optik $5\text{ mm}$ memuat `LED` biru $5\text{ mm}$ ($450\text{–}455\text{ nm}$, `GPIO 25`) dan fotodioda bening $5\text{ mm}$ (`ADC1 GPIO 34`) bersegel epoksi bening $120^\circ\text{C}$, didampingi probe suhu `DS18B20` *waterproof* (`GPIO 5`). Gagang cetak 3D PETG menampung `ESP32 WROOM-32`, `OLED 0,96"`, 3 LED status, *buzzer*, dan baterai `18650` + `TP4056 USB-C` (Lampiran 5).
-2. ***Pipeline Edge Machine Learning* Luring (`ESP32`, $<10$ Detik):** (i) *Trimmed moving average* 20 sampel serentak; (ii) *Thermal guard* otomatis menolak ukur di luar $25^\circ\text{C–}80^\circ\text{C}$; (iii) Rekayasa 4 fitur meliputi $\Delta f_{\text{comp}}(T_{\text{oil}})$, atenuasi optik $A_{\text{opt}}$, suhu $T_{\text{oil}}$, dan rasio koreksi silang $R_{\text{cross}} = \Delta f_{\text{comp}} / (A_{\text{opt}} + \epsilon)$ untuk memisahkan minyak bumbu gelap sehat dari jelantah; (iv) Dual-model Python (`scikit-learn`) ditranspilasi ke C++ statis (*zero dynamic allocation*): Regresi Polinomial (estimasi `%TPM`) + *Decision Tree* 4 kelas (*Layak*, *Waspada*, *Jelantah*, *Anomali Air*); dan (v) *Ring buffer* 200 log pada memori NVS/SPIFFS.
-3. **Komunikasi BLE/Wi-Fi & Aplikasi Pendamping `MinyCek`:** Sinkronisasi JSON ringkas (`{id, tpm, cls, temp, opt}`) via BLE GATT hemat daya (*fallback* Wi-Fi lokal) ke aplikasi PWA/seluler *offline-first* **`MinyCek`** berisi 4 modul: dasbor status non-teknis, grafik tren harian per wajan, edukasi keamanan pangan, serta direktori rekomendasi penyaluran jelantah ke BSIS/pengepul Surabaya.
+1. **Ujung Sensor Celup 3-in-1, Daya Stabil & SOP Lapangan (0% PCB Tercelup):** Pipa luar `SS316` ($\varnothing 12\text{ mm}$, 6 lubang sirkulasi) dan as inti `SS316` ($\varnothing 6\text{ mm}$, potong $55\text{ mm}$, zona aktif $45\text{ mm}$) dipisahkan 2 cincin penyekat `PTFE` ($260^\circ\text{C}$) dihubungkan kabel `RG174` pendek ($\le 12\text{ cm}$) melalui kapasitor *DC-blocking* `NP0/C0G` $100\text{ pF}$ ke IC osilator CMOS `TLC555CP` DIP-8 (`GPIO 4 PCNT` + deteksi *stall* air). Celah optik $5\text{ mm}$ memuat `LED` putih $5\text{ mm}$ (PWM `GPIO 25`) dan fotodioda bening $5\text{ mm}$ (`ADC1 GPIO 34`, *ambient subtraction* $V_{\text{ON}} - V_{\text{OFF}}$) bersegel epoksi bening $120^\circ\text{C}$, didampingi probe suhu `DS18B20` *waterproof* (`GPIO 5`). Gagang PETG menampung `ESP32 WROOM-32`, `OLED 0,96"`, 3 LED status, *buzzer*, serta `18650` + `TP4056 USB-C` + *boost converter* **`MT3608 5,0 V`** ke `VIN` (anti-*brownout*). Di UMKM, uji $25\text{–}80^\circ\text{C}$ dilakukan saat *pre-heating* pagi atau *sampling* 1 sendok sayur ($\pm 50\text{ mL}$) didiamkan 2–3 menit (Lampiran 5).
+2. ***Pipeline Edge Machine Learning* Luring (`ESP32`, $<10$ Detik):** (i) *Trimmed moving average* 20 sampel serentak; (ii) *Thermal guard* otomatis menolak ukur di luar $25^\circ\text{C–}80^\circ\text{C}$; (iii) Rekayasa 4 fitur meliputi $\Delta f_{\text{comp}}(T_{\text{oil}})$, atenuasi optik $A_{\text{opt}}$ bebas cahaya lingkungan, suhu $T_{\text{oil}}$, dan rasio koreksi silang $R_{\text{cross}} = \Delta f_{\text{comp}} / (A_{\text{opt}} + \epsilon)$ untuk memisahkan minyak bumbu gelap sehat dari jelantah; (iv) Dual-model Python (`scikit-learn`) ditranspilasi ke C++ statis: Regresi Polinomial (keluaran primer estimasi **`%FFA`** terkalibrasi langsung SNI 7709:2019 disertai estimasi ekuivalen **`%TPM_eq`** dari gabungan kalibrasi Lab KAN & korelasi $\varepsilon_r$ literatur) + *Decision Tree* 4 kelas (*Layak*, *Waspada*, *Jelantah*, *Anomali Air*); dan (v) *Ring buffer* 200 log pada memori NVS/SPIFFS.
+3. **Komunikasi BLE/Wi-Fi & Aplikasi Pendamping `MinyCek`:** Sinkronisasi JSON ringkas (`{id, ffa, tpm_eq, cls, temp, opt}`) via BLE GATT hemat daya (*fallback* Wi-Fi lokal) ke aplikasi PWA *offline-first* **`MinyCek`** (tanpa biaya server) berisi 4 modul: dasbor status non-teknis, grafik tren harian per wajan, edukasi keamanan pangan, serta direktori rekomendasi penyaluran jelantah ke BSIS/pengepul Surabaya.
 
 *`[Gambar 6. (a) Wujud 3D Tongkat Celup dan (b) Breakdown Ujung Sensor 3-in-1 (SS316–PTFE–Epoksi)]`*
 *`[Gambar 7. Blueprint Antarmuka 4 Modul Aplikasi Pendamping UMKM 'MinyCek' (Offline-First BLE/Wi-Fi)]`*
 
 ## 3.3 Kalibrasi Lab KAN, Uji Statistika, dan Evaluasi UMKM
-Validasi *ground truth* kimia dilakukan di **BSPJI Surabaya / PT Sucofindo Surabaya (KAN ISO/IEC 17025)** mengacu **SNI 7709:2019** (FFA, peroksida, air; pagu Rp1.000.000) pada 5 sampel kunci (`S1`–`S5`). Pencampuran `S1:S5` pada 5 suhu ($35\text{–}75^\circ\text{C}$) $\times 5$ ulangan plus kontrol air $1\text{–}3\%$ membentuk **$>150$ titik data**. Untuk pembuktian ilmiah objektif, dilakukan **uji statistika pada Python (`scipy.stats`)**: (1) **Shapiro–Wilk** untuk normalitas; (2) **korelasi Pearson ($r$) / Spearman ($\rho$) serta regresi ($R^2$, $p < 0{,}05$)** antara $\Delta f_{\text{comp}}$–$A_{\text{opt}}$ dan parameter kimia SNI; (3) **One-Way ANOVA / Kruskal–Wallis ($\alpha = 0{,}05$)** guna membuktikan perbedaan respons antar-4 kelas nyata secara statistik; serta (4) ***Confusion Matrix*, *Macro F1-Score*, dan UEQ-S** pada 5–10 UMKM Surabaya (Tabel 4).
+Validasi *ground truth* kimia dilakukan di **BSPJI Surabaya / PT Sucofindo Surabaya (KAN ISO/IEC 17025)** mengacu **SNI 7709:2019** (FFA, peroksida, air; tarif acuan PP No. 54/2021) pada **3 sampel jangkar utama** (`S1` baru 0×, `S4` bumbu gelap 2×, `S5` jelantah >8×). Pencampuran gravimetrik (berbasis fraksi massa) `S1:S5` (5 rasio) pada 5 suhu ($35\text{–}75^\circ\text{C}$) $\times 5$ ulangan plus `S4`, kontrol air $1\text{–}3\%$, dan sampel UMKM membentuk **170 titik data**. Untuk pembuktian ilmiah objektif, dilakukan **uji statistika pada Python (`scipy.stats`)**: (1) **Shapiro–Wilk** untuk normalitas; (2) **korelasi Pearson ($r$) / Spearman ($\rho$) serta regresi ($R^2$, $p < 0{,}05$)** terhadap FFA & peroksida SNI (sekaligus pemetaan `%TPM_eq`); (3) **One-Way ANOVA / Kruskal–Wallis ($\alpha = 0{,}05$)** antar-4 kelas; serta (4) ***Confusion Matrix*, *Macro F1-Score*, dan UEQ-S** pada 5–10 UMKM Surabaya (Tabel 4).
 
 **Tabel 4.** Indikator Pengujian Keandalan dan Uji Statistika Sistem Terpadu
 
 | Kategori Uji | Parameter & Uji Statistika | Ambang Batas Target | Metode Validasi |
 | :--- | :--- | :---: | :--- |
-| **Korelasi & Regresi** | Pearson $r$/Spearman $\rho$, $R^2$, MAE, $p$-value | $|r| \ge 0{,}90$; $R^2 \ge 0{,}85$; $p < 0{,}05$; MAE $\le 2\%$ | *5-fold CV* $>150$ data terkalibrasi KAN |
+| **Korelasi & Regresi** | Pearson $r$/Spearman $\rho$, $R^2$, MAE FFA, $p$-value | $|r| \ge 0{,}90$; $R^2 \ge 0{,}85$; $p < 0{,}05$; $\text{MAE} \le 0{,}05\%\text{ FFA}$ | *5-fold CV* 170 data terkalibrasi KAN |
 | **Beda Kelas & Klasifikasi** | ANOVA/Kruskal–Wallis, Akurasi, *Macro F1* | $p < 0{,}05$; Akurasi $\ge 85\%$; bias bumbu $< 10\%$ | Uji buta 30 sampel (bumbu & air) |
 | **Kecepatan & Presisi** | Waktu respons & RSD | $< 10\text{ dtk}$; $\text{RSD} < 3\%$ | 10 pengukuran berulang pada $55^\circ\text{C}$ |
-| **Ketahanan Ujung Celup** | Kedap cairan & anti-korslet | Resistansi antar-elektroda `OL` | Uji celup minyak $75^\circ\text{C}$ selama 15 menit |
+| **Ketahanan Ujung Celup** | Kedap cairan & stabilitas daya 5V | Resistansi `OL`; 0 *brownout* `MT3608` | Uji celup minyak $75^\circ\text{C}$ selama 15 menit |
 | **Sinkronisasi `MinyCek`** | Sukses kirim log & latensi | $\ge 95\%$; latensi $< 3\text{ dtk}$ | 50 siklus BLE GATT & *fallback* Wi-Fi |
 | **Penerimaan UMKM** | *Task completion* & skor UEQ-S | $\ge 90\%$ sukses; UEQ-S *Good* | Uji coba terbatas 5–10 UMKM Surabaya |
 
@@ -120,17 +120,17 @@ Validasi *ground truth* kimia dilakukan di **BSPJI Surabaya / PT Sucofindo Surab
 # BAB 4. BIAYA DAN JADWAL KEGIATAN
 
 ## 4.1 Anggaran Biaya
-Total anggaran sebesar **Rp8.500.000,00** (Belmawa Rp7.500.000,00 + Pendamping PT Rp1.000.000,00), dengan komposisi operasional **92,35%** ($\ge 80\%$), harga satuan seluruh item $< \text{Rp500.000}$, serta **Rp0 honorarium, konsumsi, dan kuota pribadi tim** (Tabel 5; rincian justifikasi pada Lampiran 2).
+Total anggaran sebesar **Rp7.500.000,00** (Belmawa Rp6.500.000,00 + Pendamping PT Rp1.000.000,00), dengan komposisi operasional **91,33%** ($\ge 80\%$), harga satuan seluruh item $< \text{Rp350.000}$ untuk 3 unit mekanik `SS316–PTFE` (iterasi panas, final Lab KAN/UMKM, cadangan PKP2) + 1 set cadangan modul elektronika, cetak 3D via lab kampus, serta **Rp0 alat permanen, server/hosting, honorarium, konsumsi, dan kuota pribadi tim** (Tabel 5; rincian justifikasi pada Lampiran 2).
 
 **Tabel 5.** Rekapitulasi Rencana Anggaran Biaya
 
 | No | Jenis Pengeluaran | Sumber Dana | Besaran Dana (Rp) | Persentase |
 | :-: | :--- | :--- | :---: | :---: |
-| 1 | Bahan habis pakai (maks. 60%) | Belmawa / PT | 4.450.000 / 500.000 | 58,24% |
-| 2 | Sewa dan jasa (Uji Lab KAN Rp1 jt + server 4 bln; maks. 15%) | Belmawa / PT | 1.000.000 / 250.000 | 14,71% |
-| 3 | Transportasi lokal Surabaya (maks. 30%) | Belmawa / PT | 800.000 / 250.000 | 12,35% |
-| 4 | Lain-lain (jasa bubut, 3D print/PCB, *ads* medsos Rp450 rb; maks. 15%) | Belmawa / PT | 1.250.000 / 0 | 14,71% |
-| | **Jumlah** | **Belmawa 7.500.000 + PT 1.000.000** | **8.500.000** | **100,00%** |
+| 1 | Bahan habis pakai (maks. 60%) | Belmawa / PT | 3.675.000 / 700.000 | 58,33% |
+| 2 | Sewa dan jasa (Uji Lab KAN Rp900 rb + jasa bubut & PCB Rp225 rb; maks. 15%) | Belmawa / PT | 825.000 / 300.000 | 15,00% |
+| 3 | Transportasi lokal Surabaya (maks. 30%) | Belmawa / PT | 1.250.000 / 0 | 16,67% |
+| 4 | Lain-lain (ads medsos Rp450 rb + dokumen SNI/publikasi Rp300 rb; maks. 15%) | Belmawa / PT | 750.000 / 0 | 10,00% |
+| | **Jumlah** | **Belmawa 6.500.000 + PT 1.000.000** | **7.500.000** | **100,00%** |
 
 ## 4.2 Jadwal Kegiatan
 Pelaksanaan kegiatan selama 4 bulan disajikan pada Tabel 6.
