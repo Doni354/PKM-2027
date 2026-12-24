@@ -1,6 +1,8 @@
-# Panduan Wujud Asli 3 Sensor, Katalog Belanja Indonesia, & SOP Rakit Manual (Tim S1 RPL)
+# Panduan Wujud Asli 3 Sensor, Tanggung Jawab 10 Komponen, Katalog Belanja, & SOP Rakit (Tim S1 RPL)
 
-Panduan ini disusun khusus untuk **Doni (Ketua / Arsitektur)** dan **Daffa (PIC Prototype)** agar paham 100% bentuk fisik nyata setiap komponen, link beli terverifikasi di marketplace Indonesia (prioritas Surabaya/Sidoarjo), batas kerja bengkel bubut vs rakit sendiri, serta **bagaimana minyak goreng mengalir menyentuh ketiga sensor dalam 1 kali pencelupan**.
+> **Judul Resmi Proposal:** `MINYCEK: PERANGKAT PORTABEL SKRINING DEGRADASI MINYAK GORENG BERBASIS FUSI DIELEKTRIK-OPTIK DAN EDGE MACHINE LEARNING UNTUK KEAMANAN PANGAN UMKM`
+
+Panduan ini disusun khusus untuk **Doni (Ketua / Arsitektur)** dan **Daffa (PIC Prototype)** agar paham 100% bentuk fisik nyata setiap komponen (termasuk casing & batang berlubang), link beli terverifikasi di marketplace Indonesia (prioritas Surabaya/Sidoarjo), batas kerja bengkel bubut vs rakit sendiri, serta **bagaimana minyak goreng mengalir menyentuh ketiga sensor dalam 1 kali pencelupan pada rentang suhu aman `30°C–80°C`**.
 
 ---
 
@@ -15,7 +17,7 @@ flowchart TB
     TLC["IC TLC555CP DIP-8 + C_block 100pF NP0 (dekat leher probe) — Ubah Kapasitansi jadi Frekuensi Hz"]
   end
 
-  subgraph BATANG["BATANG CELUP STAINLESS 316 (Hanya bagian bawah cincin batas yang masuk minyak 25–80°C)"]
+  subgraph BATANG["BATANG CELUP STAINLESS 316 (Hanya bagian bawah cincin batas yang masuk minyak 30–80°C)"]
     S1["ZONA 1 — SENSOR DIELEKTRIK KOAKSIAL (Pipa SS316 Ø12mm + As SS316 Ø6mm, potong 55mm / zona aktif 45mm)\n• Tukang bubut mengebor 6 lubang samping Ø4mm di pipa luar.\n• Saat dicelup, MINYAK MASUK LEWAT 6 LUBANG mengisi celah 2mm di antara pipa & as!"]
     S2["ZONA 2 — SENSOR OPTIK TRANSMISI (LED Putih/Visible 5mm + Photodiode 5mm Bening)\n• Terpasang saling berhadapan melintasi JENDELA CELAH TERBUKA 5mm.\n• Membaca V_ON - V_OFF (ambient light subtraction) agar kebal lampu warung.\n• Semua kaki di belakangnya dicor penuh Resin Epoxy 120°C (Dextone/J-B Weld)."]
     S3["ZONA 3 — SENSOR SUHU DS18B20 WATERPROOF (Ujung Paling Bawah)\n• Kapsul silinder besi Ø6mm × 50mm (beli jadi kedap air).\n• Menonjol keluar di tutup bawah (dijepit O-ring) sehingga LANGSUNG MENYENTUH MINYAK."]
@@ -33,6 +35,23 @@ flowchart TB
    Di bawah zona pipa dielektrik ada ruang/jendela terbuka **5 mm**. Di sisi kiri terpasang **LED 5 mm Biru/Putih** (senter) dan di sisi kanan terpasang **Photodiode 5 mm Bening** (penerima cahaya). Minyak goreng mengalir terbuka di ruang 5 mm di antara keduanya. Semua kaki kabel di belakangnya **dicor penuh resin epoxy bening tahan panas 120°C** sehingga minyak tidak pernah menyentuh tembaga/solderan.
 3. **Sensor 3 (Suhu `DS18B20 Waterproof` = "Termometer Kapsul Stainless"):**
    Beli jadi di toko elektronika (bentuknya persis kapsul besi kecil Ø6 mm × 50 mm). Ujung kapsulnya menonjol di paling bawah tongkat agar langsung merasakan suhu minyak dalam <5 detik, sementara kabelnya ditarik naik lewat rongga belakang ke gagang `ESP32`.
+
+### Peta Tanggung Jawab 10 Komponen Utama (Termasuk Casing & Batang Berlubang!)
+
+Hafalkan tabel ini sebelum presentasi — setiap bagian (termasuk casing luar dan batang berlubang) punya tugas spesifik yang bisa langsung kamu jelaskan secara teknis:
+
+| No | Komponen Utama | Wujud Fisik Nyata | Tanggung Jawab Utama dalam Sistem `MINYCEK` |
+| :-: | :--- | :--- | :--- |
+| 1 | **Casing Gagang Atas (`PETG` 3D Print)** | Rumah genggam plastik kokoh cetak 3D tahan panas (bagian kering atas) berisi dudukan layar OLED, tombol, LED, & port USB-C | **Pelindung kering ergonomis:** mengisolasi 100% PCB, `ESP32`, `TLC555CP`, & baterai dari cipratan minyak panas (0% PCB tercelup). |
+| 2 | **Batang Celup Luar `SS316` Berlubang 6** | Pipa stainless *food-grade* `OD 12 / ID 10 mm × 80 mm`, memiliki **6 lubang samping `Ø4 mm`**, jendela optik `5 mm`, & cincin batas celup oranye | **Fungsi ganda (mekanik + sensor):** jadi pelindung luar yang mengalirkan minyak bebas gelembung lewat 6 lubang `Ø4 mm`, sekaligus **elektroda luar (`GND`)** Sensor 1. |
+| 3 | **As Inti `SS316` & 2 Cincin `PTFE`** | Batang pejal `Ø6 mm` (potong `55 mm`, zona aktif `45 mm`, ujung atas drat `M3`) + 2 cincin putih Teflon (`tebal 5 mm`, tahan `260°C`) | **Elektroda dalam (`+`) & isolator:** menjaga jarak celah minyak konsentris tepat `2 mm` tanpa pernah korslet dengan pipa luar. |
+| 4 | **Sensor 2 Optik Transmisi (`5 mm`)** | `LED Putih 5 mm` + `Fotodioda Bening 5 mm` berhadapan di celah `5 mm`, seluruh kaki belakang dicor resin epoksi bening `120°C` | **Koreksi silang warna bumbu:** mengukur kejernihan/kegelapan minyak (`V_ON − V_OFF`, kebal lampu warung) agar minyak bumbu gelap sehat tidak salah vonis jelantah. |
+| 5 | **Sensor 3 Suhu (`DS18B20 Waterproof`)** | Kapsul stainless `Ø6 × 50 mm` menonjol di tutup bawah `SS316` + O-ring silikon | **ATC & *Thermal Guard* `30°C–80°C`:** mengompensasi efek suhu pada sinyal dielektrik & menolak ukur bila minyak `<30°C` (mendekati titik beku sawit `~20–24°C`) atau `>80°C`. |
+| 6 | **Chip Osilator `IC TLC555CP` (DIP-8)** | IC timer CMOS 8 kaki + kapasitor `C_block 100 pF NP0/C0G` + `decoupling 100 µF/100 nF` + `bleed MΩ` dekat pangkal probe | **Konverter kapasitansi → frekuensi (`Hz`):** mengubah kapasitansi mikro (`pF`) minyak menjadi pulsa digital untuk `ESP32`, sekaligus memicu deteksi *stall* saat terkena air. |
+| 7 | **Mikrokontroler `ESP32 WROOM-32`** | Board dual-core `240 MHz` (`PCNT`, `ADC1`, `OneWire`, `NVS`, `BLE/Wi-Fi`) | **Otak komputasi *Edge-ML*:** membaca 3 sensor, menjalankan model C++ luring (`<1 ms`) menghasilkan `%FFA`, `%TPM`, & 4 kelas, menyimpan 200 log, dan mengirim JSON lewat BLE. |
+| 8 | **Antarmuka Lokal (`OLED` + LED + Buzzer)** | Layar `OLED 0,96" I2C`, 3 LED (Hijau/Kuning/Merah), *buzzer* `3,3 V`, & tombol ukur | **Umpan balik instan di dapur UMKM:** pedagang langsung melihat `%FFA`, `%TPM`, suhu, & status warna tanpa wajib memegang ponsel. |
+| 9 | **Modul Daya Stabil (`18650 + TP4056 + MT3608`)** | Baterai `Li-Ion 18650`, charger `TP4056 USB-C 3-IC`, & *step-up boost* `MT3608` (`5,0 V`) | **Jaminan suplai `5,0 V` anti-*brownout*:** mencegah `ESP32` *reset* saat BLE/Wi-Fi menyala walau tegangan baterai turun ke `3,4 V`. |
+| 10 | **Aplikasi Pendamping `MinyCek`** | Aplikasi PWA *offline-first* (`BLE GATT` + *fallback* Wi-Fi lokal, `Rp0` server) | **Pelacakan & ekonomi sirkular:** dasbor non-teknis, grafik tren 7 hari per wajan, edukasi keamanan pangan, & direktori setor jelantah ke BSIS/pengepul Surabaya. |
 
 ---
 
@@ -77,7 +96,7 @@ Kamu tidak perlu punya mesin bubut atau bingung memotong stainless! Bagi kerja s
 
 Ikuti **7 langkah urutan rakit** ini:
 
-1. **Langkah 1 — Pasang Kabel `RG174` (Potong 15–20 cm saja!):**
+1. **Langkah 1 — Pasang Kabel `RG174` (Potong sependek mungkin `≤ 10–12 cm`!):**
    - Kupas ujung kabel `RG174`: pisahkan **kawat tembaga tengah** dan **anyaman serabut luar (*shield*)**.
    - Jepit kawat tengah ke ujung atas **As Inti SS316 Ø6 mm** pakai baut M3 + ring kuningan.
    - Jepit/solder anyaman *shield* ke dinding atas **Pipa Luar SS316 Ø12 mm** (bagian atas kering yang tidak pernah masuk minyak) → ini jadi jalur `GND` pipa luar.

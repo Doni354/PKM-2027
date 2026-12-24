@@ -1,72 +1,76 @@
-# Panduan Pembagian Tugas Pembuatan Proposal PKM-KC 2027 (Tim 5 Orang — Siap OneDrive)
+# Panduan Pembagian Tugas PKM-KC 2027 — `MINYCEK` (Sinkron OneDrive & Trello)
 
 **Skema & Tema:** PKM-KC 2027 — **Tema 2: Kesehatan dan Gizi Masyarakat**  
-**Judul Usulan (19 kata):**
-> **PROTOTIPE ALAT UJI KELAYAKAN MINYAK GORENG BERBASIS FUSI MULTISENSOR DAN EDGE MACHINE LEARNING TERINTEGRASI APLIKASI UNTUK KEAMANAN PANGAN UMKM**
+**Judul Resmi Final (18 kata — Pola Pemenang PIMNAS-39):**
+> **MINYCEK: PERANGKAT PORTABEL SKRINING DEGRADASI MINYAK GORENG BERBASIS FUSI DIELEKTRIK-OPTIK DAN EDGE MACHINE LEARNING UNTUK KEAMANAN PANGAN UMKM**
+
+**Link Papan Trello Tim:** https://trello.com/b/AeRkC0Dr/pkm-kc-2027-minycek
 
 **Komposisi & Pembagian Peran Tim (5 Mahasiswa S1 RPL — Telkom University Surabaya):**
-1. **Doni** *(Ketua Tim)* → **PIC Arsitektur**
-2. **Syahril** → **PIC Latar Belakang**
-3. **Daffa** *(Mobile Dev)* → **PIC Prototype**
-4. **Arthes** → **PIC RAB**
-5. **Nathan (Nathania)** *(UI/UX & Illustrator)* → **PIC Dokumenter & Integrator Visual**
+1. **Doni** *(Ketua)* → **Arsitektur** (pegang Bab 2, Bab 3 Edge-ML/Statistika, & koordinasi)
+2. **Syahril** → **Latar Belakang** (pegang Bab 1 & daftar pustaka kesehatan/lokal)
+3. **Daffa** → **Prototype** (pegang Bab 3.2–3.3 alat/app `MinyCek` & Lampiran 5)
+4. **Arthes** → **RAB** (pegang Bab 4 & Lampiran 2 Justifikasi RAB)
+5. **Nathan (Nathania)** → **Dokumenter & UI/UX** (pegang Administrasi Lampiran 1, 3, 4 & review desain UI/UX `MinyCek` + visual proposal)
 
 *(Pengingat Administrasi Panduan PKM-KC Hal. 7 Poin 6: Pastikan ke-5 mahasiswa aktif mencakup **minimal 2 angkatan berbeda**.)*
 
 ---
 
-## 1. Pemetaan Peran Tim → Sistematika Penulisan Resmi PKM-KC
+## 1. Alur Kerja Trello (`PKM-KC 2027 — MINYCEK`)
 
-Sesuai arahan Bu Arni agar pembagian tugas mengikuti **sistematika penulisan proposal**, berikut tanggung jawab resmi tiap anggota:
+Papan Trello menggunakan 5 kolom kerja:
+`Backlog (Pasca-Natal)` → **`Wajib Clear Hari Ini (Buat Info progres ke Bu arni sebelum natal)`** → **`Ongoing`** → **`Review`** → **`Done`**
 
-| Nama | Peran Tim | Kepemilikan Sistematika Proposal Resmi | Output Wajib untuk OneDrive |
-| :--- | :--- | :--- | :--- |
-| **Syahril** | **Latar Belakang** | **Bab 1 (1.1 Latar Belakang s.d. 1.5 Luaran)** & **Daftar Pustaka (Bagian Kesehatan/Lokal)** | Bab 1 bebas salah ketik, seluruh angka/tahun/sitasi (WHO, Kemenkes, Qin, Jia, Surabaya/Sidoarjo) klop 100% dengan Daftar Pustaka + catatan singkat survei 2–3 pedagang sekitar kampus. |
-| **Doni** *(Ketua)* | **Arsitektur** | **Bab 2 (Tinjauan Pustaka & State of the Art)**, **Bab 3 (3.2 Edge-ML & 3.3 Protokol Uji Statistika)**, & **Final Quality Gate** | Konsistensi teori, tabel *State of the Art*, arsitektur *Edge-ML*, protokol uji statistika (Shapiro–Wilk, Pearson/Spearman, ANOVA), serta review akhir sebelum bimbingan. |
-| **Daffa** | **Prototype** | **Bab 3 (3.2 Hardware 3-in-1, BLE/Wi-Fi, Aplikasi `MinyCek`, & 3.3 Kalibrasi Lab KAN)** & **Lampiran 5 (Gambaran Teknologi)** | Spesifikasi ujung celup `SS316`–`PTFE`–Epoksi, pin `ESP32`, alur integrasi BLE GATT ke aplikasi `MinyCek`, & konfirmasi tarif uji SNI 7709:2019 ke BSPJI Surabaya / Sucofindo. |
-| **Arthes** | **RAB** | **Bab 4 (4.1 Anggaran Biaya & 4.2 Jadwal Kegiatan)** & **Lampiran 2 (Justifikasi RAB Rinci)** | Verifikasi harga pasar aktual (Tokopedia/Shopee Surabaya & bengkel lokal), cek ulang semua perkalian/penjumlahan (`Total = Rp8.500.000`, 0 salah hitung, 0 item terlarang), & simpan bukti link belanja. |
-| **Nathan (Nathania)** | **Dokumenter** | **Format Dokumen, Penggabungan OneDrive, Lampiran Administrasi (1, 3, 4, 6), Audit Visual/UI `MinyCek`, Medsos ber-Ads, & Turnitin** | 1 berkas PDF final `Doni_TelkomUniversity_PKM-KC.pdf` (gabungan `v3-inti` + `lampiran-teknis` + Biodata 5 orang + Biodata Bu Arni `NIP/NUPTK` + Surat Pernyataan bermeterai Rp10.000 + Turnitin $\le 25\%$) + draf visual 3 konten medsos ber-Ads. |
+**Inti Tugas Hari Ini (24 Des 2026 — 15–25 menit per orang):**
+Karena draf v3 (`draft-proposal-pkm-kc-2027-v3-inti.pdf` pas **10 halaman Arab** & `lampiran-teknis-v3.pdf` pas **7 halaman utuh**) sudah disiapkan di OneDrive, fokus utama tim hari ini adalah:
+1. **Pahami** benar-benar bagian yang jadi tanggung jawabmu supaya siap saat bimbingan/tanya-jawab dengan Bu Arni.
+2. **Review & kasih masukan** jujur jika ada kalimat, hitungan, desain alat, atau tampilan UI yang masih kurang pas.
+3. **Lengkapi yang masih kurang** (berkas administrasi/NIM di Drive & info kontak Lab KAN Surabaya).
+4. Tulis komentar singkat di kartumu lalu geser ke **`Review`** sebelum **24 Desember 2026 pukul 17.00 WIB** (setelah dicek, kartu digeser ke **`Done`**).
 
 ---
 
-## 2. Instruksi Aksi Konkret di OneDrive (Siap Copy-Paste ke Grup Tim)
+## 2. Rincian Tugas Hari Ini (Sinkron 1-to-1 dengan Trello)
 
-Setelah **Doni** mengunggah 2 berkas terbaru ke OneDrive:
-1. `draft-proposal-pkm-kc-2027-v3-inti.docx` *(Bagian Inti pas 10 halaman: Daftar Isi + Bab 1–4 + Daftar Pustaka)*
-2. `lampiran-teknis-v3.docx` *(Lampiran 2 RAB Rinci, Lampiran 3 Susunan Tim 5 Orang, & Lampiran 5 Gambaran Teknologi)*
+### A. **Syahril** — Latar Belakang (`Bab 1` & Sitasi Kesehatan/Lokal • ±20 menit)
+- **Tujuan:** Pastikan beneran paham isi Bab 1 biar siap kalau ditanya Bu Arni, plus bantu koreksi kalau ada kalimat, data, atau sitasi yang masih kurang pas.
+- [ ] Baca Bab 1 di `v3-inti.pdf` (hal. 1–3) biar paham alur masalahnya dari WHO → Kemenkes SKI 2023 → Surabaya/Sidoarjo.
+- [ ] Cek 13 sitasi di Bab 1 udah cocok semua sama Daftar Pustaka (hal. 7–10) belum, sekalian cek kalau ada typo/kalimat kaku.
+- [ ] Tulis di komentar kartu: rangkuman singkat Bab 1 pakai bahasamu sendiri + minimal 1 masukan (kalau udah oke tulis aja udah aman), terus geser ke **`Review`**.
 
-Masing-masing anggota langsung mengerjakan checklist bagiannya:
+### B. **Daffa** — Prototype (`Bab 3.2–3.3` Alat/App `MinyCek` & `Lampiran 5` • ±25 menit)
+- **Tujuan:** Paham bentuk fisik 3 sensor + casing + `ESP32` + app `MinyCek`, kasih masukan jujur ini beneran sanggup dirakit & di-coding dalam 4 bulan nggak, sama cariin kontak lab uji minyak di Surabaya.
+- [ ] Baca `Bab 3.2` & `Lampiran 5` (hal. 3–7: tabel 9 komponen termasuk Casing PETG & Batang `SS316` 6 lubang + pin `ESP32`) sama cek bentar `03-hardware-blueprint/panduan-wujud-3-sensor-dan-rakit-rpl.md` & video animasi 3D.
+- [ ] Kasih masukan jujur di komentar: bagian alat 3-in-1 atau app `MinyCek` mana yang masih bikin bingung, keribetan, atau perlu disederhanain.
+- [ ] Cari & tempel nomor kontak resmi **BSPJI Surabaya / PT Sucofindo Surabaya** di komentar (buat tanya harga 4 param abis Natal), terus geser ke **`Review`**.
 
-### A. Tugas **Syahril** — PIC Latar Belakang (Bab 1 & Daftar Pustaka Kesehatan/Lokal)
-- [ ] Baca ulang **Bab 1 (1.1–1.5)** dan pastikan piramida data (**WHO 2022 → SKI Kemenkes 2023 → Forest Plot Penyakit PubMed → Kasus Surabaya & Sidoarjo → Solusi**) mengalir tajam tanpa salah ketik.
-- [ ] Cocokkan setiap sitasi di Bab 1 (`WHO 2022/2025`, `Kemenkes 2024`, `Qin 2021`, `Jia 2018`, `Ng 2014`, `Ganesan 2019/2020`, `Fanani 2018`, `Hikmah 2024`, `Ayudia 2025`, `Hutajulu 2020`, `Sudaryadi 2022`, `Testo 2024`, `Dendi 2024`) dengan **Daftar Pustaka** — pastikan semua penulis lengkap tanpa `et al.`/`dkk`.
-- [ ] **Tugas Lapangan Ringan (Januari):** Minta izin foto + tanya singkat 2–3 pedagang penyetan/gorengan sekitar kampus sebagai bukti observasi primer tambahan.
+### C. **Arthes** — RAB (`Bab 4` & `Lampiran 2` • ±20 menit)
+- **Tujuan:** Paham struktur dana kita (**Belmawa Rp7,5 jt + PT Rp500 rb = Rp8 jt**), cek apakah ada harga komponen yang ketinggian/kemurahan atau barang yang kelewat masuk, plus pastiin nggak ada salah hitung.
+- [ ] Buka `Tabel 5` (`v3-inti.pdf` hal. 7) & `Lampiran 2` (`lampiran-teknis-v3.pdf` hal. 1), pahami batas tiap pos (`60% / 15% / 30% / 15%`).
+- [ ] Hitung ulang Belmawa (`Rp7,5 jt`) + PT (`Rp500 rb`) = `Rp8 jt` & cek persentasenya (`57% / 15% / 17,5% / 10,5%`; Lab KAN `Rp975 rb <= Rp1 jt`; operasional `86,88%`).
+- [ ] Cek kewajaran harga & kelengkapan barang: ada alat/bahan yang kelupaan masuk atau harganya meleset jauh nggak?
+- [ ] Tulis hasil cek hitung + masukan soal harga/barang di komentar (kalau udah aman tulis aja RAB aman), terus geser ke **`Review`**.
 
-### B. Tugas **Doni (Ketua)** — PIC Arsitektur (Bab 2, Bab 3 Edge-ML/Uji Statistika, & Quality Gate)
-- [ ] Kunci akurasi **Bab 2** (Tabel Parameter Mutu, Grafik Dielektrik & $R^2$, dan Tabel *State of the Art* 7 baris).
-- [ ] Pastikan alur **Edge-ML** (`trimmed moving average`, *thermal guard* $25\text{–}80^\circ\text{C}$, rasio $R_{\text{cross}}$, Regresi Polinomial + *Decision Tree* C++ statis) serta **Protokol Uji Statistika** (Shapiro–Wilk, Pearson $r$/Spearman $\rho$, One-Way ANOVA/Kruskal–Wallis $\alpha = 0{,}05$, *Confusion Matrix*) di **Bab 3** siap dieksekusi di Python (`scipy.stats` & `scikit-learn`).
-- [ ] Lakukan review akhir atas revisi Syahril, Daffa, dan Arthes sebelum diserahkan ke Nathan untuk penggabungan PDF final.
+### D. **Nathan (Nathania)** — Dokumenter & UI/UX (`Lampiran 1, 3, 4` & Desain `MinyCek` • 2 Kartu, ±30 menit)
+- **Kartu 1 — Berkas Administrasi & NIM di Drive:**
+  - [ ] Cek Biodata 5 orang + Biodata Bu Arni (pastiin kolomnya **`NIP/NUPTK`**) di Drive — catat mana yang masih kosong.
+  - [ ] Cek Surat Pernyataan Ketua: pastiin judulnya udah pakai judul baru 18 kata (`MINYCEK: ...`), tahun **2027**, & link `https://s.id/PanduanGenAI`.
+  - [ ] Tulis list Nama Lengkap (PDDikti) + NIM ke-5 anggota & status kelengkapan berkas di komentar (buat `Lampiran 3`), terus geser ke **`Review`**.
+- **Kartu 2 — Review Desain UI/UX `MinyCek` & Visual Proposal:**
+  - [ ] Baca singkat konsep `MINYCEK` (`Bab 1.1` & `3.2`), terus lihat `Gambar 7` (Mockup 4 Layar `MinyCek`) & `Gambar L5.2` (Infografis komponen).
+  - [ ] Tulis masukan desain di komentar (tata letak, warna, keterbacaan buat pedagang UMKM, atau grafik/visual yang masih bisa dipoles).
+  - [ ] Sekalian lempar 1 ide singkat konsep visual untuk postingan medsos PKM kita nanti di komentar, terus geser ke **`Review`**.
 
-### C. Tugas **Daffa** — PIC Prototype (Hardware 3-in-1, Firmware/BLE `MinyCek`, Lab KAN, & Lampiran 5)
-- [ ] Review **Bab 3.2** dan **Lampiran 5**: pastikan dimensi ujung celup `SS316`–`PTFE`–epoksi, pemetaan pin `ESP32` (`GPIO 4, 5, 25, 34, 21/22`), komunikasi BLE GATT JSON (`{id, tpm, cls, temp, opt}`), dan 4 modul aplikasi **`MinyCek`** realistis dikerjakan dalam 4 bulan.
-- [ ] Konfirmasi tarif resmi uji **SNI 7709:2019** (FFA, Bilangan Peroksida, Kadar Air) ke **BSPJI Surabaya / PT Sucofindo Surabaya** agar pos `5 sampel × Rp200.000 = Rp1.000.000` tervalidasi.
-- [ ] Cek target uji di **Tabel 4** (terutama sinkronisasi BLE $\ge 95\%$, latensi $< 3$ detik, dan tahanan celup `OL`).
+### E. **Doni (Ketua)** — Arsitektur & Koordinasi (`Ongoing` & `Wajib Clear Hari Ini`)
+- **Kartu 1 (`Ongoing`):** Upload draf v3 final ke OneDrive & invite 4 anak ke Trello.
+- **Kartu 2:** Cek semua komentar masukan dari Syahril, Daffa, Arthes, & Nathan di kolom **`Review`**, pindahin yang aman ke **`Done`**, terus kirim draf v3 + info progres tim ke Bu Arni sebelum libur Natal.
 
-### D. Tugas **Arthes** — PIC RAB (Bab 4 & Lampiran 2 Justifikasi RAB)
-- [ ] Buka **Lampiran 2** di `lampiran-teknis-v3.docx`, lalu cek harga pasar aktual tiap baris di Tokopedia/Shopee Surabaya & jasa bengkel/3D print; simpan link buktinya di sheet Excel terpisah.
-- [ ] Verifikasi ulang **100% perkalian & penjumlahan**:
-  - Total = **Rp8.500.000** (Belmawa Rp7.500.000 + PT Rp1.000.000)
-  - Bahan **58,24%** ($\le 60\%$), Sewa **14,71%** ($\le 15\%$, Uji Lab KAN pas Rp1.000.000), Transportasi **12,35%** ($\le 30\%$), Lain-lain **14,71%** ($\le 15\%$, termasuk Ads Rp450.000)
-  - **0 item $> \text{Rp1.000.000}$** dan **Rp0 konsumsi, honor, atau kuota pribadi tim**.
-- [ ] Sinkronkan angka akhir antara **Tabel 5 (Bab 4.1)** dan **Lampiran 2** serta bantu pencatatan dataset kalibrasi saat tahap uji nanti.
+---
 
-### E. Tugas **Nathan (Nathania)** — PIC Dokumenter, Audit Visual/UI, Penggabungan OneDrive, & Turnitin
-- [ ] Gabungkan berkas di OneDrive menjadi **1 file utuh** sesuai urutan resmi Panduan PKM-KC 2026:
-  1. `draft-proposal-pkm-kc-2027-v3-inti.docx` *(Daftar Isi s.d. Daftar Pustaka — **WAJIB $\le 10$ halaman inti!**)*
-  2. **Lampiran 1** *(Biodata 5 mahasiswa + Biodata Bu Arni berkolom **`NIP/NUPTK`** dari file administrasi Drive — scan 1 halaman penuh tanda tangan basah asli!)*
-  3. **Lampiran 2** *(Justifikasi RAB dari `lampiran-teknis-v3.docx`)*
-  4. **Lampiran 3** *(Susunan Tim 5 orang — lengkapi Nama Lengkap PDDikti & NIM)*
-  5. **Lampiran 4** *(Surat Pernyataan Ketua — cek judul 19 kata terbaru, tahun **2027**, tautan **`https://s.id/PanduanGenAI`**, materai Rp10.000, scan 1 halaman penuh)*
-  6. **Lampiran 5** *(Gambaran Teknologi dari `lampiran-teknis-v3.docx`)*
-  7. **Lampiran 6** *(Hasil Uji Similaritas Turnitin/iThenticate khusus Bagian Inti **$\le 25\%$**)*
-- [ ] Audit ketajaman seluruh grafik (Gambar 1–7) dan mockup **`MinyCek`** saat diekspor PDF A4, cek format wajib (TNR 12 pt, spasi 1,15, margin `4-3-3-3`, tanpa sampul/abstrak/pengesahan, penamaan `Doni_TelkomUniversity_PKM-KC.pdf`), dan siapkan desain visual 3 unggahan wajib media sosial ber-Ads.
+## 3. Rencana Lanjutan — Kolom `Backlog (Pasca-Natal)`
+
+1. **Cari link harga asli bahan-bahan RAB (Arthes):** Abis Natal cek harga asli barang-barang `Lampiran 2` di Tokopedia/Shopee Surabaya lalu kumpulin link-nya di Excel/Sheets.
+2. **Tanya harga uji lab 4 param & mulai nyicil siapin alat (Daffa & Doni):** Kontak BSPJI Surabaya / Sucofindo buat pastiin tarif 4 param (`FFA`, `Peroksida`, `Air`, `%TPM`) aman di bawah Rp1 jt, cek bengkel bubut `SS316/PTFE`, dan nyicil konsep coding `ESP32` + app `MinyCek`.
+3. **Main ke 2–3 warung penyetan sekitar kampus buat observasi singkat (Syahril):** Januari mampir ke 2–3 warung buat ngobrol santai kebiasaan ganti minyak + izin foto dikit buat bukti data lapangan Bab 1.
+4. **Gabungin PDF final, bikin 3 desain konten medsos, & cek Turnitin <= 25% (Nathan & Tim):** Target beres akhir Februari sebelum seleksi internal 12 Maret (`Doni_TelkomUniversity_PKM-KC.pdf`, scan ttd basah + materai Rp10.000, 3 desain Ads, Turnitin Bagian Inti $\le 25\%$).

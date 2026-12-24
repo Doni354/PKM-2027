@@ -1,6 +1,8 @@
-# Arsitektur Data Uji Lab KAN → Kalibrasi → Pipeline *Edge Machine Learning* (`ESP32`)
+# Arsitektur Validasi 4 Parameter Lab KAN → Kalibrasi → *Edge Machine Learning* (`ESP32`) & Kitab Q&A Anak RPL
 
-Dokumen ini menjelaskan secara konkret **data apa saja yang kita ambil dari Uji Lab KAN**, **bagaimana mencocokkannya dengan bacaan 3 sensor menjadi dataset >150 baris**, **uji statistika yang membuktikan korelasinya**, hingga **cara mengekspor model Python menjadi kode C++ statis yang berjalan 100% luring di `ESP32`**.
+> **Judul Resmi Proposal:** `MINYCEK: PERANGKAT PORTABEL SKRINING DEGRADASI MINYAK GORENG BERBASIS FUSI DIELEKTRIK-OPTIK DAN EDGE MACHINE LEARNING UNTUK KEAMANAN PANGAN UMKM`
+
+Dokumen ini menjelaskan secara konkret **mengapa kita butuh 4 parameter dari Uji Lab KAN (`FFA`, `Bilangan Peroksida`, `Kadar Air`, `%TPM`)**, **alasan fisika rentang suhu `30°C–80°C`**, **bagaimana mencocokkan data lab dengan bacaan 3 sensor menjadi dataset 170 baris**, **uji statistika Python**, **ekspor kode C++ luring di `ESP32`**, serta **skrip jawab cerdas anak S1 RPL** agar tidak terjebak pertanyaan kimia organik mendalam saat presentasi.
 
 ---
 
@@ -8,28 +10,28 @@ Dokumen ini menjelaskan secara konkret **data apa saja yang kita ambil dari Uji 
 
 ```mermaid
 flowchart LR
-  subgraph LAB["1. GROUND TRUTH LAB KAN (5 Sampel Kunci)"]
-    L1["Botol B (S1–S5) dikirim ke\nBSPJI Surabaya / Sucofindo\n(SNI 7709:2019)"]
-    L2["Keluar Sertifikat LHU:\n• FFA (%)\n• Peroksida (mek O2/kg)\n• Kadar Air (%)"]
+  subgraph LAB["1. VALIDATOR EKSTERNAL LAB KAN (3 Sampel Jangkar)"]
+    L1["Botol B (S1, S4, S5) dikirim ke\nBSPJI / BB Labkesmas / Sucofindo\n(Rp975 rb <= batas Rp1 jt)"]
+    L2["Keluar 4 Angka Ground Truth:\n• FFA (%) [SNI <=0,30%]\n• Peroksida (mek O2/kg) [<=10]\n• Kadar Air (%) [<=0,10%]\n• %TPM [<24%; +opsi alat TPM std]"]
     L1 --> L2
   end
 
-  subgraph DATA["2. AKUISISI & DATASET (>150 Baris)"]
-    D1["Botol A + Campuran S1:S5\n(100:0, 75:25, 50:50, 25:75, 0:100)\n+ S4 Bumbu Gelap + Air 1–3%"]
-    D2["Diukur Alat Kita pada 5 Suhu\n(35, 45, 55, 65, 75°C) × 5 ulangan\n→ dataset_kalibrasi.csv"]
+  subgraph DATA["2. AKUISISI & DATASET (170 Baris, 30–80°C)"]
+    D1["Botol A + Blending Gravimetrik S1:S5\n(100:0, 75:25, 50:50, 25:75, 0:100)\n+ S4 Bumbu Gelap + Air 1–3% + UMKM"]
+    D2["Diukur Alat Kita pada 5 Suhu Aman\n(35, 45, 55, 65, 75°C) × 5 ulangan\n→ dataset_kalibrasi.csv (170 baris)"]
     D1 --> D2
   end
 
   subgraph PY["3. KALIBRASI & UJI STATISTIKA (Python)"]
-    P1["Kompensasi Suhu (ATC):\nΔf_comp = f_ref(T) − f_raw\n& Fitur Silang R_cross"]
-    P2["Uji Statistika (scipy.stats):\n• Shapiro-Wilk\n• Pearson r / Spearman ρ (p<0,05)\n• One-Way ANOVA 4 Kelas"]
-    P3["Training (scikit-learn, 5-fold CV):\n• Regresi Polinomial (Estimasi %TPM)\n• Decision Tree (max_depth=4)"]
+    P1["Kompensasi Suhu (ATC) & Fitur:\nΔf_comp = f_ref(T) − f_raw\nA_opt (V_ON−V_OFF), R_cross"]
+    P2["Uji Statistika (scipy.stats):\n• Shapiro-Wilk\n• Pearson r / Spearman ρ (p<0,05)\n• One-Way ANOVA / Kruskal 4 Kelas"]
+    P3["Training (scikit-learn, 5-fold CV):\n• Regresi Ganda (%FFA & %TPM)\n• Decision Tree 4 Kelas (depth=4)"]
     P1 --> P2 --> P3
   end
 
   subgraph ESP["4. INFERENSI LURING DI ESP32 (C++)"]
-    E1["Ekspor ke edge_model.h\n(0 heap, <2 KB RAM, <1 ms)"]
-    E2["OLED + 3 LED + NVS 200 Log\n→ BLE GATT JSON ke MinyCek"]
+    E1["Ekspor ke edge_model.h\n(Thermal Guard 30–80°C, <2 KB, <1 ms)"]
+    E2["OLED (%FFA & %TPM) + 3 LED + NVS 200 Log\n→ BLE GATT JSON ke MinyCek"]
     E1 --> E2
   end
 
@@ -39,20 +41,34 @@ flowchart LR
 
 ---
 
-## 2. Data Persis yang Kita Minta dari Uji Lab KAN (SNI 7709:2019 — Acuan Tarif PP No. 54/2021)
+## 2. Mengapa Butuh 4 Parameter dari Lab & Mengapa Suhu Kerja Dikunci `30°C–80°C`?
 
-Petugas lab **tidak mengkalibrasi alat `ESP32` kita**. Mereka hanya mengeluarkan **Laporan Hasil Uji (LHU)** resmi untuk **3 sampel jangkar utama (`S1`, `S4`, `S5`) @ Rp300.000/sampel = Rp900.000** (mengacu tarif resmi PNBP Kemenperin **PP No. 54 Tahun 2021**: FFA Rp65–121 rb, Peroksida Rp112–120 rb, Air Rp54–130 rb) — inilah kolom kunci jawaban (*ground truth* primer) kita:
+> **Posisi Tegas Anak S1 RPL:** Kita **bukan** sedang melakukan riset kimia murni! **Lab Terakreditasi KAN ISO/IEC 17025** adalah **validator eksternal (*ground truth provider*)**. Tugas kita sebagai anak RPL adalah mengambil 4 angka baku mutu resmi dari lab, lalu membuktikan secara statistik dan *machine learning* bahwa sinyal listrik + optik + suhu dari alat kita berkorelasi akurat terhadap 4 angka tersebut.
 
-| Kode Sampel | Kondisi Minyak (Dari Lapangan & Kontrol) | Data Wajib dari LHU Lab KAN | Peran dalam Kalibrasi *Edge-ML* |
+### A. Alasan Tiap Parameter (4 Parameter Penuh — Anggaran Rp975.000 = 3 Sampel × Rp325.000)
+
+| No | Parameter Lab | Standar / Ambang | Kenapa Wajib Diuji di Lab? (Versi Bahasa RPL) | Masuk ke Kalibrasi *Edge-ML* Sebagai Apa? |
+| :-: | :--- | :---: | :--- | :--- |
+| 1 | **Asam Lemak Bebas (`FFA` / `ALB`)** | SNI 7709:2019: **$\le 0{,}30\%$** | Mengukur kerusakan **hidrolisis** (lemak pecah karena panas + uap air bahan). Ini standar legal utama mutu minyak goreng di Indonesia. | **Label Target Regresi 1 (`y_ffa`)** (`MAE ≤ 0,05% FFA`) + batas kelas `Layak` vs `Jelantah`. |
+| 2 | **Bilangan Peroksida** | SNI 7709:2019: **$\le 10\text{ mek O}_2/\text{kg}$** | Menangkap **kerusakan oksidasi dini** (minyak mulai tengik/teroksidasi meski warna belum gelap pekat dan FFA baru mulai naik). | **Validator zona transisi `Waspada`** (memastikan minyak yang sudah teroksidasi dini tidak keliru masuk kelas `Layak`). |
+| 3 | **Kadar Air** | SNI 7709:2019: **$\le 0{,}10\%$** | Air punya konstanta dielektrik ekstrem ($\varepsilon_r \approx 80$, ~25× lebih tinggi dari minyak!). Kita wajib memastikan 3 sampel jangkar benar-benar **kering** di awal. | **Validasi *baseline* kering (`S1`, `S4`, `S5`)** sebelum eksperimen tetesan air `1–3%` untuk melatih cabang kelas **`Anomali Air`** (+ deteksi *stall* `TLC555`). |
+| 4 | ***Total Polar Materials* (`%TPM`)** | Internasional: **$< 24\%\text{–}25\%$** | Mengukur **total seluruh senyawa polar** hasil degradasi minyak—inilah besaran kimia yang **paling langsung menaikkan konstanta dielektrik ($\varepsilon_r$)** pada Sensor 1 kita! | **Label Target Regresi 2 (`y_tpm`)** (`MAE ≤ 2,0% TPM`, setara akurasi *testo 270*), tampil berdampingan dengan `%FFA` di OLED & `MinyCek`. |
+
+*(Klausul Cadangan Realistis di Proposal: Apabila uji kromatografi kolom ISO 8420 `%TPM` di salah satu balai Surabaya — BSPJI / BB Labkesmas / Sucofindo — belum tersedia dalam pagu Rp1.000.000, maka 3 parameter SNI 7709:2019 tetap dari LHU resmi Lab KAN dan `%TPM` divalidasi paralel memakai alat ukur TPM standar terkalibrasi di lab pangan).*
+
+### B. Kenapa Suhu Kerja Dikunci `30°C–80°C` (dan Kalibrasi di `35, 45, 55, 65, 75°C`)?
+- **Batas bawah `30°C` (di atas `20°C`):** Minyak goreng sawit Indonesia mulai berkabut/membeku parsial (*cloud point*) di sekitar **`20°C–24°C`**. Jika terlalu dingin, fraksi padat stearin bisa menempel di dinding celah koaksial `2 mm` dan mengacaukan bacaan optik/dielektrik. Mengunci minimal **`30°C`** menjamin minyak **100% cair dan homogen** mengalir lancar lewat 6 lubang `Ø4 mm`.
+- **Batas atas `80°C`:** Memberi jarak aman termal di bawah batas ketahanan lem epoksi bening (`120°C`) dan kabel sensor, sekaligus praktis bagi UMKM (cukup ukur pagi saat *pre-heating* `30–45°C`, atau ambil 1 sendok sayur $\pm 50\text{ mL}$ didiamkan 2–3 menit).
+
+### C. Tiga Sampel Jangkar (*Twin-Bottle*)
+
+| Kode Sampel | Kondisi Minyak (Dari Lapangan & Kontrol) | Data Wajib 4 Parameter dari Validator Eksternal | Peran dalam Kalibrasi *Edge-ML* |
 | :-: | :--- | :--- | :--- |
-| **`S1`** | Minyak sawit kemasan SNI baru (`0×` goreng) | `FFA (%)`, `Peroksida (mek O₂/kg)`, `Kadar Air (%)` | Titik jangkar **0% degradasi** (`Layak`) & kurva kalibrasi suhu dasar $f_{\text{ref}}(T)$ (sekaligus mengompensasi parasitik `RG174`) |
-| **`S4`** | Minyak bekas `2×` goreng **ayam berbumbu kecap/kunyit gelap** | `FFA (%)`, `Peroksida`, `Kadar Air (%)` | **Kasus Tepi (*Edge Case*) Utama:** membuktikan ke ML bahwa warna gelap tapi FFA/polaritas rendah = tetap **Layak**! |
-| **`S5`** | Minyak jelantah pedagang penyetan (`>8×` goreng) | `FFA (%)`, `Peroksida`, `Kadar Air (%)` | Titik jangkar **100% degradasi** (`Jelantah` melewati SNI `FFA > 0,30%` & `Peroksida > 10 mek O₂/kg`) |
+| **`S1`** | Minyak sawit kemasan SNI baru (`0×` goreng) | `FFA`, `Peroksida`, `Kadar Air`, `%TPM` | Titik jangkar **0% degradasi** (`Layak`) & kurva kompensasi suhu dasar $f_{\text{ref}}(T)$ (sekaligus mengompensasi parasitik `RG174`) |
+| **`S4`** | Minyak bekas `2×` goreng **ayam berbumbu kecap/kunyit gelap** | `FFA`, `Peroksida`, `Kadar Air`, `%TPM` | **Kasus Tepi (*Edge Case*) Utama:** membuktikan ke ML bahwa warna gelap tapi FFA & `%TPM` rendah = tetap **Layak**! |
+| **`S5`** | Minyak jelantah pedagang penyetan (`>8×` goreng) | `FFA`, `Peroksida`, `Kadar Air`, `%TPM` | Titik jangkar **100% degradasi** (`Jelantah` melewati `FFA > 0,30%`, `Peroksida > 10`, & `%TPM ≥ 24%`) |
 
-> **Penting — Transparansi `%FFA` vs `%TPM_eq` (Anti-Tembak Reviewer Kimia/Pangan):**
-> Karena LHU Lab KAN menguji **FFA, Bilangan Peroksida, dan Kadar Air (SNI 7709:2019)** (bukan uji kromatografi kolom `%TPM`), maka **keluaran regresi primer tervalidasi kita adalah Estimasi `%FFA` (`MAE ≤ 0,05% FFA`)**, **sekaligus menampilkan Estimasi Ekuivalen `%TPM` (`%TPM_eq`)** yang dipetakan dari gabungan kalibrasi 3 parameter Lab KAN dan korelasi dielektrik literatur ($\varepsilon_r \leftrightarrow \text{TPM}$; Šegatin *et al.*, 2020; Liu *et al.*, 2019)!
-
-> **Aturan Emas "Botol Kembar":** Setiap sampel jangkar (`S1`, `S4`, `S5`) diaduk homogen lalu dibagi ke **Botol A** (diukur dengan prototipe kita di hari yang sama) dan **Botol B** (dikirim ke Lab KAN BSPJI Surabaya / Sucofindo pada hari yang sama) agar kondisi kimia `X` dan `Y` 100% identik!
+> **Aturan Emas "Botol Kembar":** Setiap sampel jangkar (`S1`, `S4`, `S5`) diaduk homogen lalu dibagi ke **Botol A** (diukur dengan prototipe kita di hari yang sama) dan **Botol B** (dikirim ke Lab KAN BSPJI / BB Labkesmas / Sucofindo pada hari yang sama) agar kondisi kimia `X` dan `Y` 100% identik!
 
 ---
 
@@ -153,13 +169,19 @@ groups = [g["df_comp"].values for _, g in df.groupby("label_kelas")]
 stat_diff, p_diff = stats.kruskal(*groups)  # atau stats.f_oneway(*groups) jika normal
 print(f"{corr_name} = {r_val:.4f} (p = {p_corr:.2e}) | Uji Beda 4 Kelas p = {p_diff:.2e}")
 
-# 5. Latih Model 1: Regresi Polinomial Estimasi Primer %FFA (SNI 7709:2019, 5-fold CV)
+# 5. Latih Model 1: Regresi Polinomial Ganda (%FFA SNI & %TPM Polar, 5-fold CV)
 X_reg = oil_only[["df_comp", "a_opt", "T_oil_C"]].values
 y_ffa = oil_only["ffa_lab"].values
-reg_model = make_pipeline(PolynomialFeatures(degree=2), Ridge(alpha=1.0))
-r2_scores = cross_val_score(reg_model, X_reg, y_ffa, cv=KFold(5, shuffle=True, random_state=42), scoring="r2")
-mae_scores = -cross_val_score(reg_model, X_reg, y_ffa, cv=KFold(5, shuffle=True, random_state=42), scoring="neg_mean_absolute_error")
-reg_model.fit(X_reg, y_ffa)
+y_tpm = oil_only["tpm_idx"].values
+reg_ffa = make_pipeline(PolynomialFeatures(degree=2), Ridge(alpha=1.0))
+reg_tpm = make_pipeline(PolynomialFeatures(degree=2), Ridge(alpha=1.0))
+kf = KFold(5, shuffle=True, random_state=42)
+r2_ffa = cross_val_score(reg_ffa, X_reg, y_ffa, cv=kf, scoring="r2").mean()
+mae_ffa = -cross_val_score(reg_ffa, X_reg, y_ffa, cv=kf, scoring="neg_mean_absolute_error").mean()
+r2_tpm = cross_val_score(reg_tpm, X_reg, y_tpm, cv=kf, scoring="r2").mean()
+mae_tpm = -cross_val_score(reg_tpm, X_reg, y_tpm, cv=kf, scoring="neg_mean_absolute_error").mean()
+reg_ffa.fit(X_reg, y_ffa)
+reg_tpm.fit(X_reg, y_tpm)
 
 # 6. Latih Model 2: Decision Tree 4 Kelas (Ringan & Explainable untuk ESP32)
 feat_cols = ["df_comp", "a_opt", "T_oil_C", "r_cross"]
@@ -168,30 +190,32 @@ y_cls = df["label_kelas"].values
 clf = DecisionTreeClassifier(max_depth=4, min_samples_leaf=4, random_state=42)
 f1_scores = cross_val_score(clf, X_cls, y_cls, cv=StratifiedKFold(5, shuffle=True, random_state=42), scoring="f1_macro")
 clf.fit(X_cls, y_cls)
-print(f"5-Fold CV -> R2 FFA: {r2_scores.mean():.3f} | MAE FFA: {mae_scores.mean():.4f}% | Macro-F1: {f1_scores.mean():.3f}")
+print(f"5-Fold CV -> R2 FFA: {r2_ffa:.3f} (MAE {mae_ffa:.4f}%) | R2 TPM: {r2_tpm:.3f} (MAE {mae_tpm:.2f}%) | Macro-F1: {f1_scores.mean():.3f}")
 print(export_text(clf, feature_names=feat_cols))
 ```
 
 ### Contoh Hasil Ekspor C++ Statis (`edge_model.h` di Dalam `ESP32`)
-Hasil pohon keputusan & koefisien polinomial diekspor menjadi satu berkas *header* C++ murni tanpa pustaka berat (`< 2 KB` Flash/RAM, waktu hitung `< 1 milidetik`, **100% jalan tanpa Wi-Fi/internet**), lengkap dengan ***ambient light subtraction*** (`v_on - v_off`), ***oscillation stall guard*** untuk anomali air, serta keluaran ganda **`ffa_est` (primer SNI)** + **`tpm_eq` (estimasi ekuivalen)**:
+Hasil pohon keputusan & koefisien polinomial diekspor menjadi satu berkas *header* C++ murni tanpa pustaka berat (`< 2 KB` Flash/RAM, waktu hitung `< 1 milidetik`, **100% jalan tanpa Wi-Fi/internet**), lengkap dengan ***Thermal Guard* `30°C–80°C`**, ***ambient light subtraction*** (`v_on - v_off`), ***oscillation stall guard*** untuk anomali air, serta keluaran ganda **`ffa_est` (`%FFA`)** + **`tpm_est` (`%TPM`)**:
 
 ```cpp
-// edge_model.h — Diekspor otomatis dari Python setelah kalibrasi Lab KAN (SNI 7709:2019)
+// edge_model.h — Diekspor otomatis dari Python setelah validasi 4 parameter Lab KAN
 #pragma once
 #include <math.h>
 
 enum OilClass : uint8_t { LAYAK = 0, WASPADA = 1, JELANTAH = 2, ANOMALI_AIR = 3 };
 
 // Konstanta hasil kalibrasi Lab KAN (diperbarui dari output Python)
+constexpr float THERMAL_MIN_C = 30.0f;  // Di atas titik beku parsial sawit (~20-24 C)
+constexpr float THERMAL_MAX_C = 80.0f;  // Margin aman di bawah epoksi 120 C
 constexpr float ATC_SLOPE = -18.5f;
 constexpr float ATC_INTERCEPT = 49227.5f;
 constexpr float V_OPT_REF_MV = 2890.0f;
 constexpr float F_STALL_MIN_HZ = 5000.0f; // Deteksi stall/kebocoran resistif akibat air/garam
 
-struct OilResult { float ffa_est; float tpm_eq; OilClass status; bool thermal_ok; };
+struct OilResult { float ffa_est; float tpm_est; OilClass status; bool thermal_ok; };
 
 inline OilResult infer_edge_ml(float f_raw_hz, float v_on_mv, float v_off_mv, float t_oil_c) {
-  if (t_oil_c < 25.0f || t_oil_c > 80.0f) return {0.0f, 0.0f, LAYAK, false}; // Thermal Guard!
+  if (t_oil_c < THERMAL_MIN_C || t_oil_c > THERMAL_MAX_C) return {0.0f, 0.0f, LAYAK, false}; // Thermal Guard 30-80 C!
 
   // 1) Oscillation Stall / Under-Frequency Guard (proteksi kebocoran resistif air/garam)
   if (f_raw_hz < F_STALL_MIN_HZ) return {0.0f, 99.0f, ANOMALI_AIR, true};
@@ -203,17 +227,32 @@ inline OilResult infer_edge_ml(float f_raw_hz, float v_on_mv, float v_off_mv, fl
   float a_opt   = -logf(v_net / V_OPT_REF_MV);
   float r_cross = df_comp / (a_opt + 0.1f);
 
-  // 3) Klasifikasi Decision Tree 4 Kelas (terkalibrasi Lab KAN)
+  // 3) Klasifikasi Decision Tree 4 Kelas (tervalidasi 4 param Lab KAN)
   OilClass cls;
   if (df_comp > 7000.0f)       cls = ANOMALI_AIR; // Lonjakan dielektrik ekstrem air (er ~ 80)
   else if (df_comp >= 4200.0f) cls = JELANTAH;    // Polaritas tinggi (termasuk jelantah dijernihkan!)
-  else if (df_comp >= 2300.0f) cls = WASPADA;     // Zona transisi 4-5x penggorengan
+  else if (df_comp >= 2300.0f) cls = WASPADA;     // Zona transisi (validasi Peroksida / oksidasi dini)
   else                         cls = LAYAK;       // Termasuk minyak bumbu gelap sehat!
 
-  // 4) Regresi Primer %FFA (SNI 7709:2019) + Estimasi Ekuivalen %TPM_eq (literatur + kalibrasi Lab KAN)
+  // 4) Regresi Ganda %FFA (SNI 7709:2019) & %TPM (Polaritas Dielektrik)
   float ffa = fminf(1.50f, fmaxf(0.05f, 0.08f + 0.000082f * df_comp + 0.004f * a_opt));
-  float tpm_eq = fminf(40.0f, fmaxf(5.0f, 5.8f + 0.0041f * df_comp + 0.35f * a_opt));
-  return {ffa, tpm_eq, cls, true};
+  float tpm = fminf(40.0f, fmaxf(5.0f, 5.8f + 0.0041f * df_comp + 0.35f * a_opt));
+  return {ffa, tpm, cls, true};
 }
 ```
+
+---
+
+## 6. Kitab Q&A Cerdas Anak S1 RPL (*Smart Deflection* Saat Ditanya Kimia Mendalam)
+
+Jangan pernah berpura-pura menguasai mekanisme reaksi kimia organik! Gunakan pola **Jujur $\rightarrow$ Validator Eksternal Lab KAN $\rightarrow$ Balik ke Kekuatan Teknis S1 RPL**:
+
+1. **Juri:** *"Kalian kan anak RPL semua, memang paham reaksi polimerisasi aldehida dan titrasi peroksida di minyak goreng?"*
+   > **Jawaban Cerdas:** *"Untuk analisis dan sertifikasi kimia organik seperti titrasi FFA, bilangan peroksida, kadar air, dan %TPM, kami tidak mengklaim sebagai pakar kimia—justru karena itu seluruh nilai kunci jawaban (*ground truth*) kami serahkan kepada validator eksternal independen, yaitu Laboratorium Terakreditasi KAN ISO/IEC 17025. Kompetensi utama tim S1 RPL kami berada pada rekayasa perangkat keras instrumentasi, kompensasi sinyal suhu & cahaya lingkungan, pemodelan *Edge Machine Learning* C++ luring di `ESP32`, uji statistika validasi, serta aplikasi pendamping `MinyCek`."*
+
+2. **Juri:** *"Kenapa harus uji 4 parameter sekaligus (`FFA`, `Peroksida`, `Air`, `%TPM`)? Bukannya satu saja cukup?"*
+   > **Jawaban Cerdas:** *"Keempatnya punya fungsi berbeda dalam *pipeline* data kami: `FFA` adalah jangkar baku mutu legal SNI 7709:2019, `Peroksida` mengunci zona oksidasi dini (`Waspada`), `Kadar Air` memastikan sampel awal kering sebelum eksperimen kontaminasi air (`εr ≈ 80` → `Anomali Air`), dan `%TPM` adalah total senyawa polar yang paling langsung menaikkan konstanta dielektrik pada Sensor 1 kami."*
+
+3. **Juri:** *"Kenapa batas suhu kerjanya `30°C–80°C`, bukan dari `20°C` atau langsung `180°C`?"*
+   > **Jawaban Cerdas:** *"Minyak sawit Indonesia mulai berkabut/membeku parsial di `20°C–24°C`, jadi batas bawah `30°C` menjamin minyak 100% cair mengalir bebas lewat 6 lubang `Ø4 mm` batang `SS316`. Batas atas `80°C` memberi margin aman di bawah batas epoksi bening `120°C`, dan di lapangan UMKM tetap praktis: cukup ukur pagi saat *pre-heating* atau ambil 1 sendok sayur didiamkan 2–3 menit."*
 

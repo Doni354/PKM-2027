@@ -58,15 +58,15 @@ TOC_PAGES = {
     "sub31": "4",
     "sub32": "5",
     "sub33": "6",
-    "bab4": "6",
-    "sub41": "6",
+    "bab4": "7",
+    "sub41": "7",
     "sub42": "7",
     "dapus": "7",
     "g1": "1",
     "g2": "1",
     "g3": "2",
     "g4": "4",
-    "g5": "4",
+    "g5": "5",
     "g6": "5",
     "g7": "6",
     "t1": "3",
@@ -411,7 +411,7 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
         ("BAB 3. TAHAP PELAKSANAAN", pg["bab3"], True),
         ("   3.1 Pengumpulan Data Sekunder dan Alur Konstruksi", pg["sub31"], False),
         ("   3.2 Desain Hardware 3-in-1, Edge-ML, dan Aplikasi MinyCek", pg["sub32"], False),
-        ("   3.3 Kalibrasi Lab KAN, Uji Statistika, dan Evaluasi UMKM", pg["sub33"], False),
+        ("   3.3 Validasi Eksternal Lab KAN, Uji Statistika, dan Evaluasi UMKM", pg["sub33"], False),
         ("BAB 4. BIAYA DAN JADWAL KEGIATAN", pg["bab4"], True),
         ("   4.1 Anggaran Biaya", pg["sub41"], False),
         ("   4.2 Jadwal Kegiatan", pg["sub42"], False),
@@ -520,7 +520,8 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
             (" (±2,0% TPM) berharga Rp16–19 juta dan ", False, False), ("stand-alone", False, True),
             (" (Testo SE & Co. KGaA, 2024), sedangkan prototipe sensor warna tunggal TCS3200 (Dendi, Sugiarto dan Wiharso, 2024) bias bumbu gelap serta air. Mendukung ", False, False),
             ("Tema 2: Kesehatan dan Gizi Masyarakat", True, False),
-            (", program PKM-KC ini mengembangkan prototipe tongkat celup 3-in-1 ekonomis (±Rp635.000/unit) berbasis fusi dielektrik–optik–suhu dan ", False, False),
+            (", program PKM-KC ini mengembangkan ", False, False), ("MINYCEK", True, False),
+            (", prototipe perangkat portabel celup 3-in-1 ekonomis (±Rp650.000/unit) berbasis fusi dielektrik–optik–suhu dan ", False, False),
             ("Edge Machine Learning", False, True),
             (" luring ESP32 terintegrasi aplikasi ", False, False), ("MinyCek", True, False),
             (" sebagai perangkat skrining cepat lapangan (", False, False), ("rapid screening", False, True), ("), bukan pengganti uji sertifikasi lab pangan.", False, False),
@@ -530,8 +531,8 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
 
     bab1_rest = [
         ("heading", [("1.2 Rumusan Masalah", True, False)]),
-        ("list", [("1. ", True, False), ("Bagaimana merancang ujung celup 3-in-1 tahan panas (25°C–80°C) berbasis fusi dielektrik–optik–suhu yang tahan bias bumbu gelap dan kontaminasi air?", False, False)]),
-        ("list", [("2. ", True, False), ("Bagaimana membangun pipeline ", False, False), ("Edge Machine Learning", False, True), (" luring ESP32 terkalibrasi Lab KAN (SNI 7709:2019) terintegrasi aplikasi ", False, False), ("MinyCek", True, False), (" via BLE/Wi-Fi?", False, False)]),
+        ("list", [("1. ", True, False), ("Bagaimana merancang ujung celup 3-in-1 tahan panas (30°C–80°C) berbasis fusi dielektrik–optik–suhu yang tahan bias bumbu gelap dan kontaminasi air?", False, False)]),
+        ("list", [("2. ", True, False), ("Bagaimana membangun pipeline ", False, False), ("Edge Machine Learning", False, True), (" luring ESP32 terkalibrasi 4 parameter Lab KAN (FFA, peroksida, air, %TPM) terintegrasi aplikasi ", False, False), ("MinyCek", True, False), (" via BLE/Wi-Fi?", False, False)]),
         ("list", [("3. ", True, False), ("Bagaimana membuktikan korelasi statistik sensor terhadap hasil kimia lab serta mengevaluasi penerimaan UMKM Surabaya (UEQ-S)?", False, False)]),
         ("heading", [("1.3 Tujuan", True, False)]),
         ("list", [("1. ", True, False), ("Mewujudkan tongkat celup 3-in-1 tanpa papan PCB tercelup yang membedakan 4 kelas minyak: Layak (termasuk bumbu gelap sehat), Waspada, Jelantah, dan Anomali Air.", False, False)]),
@@ -585,11 +586,11 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
         doc, p_bab3,
         ["Parameter", "Minyak Baru (SNI)", "Ambang Rusak / Anomali", "Kanal Sensor & Peran dalam Sistem"],
         [
-            ["FFA / ALB (SNI 7709)", "≤ 0,30%", "> 0,30%", "Jangkar kalibrasi kimia Lab KAN (BSPJI/Sucofindo)"],
-            ["Peroksida & Kadar Air", "≤ 10 mek/kg; Air ≤ 0,1%", "> 10 mek/kg; Air > 0,1%", "Koreksi anomali air (ε\u1d63 ≈ 80) → kelas Anomali Air"],
-            ["TPM & Dielektrik (ε\u1d63)", "< 24%; ε\u1d63 2,8–3,2", "≥ 24–25%; ε\u1d63 > 3,5–4,67", "Elektroda koaksial SS316–PTFE + IC TLC555 → PCNT"],
+            ["FFA / ALB (SNI 7709)", "≤ 0,30%", "> 0,30%", "Validasi hidrolisis Lab KAN (jangkar regresi %FFA)"],
+            ["Peroksida & Kadar Air", "≤ 10 mek/kg; Air ≤ 0,1%", "> 10 mek/kg; Air > 0,1%", "Validasi oksidasi dini (Waspada) & baseline air (ε\u1d63 ≈ 80)"],
+            ["%TPM & Dielektrik (ε\u1d63)", "< 24%; ε\u1d63 2,8–3,2", "≥ 24–25%; ε\u1d63 > 3,5–4,67", "Elektroda SS316–PTFE + TLC555 → jangkar regresi %TPM"],
             ["Transmitansi Optik", "Jernih (tinggi)", "Keruh/gelap (bumbu/polimer)", "LED–fotodioda 5 mm (koreksi silang bias bumbu)"],
-            ["Suhu Minyak (T_oil)", "25°C–80°C (kerja)", "< 25°C atau > 80°C", "DS18B20 (kompensasi suhu & thermal guard)"],
+            ["Suhu Minyak (T_oil)", "30°C–80°C (kerja)", "< 30°C atau > 80°C", "DS18B20 (ATC & thermal guard > titik beku sawit)"],
         ],
         [3.1, 2.7, 3.0, 5.2], font_size=8.3, pad_v=17,
     )
@@ -615,7 +616,7 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
             ["Patil et al. (2023)", "Impedansi + ML (lab)", "R² = 0,93–0,97 (6 minyak)", "Instrumen lab mahal; belum edge & non-UMKM"],
             ["Dendi et al. (2024)", "Warna TCS3200 + Fuzzy", "Klasifikasi warna murah", "Bias berat bumbu gelap; tak deteksi air/TPM"],
             ["testo 270 (Testo, 2024)", "Kapasitif + PTC", "Standar (±2,0% TPM)", "Rp16–19 juta; stand-alone tanpa app/BSIS"],
-            [[("Usulan + MinyCek", True, False)], [("Fusi 3-in-1 + Edge-ML C++ ESP32 + BLE/Wi-Fi", True, False)], [("4 kelas <10 dtk; ±Rp635 rb", True, False)], [("Tahan bumbu & air, uji statistik KAN, + App MinyCek", True, False)]],
+            [[("Usulan + MinyCek", True, False)], [("Fusi 3-in-1 + Edge-ML C++ ESP32 + BLE/Wi-Fi", True, False)], [("4 kelas <10 dtk; ±Rp650 rb", True, False)], [("Tahan bumbu & air, validasi 4 param Lab KAN, + App", True, False)]],
         ],
         [3.0, 3.2, 3.0, 4.8], font_size=8.2, pad_v=17,
     )
@@ -641,7 +642,7 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
     add_rich_paragraph_before(p_bab4, [("3.2 Desain Hardware 3-in-1, Edge Machine Learning, dan Aplikasi MinyCek", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=1.5, space_after=1.5, keep_with_next=True)
     add_rich_paragraph_before(
         p_bab4,
-        [("1. Ujung Celup 3-in-1, Daya Stabil & SOP Lapangan (0% PCB Tercelup — Gambar 6): ", True, False), ("Pipa luar SS316 (Ø12 mm, 6 lubang) dan as inti SS316 (Ø6 mm, potong 55 mm, zona aktif 45 mm) berpenyekat 2 cincin PTFE (260°C) dihubungkan RG174 pendek (≤12 cm) lewat kapasitor DC-blocking NP0/C0G 100 pF ke IC TLC555CP DIP-8 (GPIO 4 PCNT + deteksi ", False, False), ("stall", False, True), (" air). Celah optik 5 mm memuat LED putih 5 mm (PWM GPIO 25) dan fotodioda bening 5 mm (ADC1 GPIO 34, ", False, False), ("ambient subtraction", False, True), (" V_ON − V_OFF) bersegel epoksi 120°C, didampingi DS18B20 (GPIO 5). Gagang PETG memuat ESP32 WROOM-32, OLED 0,96\", 3 LED, ", False, False), ("buzzer", False, True), (", serta 18650 + TP4056 + ", False, False), ("boost converter", False, True), (" MT3608 5,0 V ke VIN (anti-", False, False), ("brownout", False, True), ("). Di UMKM, uji 25–80°C dilakukan saat ", False, False), ("pre-heating", False, True), (" pagi atau sampling 1 sendok sayur (±50 mL) didiamkan 2–3 menit (Lampiran 5).", False, False)],
+        [("1. Ujung Celup 3-in-1, Daya Stabil & SOP Lapangan (0% PCB Tercelup — Gambar 6): ", True, False), ("Pipa luar SS316 (Ø12 mm, 6 lubang sirkulasi Ø4 mm agar minyak bebas gelembung) dan as inti SS316 (Ø6 mm, potong 55 mm, zona aktif 45 mm) berpenyekat 2 cincin PTFE (260°C) dihubungkan RG174 pendek (≤12 cm) lewat kapasitor DC-blocking NP0/C0G 100 pF ke IC TLC555CP DIP-8 (GPIO 4 PCNT + deteksi ", False, False), ("stall", False, True), (" air). Celah optik 5 mm memuat LED putih 5 mm (PWM GPIO 25) dan fotodioda bening 5 mm (ADC1 GPIO 34, ", False, False), ("ambient subtraction", False, True), (" V_ON − V_OFF) bersegel epoksi 120°C, didampingi DS18B20 (GPIO 5). Casing gagang PETG kering memuat ESP32 WROOM-32, OLED 0,96\", 3 LED, ", False, False), ("buzzer", False, True), (", serta 18650 + TP4056 + ", False, False), ("boost converter", False, True), (" MT3608 5,0 V ke VIN (anti-", False, False), ("brownout", False, True), ("). Rentang kerja dikunci 30°C–80°C (di atas titik beku parsial sawit ~20–24°C dan aman bagi epoksi 120°C), dilaksanakan saat ", False, False), ("pre-heating", False, True), (" pagi atau sampling 1 sendok sayur (±50 mL) didiamkan 2–3 menit (Lampiran 5).", False, False)],
         size=12, space_after=1.5,
     )
     insert_picture_before(
@@ -650,12 +651,12 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
     )
     add_rich_paragraph_before(
         p_bab4,
-        [("2. Pipeline Edge-ML Luring (ESP32, <10 dtk): ", True, False), ("(i) ", False, False), ("Trimmed moving average", False, True), (" 20 sampel; (ii) ", False, False), ("Thermal guard", False, True), (" 25°C–80°C; (iii) 4 fitur (Δf_comp(T_oil), A_opt bebas cahaya lingkungan, T_oil, dan R_cross = Δf_comp / (A_opt + ε) pemisah bumbu gelap sehat vs jelantah); (iv) Dual-model C++ statis: Regresi Polinomial (keluaran primer estimasi %FFA terkalibrasi langsung SNI 7709:2019 disertai estimasi ekuivalen %TPM_eq dari gabungan kalibrasi Lab KAN & korelasi ε\u1d63 literatur) + ", False, False), ("Decision Tree", False, True), (" 4 kelas; dan (v) ", False, False), ("Ring buffer", False, True), (" 200 log NVS/SPIFFS.", False, False)],
+        [("2. Pipeline Edge-ML Luring (ESP32, <10 dtk): ", True, False), ("(i) ", False, False), ("Trimmed moving average", False, True), (" 20 sampel; (ii) ", False, False), ("Thermal guard", False, True), (" 30°C–80°C; (iii) 4 fitur (Δf_comp(T_oil), A_opt bebas cahaya lingkungan, T_oil, dan R_cross = Δf_comp / (A_opt + ε) pemisah bumbu gelap sehat vs jelantah); (iv) Dual-model C++ statis: Regresi Polinomial ganda (keluaran %FFA berjangkar SNI 7709:2019 dan %TPM berjangkar polaritas dielektrik) + ", False, False), ("Decision Tree", False, True), (" 4 kelas; dan (v) ", False, False), ("Ring buffer", False, True), (" 200 log NVS/SPIFFS.", False, False)],
         size=12, space_after=1.5,
     )
     add_rich_paragraph_before(
         p_bab4,
-        [("3. BLE/Wi-Fi & Aplikasi Pendamping MinyCek (Gambar 7): ", True, False), ("Kirim JSON ({id, ffa, tpm_eq, cls, temp, opt}) via BLE GATT (", False, False), ("fallback", False, True), (" Wi-Fi lokal) ke PWA ", False, False), ("offline-first", False, True), (" ", False, False), ("MinyCek", True, False), (" (tanpa biaya server) berisi 4 modul: dasbor non-teknis, tren 7 hari, direktori setor BSIS/UCollect/TUKR Surabaya, dan edukasi SNI/KAN.", False, False)],
+        [("3. BLE/Wi-Fi & Aplikasi Pendamping MinyCek (Gambar 7): ", True, False), ("Kirim JSON ({id, ffa, tpm, cls, temp, opt}) via BLE GATT (", False, False), ("fallback", False, True), (" Wi-Fi lokal) ke PWA ", False, False), ("offline-first", False, True), (" ", False, False), ("MinyCek", True, False), (" (tanpa biaya server) berisi 4 modul: dasbor non-teknis, tren 7 hari, direktori setor BSIS/UCollect/TUKR Surabaya, dan edukasi SNI/KAN.", False, False)],
         size=12, space_after=1.5,
     )
     insert_picture_before(
@@ -663,20 +664,22 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
         caption_segs=[("Gambar 7. ", True, False), ("Blueprint Antarmuka 4 Modul Aplikasi Pendamping UMKM MinyCek (Offline-First BLE/Wi-Fi)", False, False)],
     )
 
-    add_rich_paragraph_before(p_bab4, [("3.3 Kalibrasi Lab KAN, Uji Statistika, dan Evaluasi UMKM", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=1.5, space_after=1.5, keep_with_next=True)
+    add_rich_paragraph_before(p_bab4, [("3.3 Validasi Eksternal Lab KAN, Uji Statistika, dan Evaluasi UMKM", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=1.5, space_after=1.5, keep_with_next=True)
     add_rich_paragraph_before(
         p_bab4,
         [
-            ("Validasi ", False, False), ("ground truth", False, True),
-            (" kimia dilakukan di ", False, False), ("BSPJI Surabaya / PT Sucofindo Surabaya (KAN ISO/IEC 17025)", True, False),
-            (" mengacu SNI 7709:2019 (FFA, peroksida, air; tarif acuan PP No. 54/2021) pada 3 sampel jangkar utama: S1 baru (0×), S4 bumbu gelap (2×, ", False, False), ("edge case", False, True),
-            ("), dan S5 jelantah (>8×). Pencampuran gravimetrik (berbasis fraksi massa) S1:S5 (5 rasio) × 5 suhu (35–75°C) × 5 ulangan + S4 + kontrol air 1–3% + sampel UMKM membentuk 170 titik data. Untuk pembuktian ilmiah objektif, dilakukan ", False, False),
-            ("uji statistika pada Python (scipy.stats)", True, False),
-            (": (1) ", False, False), ("Shapiro–Wilk", False, True), (" (normalitas); (2) ", False, False),
-            ("korelasi Pearson (r) / Spearman (ρ) & regresi (R², p < 0,05)", True, False),
-            (" terhadap FFA & peroksida SNI (sekaligus pemetaan %TPM_eq); (3) ", False, False),
-            ("One-Way ANOVA / Kruskal–Wallis (α = 0,05)", True, False),
-            (" antar-4 kelas; serta (4) ", False, False),
+            ("Pengujian kimia diserahkan kepada validator eksternal ", False, False), ("Lab Terakreditasi KAN ISO/IEC 17025 (BSPJI / BB Labkesmas / PT Sucofindo Surabaya)", True, False),
+            (" untuk 4 parameter pada 3 sampel jangkar (S1 baru 0×, S4 bumbu gelap 2×, S5 jelantah >8×): ", False, False),
+            ("FFA", True, False), (" (hidrolisis, jangkar regresi %FFA), ", False, False),
+            ("Bilangan Peroksida", True, False), (" (oksidasi dini penentu zona Waspada), ", False, False),
+            ("Kadar Air", True, False), (" (", False, False), ("baseline", False, True), (" kering pemisah Anomali Air), dan ", False, False),
+            ("%TPM", True, False), (" (senyawa polar jangkar regresi dielektrik; bila uji kromatografi %TPM melebihi pagu di salah satu balai, %TPM divalidasi paralel memakai alat ukur TPM standar terkalibrasi). Pencampuran gravimetrik (fraksi massa) S1:S5 (5 rasio) × 5 suhu (35–75°C) × 5 ulangan + S4 + kontrol air 1–3% + sampel UMKM membentuk 170 titik data, diuji pada ", False, False),
+            ("Python (scipy.stats)", True, False),
+            (": ", False, False), ("Shapiro–Wilk", False, True), (", ", False, False),
+            ("Pearson (r) / Spearman (ρ) & regresi (R², p < 0,05)", True, False),
+            (" terhadap FFA & %TPM, ", False, False),
+            ("ANOVA / Kruskal–Wallis (α = 0,05)", True, False),
+            (" antar-4 kelas, serta ", False, False),
             ("Confusion Matrix, Macro F1-Score, dan UEQ-S", True, False),
             (" pada 5–10 UMKM Surabaya (Tabel 4).", False, False),
         ],
@@ -687,7 +690,7 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
         doc, p_bab4,
         ["Kategori Uji", "Parameter & Uji Statistika", "Ambang Batas Target", "Metode Validasi"],
         [
-            ["Korelasi & Regresi", "Pearson r/Spearman ρ, R², MAE FFA, p-value", "|r| ≥ 0,90; R² ≥ 0,85; p < 0,05; MAE ≤ 0,05% FFA", "5-fold CV 170 data terkalibrasi Lab KAN"],
+            ["Korelasi & Regresi", "Pearson r/Spearman ρ, R², MAE, p-value", "|r| ≥ 0,90; R² ≥ 0,85; p < 0,05; MAE ≤ 0,05% FFA & ≤ 2,0% TPM", "5-fold CV 170 data tervalidasi 4 param Lab KAN"],
             ["Beda Kelas & Klasifikasi", "ANOVA/Kruskal–Wallis, Akurasi, Macro F1", "p < 0,05; Akurasi ≥ 85%; bias bumbu < 10%", "Uji buta 30 sampel (termasuk bumbu & air)"],
             ["Kecepatan & Presisi", "Waktu respons & RSD", "< 10 dtk; RSD < 3%", "10 pengukuran berulang pada 55°C"],
             ["Ketahanan Ujung Celup", "Kedap cairan & stabilitas daya 5V", "Resistansi OL; 0 brownout MT3608", "Uji celup minyak 75°C selama 15 menit"],
@@ -698,7 +701,7 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
     )
 
     # ------------------------------------------------------------------
-    # BAB 4. BIAYA DAN JADWAL KEGIATAN (100% Belmawa-Compliant Rp7.500.000!)
+    # BAB 4. BIAYA DAN JADWAL KEGIATAN (100% Belmawa-Compliant Rp8.000.000: Belmawa Rp7,5 jt + PT Rp500 rb!)
     # ------------------------------------------------------------------
     set_paragraph_rich(p_bab4, [("BAB 4. BIAYA DAN JADWAL KEGIATAN", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=4, space_after=2.5, keep_with_next=True)
     set_paragraph_rich(p_41, [("4.1 Anggaran Biaya", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=1, space_after=1.5, keep_with_next=True)
@@ -707,7 +710,7 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
 
     add_rich_paragraph_before(
         p_tabel2_caption,
-        [("Total anggaran Rp7.500.000,00 (Belmawa Rp6.500.000 + PT Rp1.000.000), operasional 91,33% (≥80%), seluruh harga satuan <Rp350.000 untuk 3 unit mekanik SS316–PTFE (iterasi panas, final Lab KAN/UMKM, cadangan PKP2) + 1 set cadangan modul elektronika, cetak 3D via lab kampus, serta Rp0 alat permanen, server, honor, konsumsi, dan kuota pribadi (Tabel 5; Lampiran 2).", False, False)],
+        [("Total anggaran Rp8.000.000,00 (Belmawa Rp7.500.000 + PT Rp500.000), operasional 86,88% (≥80%), seluruh harga satuan <Rp400.000 untuk 3 unit mekanik SS316–PTFE (iterasi panas, final Lab KAN/UMKM, cadangan PKP2) + 1 set cadangan modul elektronika, cetak 3D via lab kampus, serta Rp0 alat permanen, server, honor, konsumsi, dan kuota pribadi (Tabel 5; Lampiran 2).", False, False)],
         size=12, space_after=1.5,
     )
     set_paragraph_rich(p_tabel2_caption, [("Tabel 5. ", True, False), ("Rekapitulasi Rencana Anggaran Biaya", False, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=10, space_before=1, space_after=1.5, keep_with_next=True)
@@ -716,12 +719,12 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
     set_repeat_table_header(t00.rows[0])
     # Keep VERBATIM official Belmawa Template row labels on Pos 1-4 (ZERO modifications to column 1 wording!)
     t00_amounts = {
-        1: "3.675.000", 2: "700.000", 3: "0",
-        4: "825.000", 5: "300.000", 6: "0",
-        7: "1.250.000", 8: "0", 9: "0",
-        10: "750.000", 11: "0", 12: "0",
-        13: "7.500.000",
-        14: "6.500.000", 15: "1.000.000", 16: "0", 17: "7.500.000",
+        1: "4.060.000", 2: "500.000", 3: "0",
+        4: "1.200.000", 5: "0", 6: "0",
+        7: "1.400.000", 8: "0", 9: "0",
+        10: "840.000", 11: "0", 12: "0",
+        13: "8.000.000",
+        14: "7.500.000", 15: "500.000", 16: "0", 17: "8.000.000",
     }
     for ri, row in enumerate(t00.rows):
         set_row_cant_split(row)
@@ -741,7 +744,7 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
 
     set_paragraph_rich(
         p_after_t00,
-        [("Proporsi pos: Bahan habis pakai 58,33% (≤60%), Sewa & jasa 15,00% (≤15%; Lab KAN Rp900.000 + bubut/PCB Rp225.000), Transportasi 16,67% (≤30%), Lain-lain 10,00% (≤15%; ads Rp450.000 + SNI/publikasi Rp300.000).", False, False)],
+        [("Proporsi pos: Bahan habis pakai 57,00% (≤60%), Sewa & jasa 15,00% (≤15%; Lab KAN 4 param Rp975.000 + bubut/PCB Rp225.000), Transportasi 17,50% (≤30%), Lain-lain 10,50% (≤15%; ads Rp450.000 + SNI/publikasi Rp390.000).", False, False)],
         align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=9.5, space_before=1.5, space_after=2.5,
     )
 
@@ -854,28 +857,28 @@ def build_lampiran_teknis() -> None:
         ["", "Modul mikrokontroler ESP32 DevKitC WROOM-32, soket pin, & kabel jumper/header", "4 unit", "110.000", "440.000"],
         ["", "Komponen sensor & pengondisi sinyal (IC CMOS TLC555CP DIP-8, soket, kapasitor NP0/C0G 100 pF & decoupling 100 µF/100 nF, DS18B20 waterproof Ø6 mm, LED putih 5 mm & fotodioda bening 5 mm, resistor presisi 1% & bleed MΩ)", "4 set", "145.000", "580.000"],
         ["", "Antarmuka & catu daya stabil (OLED 0,96\" I2C, 3 LED status, buzzer, baterai Li-Ion 18650, dudukan, modul TP4056 USB-C 3-IC, boost converter MT3608 5,0 V, sakelar & tombol)", "4 set", "145.000", "580.000"],
-        ["", "Material ujung sensor tahan panas (pipa & as Stainless Steel 316, batang PTFE/Teflon, resin epoksi bening 120°C, kabel koaksial RG174, O-ring silikon — sinkron 3 set jasa bubut)", "3 set", "135.000", "405.000"],
+        ["", "Material ujung sensor tahan panas (pipa & as Stainless Steel 316, batang PTFE/Teflon, resin epoksi bening 120°C, kabel koaksial RG174, O-ring silikon — sinkron 3 set jasa bubut)", "3 set", "140.000", "420.000"],
         ["", "Filamen cetak 3D PETG tahan panas (dicetak pada fasilitas printer 3D laboratorium kampus)", "1 rol", "210.000", "210.000"],
-        ["", "Bahan perakitan habis pakai (papan perfboard, timah solder bebas timbal, flux, heatshrink, kabel silikon 200°C, mur-baut stainless M3)", "4 set", "110.000", "440.000"],
-        ["", "Sampel minyak goreng uji (sawit kemasan SNI, curah, bumbu gelap, & sampel UMKM Surabaya untuk 170 titik kalibrasi + 30 uji buta)", "35 liter", "20.000", "700.000"],
-        ["", "Botol sampel kaca 100 mL bertutup kedap (arsip twin-bottle Lab KAN & campuran gradien)", "50 buah", "8.000", "400.000"],
-        ["", "Bahan pembersih & keselamatan uji (alkohol teknis 96%, gelas ukur borosilikat tahan panas, sarung tangan nitril, tisu bebas serat)", "4 set", "105.000", "420.000"],
-        ["", "Kertas HVS A4 (2 rim) & alat tulis kantor (spidol permanen anti-minyak, label tahan panas, buku log uji)", "2 paket", "100.000", "200.000"],
-        ["", [("SUB TOTAL 1", True, False)], "", "", [("4.375.000", True, False)]],
+        ["", "Bahan perakitan habis pakai (papan perfboard, timah solder bebas timbal, flux, heatshrink, kabel silikon 200°C, mur-baut stainless M3)", "4 set", "115.000", "460.000"],
+        ["", "Sampel minyak goreng uji (sawit kemasan SNI, curah, bumbu gelap, & sampel UMKM Surabaya untuk 170 titik kalibrasi + 30 uji buta)", "40 liter", "20.000", "800.000"],
+        ["", "Botol sampel kaca 100 mL bertutup kedap (arsip twin-bottle Lab KAN & campuran gravimetrik)", "50 buah", "8.000", "400.000"],
+        ["", "Bahan pembersih & keselamatan uji (alkohol teknis 96%, gelas ukur borosilikat tahan panas, sarung tangan nitril, tisu bebas serat)", "4 set", "115.000", "460.000"],
+        ["", "Kertas HVS A4 (2 rim) & alat tulis kantor (spidol permanen anti-minyak, label tahan panas, buku log uji)", "2 paket", "105.000", "210.000"],
+        ["", [("SUB TOTAL 1", True, False)], "", "", [("4.560.000", True, False)]],
         [[("2", True, False)], [("Belanja Sewa dan Jasa (maks. 15%)", True, False)], "", "", ""],
-        ["", "Uji Laboratorium Terakreditasi KAN (BSPJI Surabaya / PT Sucofindo Surabaya: FFA, Bilangan Peroksida, Kadar Air SNI 7709:2019; acuan PP No. 54/2021; maks. Rp1.000.000)", "3 sampel", "300.000", "900.000"],
+        ["", "Uji Laboratorium Terakreditasi KAN (BSPJI / BB Labkesmas / PT Sucofindo Surabaya — 4 parameter: FFA, Bilangan Peroksida, Kadar Air, & %TPM; acuan SNI 7709:2019 & PP No. 54/2021; maks. Rp1.000.000)", "3 sampel", "325.000", "975.000"],
         ["", "Jasa bengkel bubut presisi pipa Stainless Steel 316, as inti, & cincin penyekat PTFE", "3 set", "55.000", "165.000"],
         ["", "Jasa fabrikasi papan PCB lokal (pengondisi sinyal TLC555CP & konektor sensor)", "1 batch", "60.000", "60.000"],
-        ["", [("SUB TOTAL 2", True, False)], "", "", [("1.125.000", True, False)]],
+        ["", [("SUB TOTAL 2", True, False)], "", "", [("1.200.000", True, False)]],
         [[("3", True, False)], [("Perjalanan / Transportasi Lokal (maks. 30%)", True, False)], "", "", ""],
-        ["", "Transportasi observasi, pengambilan sampel minyak, & uji coba terbatas pada 5–10 UMKM kuliner Surabaya", "15 trip", "50.000", "750.000"],
-        ["", "Transportasi pengantaran/pengambilan sampel uji Lab KAN (BSPJI Surabaya) & bengkel bubut lokal", "10 trip", "50.000", "500.000"],
-        ["", [("SUB TOTAL 3", True, False)], "", "", [("1.250.000", True, False)]],
+        ["", "Transportasi observasi, pengambilan sampel minyak, & uji coba terbatas pada 5–10 UMKM kuliner Surabaya", "18 trip", "50.000", "900.000"],
+        ["", "Transportasi pengantaran/pengambilan sampel uji Lab KAN & bengkel bubut lokal Surabaya", "10 trip", "50.000", "500.000"],
+        ["", [("SUB TOTAL 3", True, False)], "", "", [("1.400.000", True, False)]],
         [[("4", True, False)], [("Lain-lain (maks. 15%)", True, False)], "", "", ""],
         ["", "Biaya ads (iklan berbayar) 3 unggahan wajib media sosial PKM (batas maks. Rp500.000)", "3 kali", "150.000", "450.000"],
-        ["", "Biaya pembelian dokumen standar resmi SNI 7709:2019 & akses rujukan publikasi ilmiah berbayar", "1 paket", "300.000", "300.000"],
-        ["", [("SUB TOTAL 4", True, False)], "", "", [("750.000", True, False)]],
-        ["", [("GRAND TOTAL", True, False)], "", "", [("7.500.000", True, False)]],
+        ["", "Biaya pembelian dokumen standar resmi SNI 7709:2019 & akses rujukan publikasi ilmiah berbayar", "1 paket", "390.000", "390.000"],
+        ["", [("SUB TOTAL 4", True, False)], "", "", [("840.000", True, False)]],
+        ["", [("GRAND TOTAL", True, False)], "", "", [("8.000.000", True, False)]],
     ]
     tbl_l2 = add_table_end(
         doc, l2_headers, l2_rows, [0.8, 7.2, 1.5, 2.2, 2.3],
@@ -891,7 +894,7 @@ def build_lampiran_teknis() -> None:
     terb_row = tbl_l2.add_row()
     set_row_cant_split(terb_row)
     merged = terb_row.cells[0].merge(terb_row.cells[4])
-    set_cell_rich(merged, [("GRAND TOTAL (Terbilang): Tujuh Juta Lima Ratus Ribu Rupiah", True, True)], size=8.6, shading="E8F1FA", pad_v=18)
+    set_cell_rich(merged, [("GRAND TOTAL (Terbilang): Delapan Juta Rupiah (Belmawa Rp7.500.000 + PT Rp500.000)", True, True)], size=8.6, shading="E8F1FA", pad_v=18)
 
     # Lampiran 3: Formal PKM-KC engineering role descriptions (no internal jargon)
     add_rich_paragraph_end(doc, [("Lampiran 3. Susunan Tim Pengusul dan Pembagian Tugas", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=12, space_before=0, space_after=4, keep_with_next=True, page_break_before=True)
@@ -926,46 +929,52 @@ def build_lampiran_teknis() -> None:
     add_rich_paragraph_end(doc, [("5.1 Prinsip Kerja dan Mekanisme Pengambilan Sampel Tiga Sensor", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=11, space_before=2, space_after=2, keep_with_next=True)
     add_rich_paragraph_end(
         doc,
-        [("Prototipe alat uji kelayakan minyak goreng dirancang dalam wujud tongkat celup 3-in-1 tahan panas (suhu kerja 25°C–80°C) dengan pemisahan fisik mutlak antara zona celup basah di ujung bawah (panjang 80 mm) dan zona elektronika kering di gagang atas (0% papan PCB tercelup minyak). Pada praktik UMKM (wajan 150°C–190°C), pengujian dilakukan secara praktis pada fase ", False, False), ("pre-heating", False, True), (" pagi hari sebelum kompor menyala (28°C–40°C) atau dengan mengambil sampel 1 sendok sayur (±50 mL) ke gelas uji kaca selama 2–3 menit hingga ", False, False), ("thermal guard", False, True), (" DS18B20 mengonfirmasi suhu aman. Saat dicelupkan hingga cincin pengaman (", False, False), ("max-dip ring", False, True), ("), minyak mengalir alami melalui enam lubang Ø4 mm mengisi celah koaksial 2 mm (Sensor 1), celah optik terbuka 5 mm (Sensor 2), serta membasahi kapsul DS18B20 (Sensor 3) (Gambar L5.1).", False, False)],
-        size=10.4, space_after=4,
+        [("Perangkat portabel ", False, False), ("MINYCEK", True, False), (" dirancang dalam wujud tongkat celup 3-in-1 tahan panas dengan rentang kerja aman ", False, False), ("30°C–80°C", True, False), (" (batas bawah ≥30°C menjamin minyak sawit berada di atas titik beku parsial ~20°C–24°C sehingga cair homogen; batas atas ≤80°C menjaga margin termal di bawah batas epoksi 120°C) serta pemisahan fisik mutlak antara zona celup basah di ujung bawah (panjang 80 mm) dan zona elektronika kering di dalam casing gagang PETG atas (0% papan PCB tercelup minyak). Pada praktik UMKM (wajan 150°C–190°C), pengujian dilakukan saat ", False, False), ("pre-heating", False, True), (" pagi hari (30°C–45°C) atau dengan mengambil sampel 1 sendok sayur (±50 mL) ke gelas uji kaca selama 2–3 menit hingga ", False, False), ("thermal guard", False, True), (" DS18B20 mengonfirmasi suhu aman. Saat dicelupkan hingga cincin pengaman (", False, False), ("max-dip ring", False, True), ("), minyak mengalir alami melalui enam lubang sirkulasi Ø4 mm pada dinding batang luar SS316 mengisi celah koaksial 2 mm (Sensor 1), celah optik terbuka 5 mm (Sensor 2), serta membasahi kapsul DS18B20 (Sensor 3) tanpa gelembung udara terjebak (Gambar L5.1).", False, False)],
+        size=10.3, space_after=4,
     )
-    add_fig_end(IMG_L5_MECH, 13.8, "Gambar L5.1", "Mekanisme Integrasi Tiga Sensor dalam Satu Batang SS316 dan Proses Pengambilan Sampel Minyak")
+    add_fig_end(IMG_L5_MECH, 13.8, "Gambar L5.1", "Mekanisme Integrasi Tiga Sensor dalam Satu Batang SS316 Berlubang dan Proses Pengambilan Sampel Minyak")
 
     # 5.2 Integrasi Sensor, Chip Pengolah, dan Perangkat IoT/Edge-ML (Gaya Infografis PROTECXA + Tabel Breakdown!)
-    add_rich_paragraph_end(doc, [("5.2 Integrasi Sensor, Chip Pengolah, dan Perangkat IoT / Edge-ML", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=11, space_before=0, space_after=2, keep_with_next=True, page_break_before=True)
+    add_rich_paragraph_end(doc, [("5.2 Integrasi Mekanik Casing, Sensor, Chip Pengolah, dan Perangkat Edge-ML", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=11, space_before=0, space_after=2, keep_with_next=True, page_break_before=True)
     add_rich_paragraph_end(
         doc,
-        [("Integrasi keseluruhan komponen penginderaan, chip pengondisi sinyal, mikrokontroler ", False, False), ("Edge Machine Learning", False, True), (", antarmuka pengguna, catu daya teregulasi 5 V, dan aplikasi pendamping ", False, False), ("MinyCek", True, False), (" divisualisasikan pada Gambar L5.2, sedangkan rincian wujud fisik, spesifikasi teknis, dan fungsi masing-masing subsistem dirangkum pada Tabel L5.1.", False, False)],
-        size=10.5, space_after=4,
+        [("Integrasi keseluruhan komponen mekanik/casing, tiga kanal penginderaan, chip pengondisi sinyal, mikrokontroler ", False, False), ("Edge Machine Learning", False, True), (", antarmuka pengguna, catu daya teregulasi 5 V, dan aplikasi pendamping ", False, False), ("MinyCek", True, False), (" divisualisasikan pada Gambar L5.2, sedangkan rincian wujud fisik, spesifikasi teknis, serta tanggung jawab fungsional masing-masing komponen dirangkum pada Tabel L5.1.", False, False)],
+        size=10.3, space_after=3,
     )
-    add_fig_end(IMG_L5_INFOG, 12.6, "Gambar L5.2", "Integrasi Sensor, Chip Pengolah, Antarmuka, Modul Daya, dan Aplikasi Pendamping MinyCek")
+    add_fig_end(IMG_L5_INFOG, 10.0, "Gambar L5.2", "Integrasi Casing, Tiga Sensor, Chip Pengolah, Antarmuka, Modul Daya, dan Aplikasi Pendamping MinyCek")
 
-    add_rich_paragraph_end(doc, [("Tabel L5.1 ", True, False), ("Rincian Wujud Fisik, Spesifikasi, dan Fungsi Setiap Sensor, Chip, serta Subsistem", False, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=9.8, space_before=1, space_after=1.5, keep_with_next=True)
-    comp_headers = ["Subsistem / Komponen", "Wujud Fisik & Spesifikasi Utama", "Fungsi dan Peran dalam Sistem"]
+    add_rich_paragraph_end(doc, [("Tabel L5.1 ", True, False), ("Rincian Wujud Fisik, Spesifikasi, dan Tanggung Jawab Setiap Komponen Mekanik, Sensor, serta Chip", False, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=9.4, space_before=0, space_after=1.0, keep_with_next=True)
+    comp_headers = ["Subsistem / Komponen", "Wujud Fisik & Spesifikasi Utama", "Tanggung Jawab Fungsional dalam Sistem"]
     comp_rows = [
-        [[("Sensor 1: Dielektrik Koaksial", True, False)],
-         "Pipa luar SS316 (OD 12/ID 10 mm, 6 lubang Ø4 mm), as inti SS316 (Ø6 mm, potong 55 mm, zona aktif 45 mm), 2 cincin PTFE (tebal 5 mm, 260°C), & RG174 (≤12 cm).",
-         "Kapasitor silinder tahan panas; mendeteksi kenaikan konstanta dielektrik (ε\u1d63) senyawa polar dan lonjakan ekstrem akibat air (ε\u1d63 ≈ 80) dengan parasitik minimal."],
+        [[("Casing Gagang Atas (PETG)", True, False)],
+         "Casing ergonomis cetak 3D filamen PETG tahan panas (zona kering atas) dengan dudukan layar OLED, tombol, LED, port USB-C, & konektor batang.",
+         "Melindungi 100% rangkaian elektronika (ESP32, TLC555, baterai) dari cipratan minyak & panas uap wajan (0% PCB tercelup minyak)."],
+        [[("Batang Celup Luar SS316", True, False)],
+         "Pipa Stainless Steel 316 (OD 12/ID 10 mm, panjang 80 mm) dengan 6 lubang samping Ø4 mm, jendela celah optik 5 mm, & cincin batas celup oranye.",
+         "Berperan ganda: pelindung mekanik food-grade + saluran masuk minyak bebas gelembung lewat 6 lubang Ø4 mm, sekaligus elektroda luar (GND) Sensor 1."],
+        [[("Sensor 1: Inti SS316 & PTFE", True, False)],
+         "As inti SS316 (Ø6 mm, potong 55 mm, zona aktif 45 mm), 2 cincin penyekat PTFE (tebal 5 mm, 260°C), & kabel koaksial RG174 pendek (≤12 cm).",
+         "Membentuk kapasitor koaksial (celah minyak 2 mm) untuk mengukur kenaikan konstanta dielektrik (ε\u1d63) senyawa polar (%TPM/FFA) & lonjakan air (ε\u1d63 ≈ 80)."],
         [[("Sensor 2: Optik Transmisi 5 mm", True, False)],
-         "Pasangan LED putih 5 mm (spektrum visible, kontrol PWM) & fotodioda bening 5 mm berhadapan pada celah 5 mm, segel epoksi bening 120°C.",
-         "Mengukur atenuasi Beer–Lambert bebas cahaya lingkungan (ambient subtraction V_ON − V_OFF) untuk koreksi silang minyak bumbu gelap sehat vs jelantah."],
+         "LED putih 5 mm (spektrum visible, kontrol PWM) & fotodioda bening 5 mm berhadapan pada celah 5 mm, segel resin epoksi bening 120°C.",
+         "Mengukur atenuasi Beer–Lambert bebas cahaya lingkungan (V_ON − V_OFF) untuk koreksi silang memisahkan minyak bumbu gelap sehat dari jelantah."],
         [[("Sensor 3: Suhu Minyak", True, False)],
-         "Probe DS18B20 waterproof berkapsul stainless steel Ø6 × 50 mm (-55°C s.d. 125°C, akurasi ±0,5°C) dengan O-ring silikon pada tutup bawah.",
-         "Mengukur suhu aktual minyak (T_oil) untuk kompensasi suhu otomatis (ATC) pada sinyal dielektrik dan pengaman termal (thermal guard 25°C–80°C)."],
+         "Probe DS18B20 waterproof berkapsul stainless steel Ø6 × 50 mm (-55°C s.d. 125°C, ±0,5°C) disegel O-ring silikon pada tutup bawah SS316.",
+         "Mengukur suhu aktual minyak (T_oil) untuk kompensasi suhu otomatis (ATC) pada frekuensi dielektrik dan sakelar pengaman thermal guard 30°C–80°C."],
         [[("Chip Osilator: IC TLC555CP", True, False)],
-         "IC timer CMOS DIP-8 (stabil pada 3,3 V) diletakkan dekat pangkal probe dengan kapasitor DC-blocking NP0/C0G 100 pF & resistor presisi 1%.",
-         "Mengonversi kapasitansi mikro (pF) menjadi frekuensi digital (f_raw, Hz) ke ESP32 serta menangani kebocoran resistif air lewat deteksi stall/under-frequency."],
+         "IC timer CMOS DIP-8 (stabil 3,3 V) dekat pangkal probe dengan C_block NP0/C0G 100 pF, decoupling 100 µF/100 nF, resistor 1%, & bleed MΩ.",
+         "Mengonversi kapasitansi mikro (pF) minyak menjadi sinyal pulsa frekuensi digital (f_raw, Hz) ke ESP32 dan memicu deteksi stall saat terkena air."],
         [[("Mikrokontroler: ESP32 WROOM-32", True, False)],
-         "ESP32 DevKitC dual-core 240 MHz, Flash 4 MB, Hardware PCNT, ADC1 12-bit, NVS/SPIFFS, serta radio BLE 4.2 & Wi-Fi 2,4 GHz.",
-         "Otak utama: menjalankan Edge-ML C++ luring (<1 ms) menghasilkan %FFA (SNI), %TPM_eq, & 4 kelas, menyimpan 200 log NVS, serta kirim BLE GATT ke MinyCek."],
-        [[("Antarmuka & Indikator", True, False)],
+         "ESP32 DevKitC dual-core 240 MHz, Flash 4 MB, Hardware PCNT, ADC1 12-bit, memori NVS/SPIFFS, serta radio BLE 4.2 & Wi-Fi 2,4 GHz.",
+         "Otak komputasi: mencacah frekuensi, menjalankan Edge-ML C++ luring (<1 ms) menghasilkan %FFA, %TPM, & 4 kelas, simpan 200 log, serta kirim BLE ke MinyCek."],
+        [[("Antarmuka & Indikator Lokal", True, False)],
          "Layar OLED 0,96\" I2C (128×64 piksel), 3 LED status (Hijau/Kuning/Merah), active buzzer 3,3 V, dan tombol pemicu ukur.",
-         "Menampilkan instan estimasi %FFA, %TPM_eq, suhu minyak, dan 4 status kelayakan langsung di lokasi UMKM tanpa ketergantungan ponsel."],
+         "Menampilkan instan estimasi %FFA, %TPM, suhu minyak, peringatan suhu, dan 4 status kelayakan langsung di dapur UMKM tanpa wajib membuka ponsel."],
         [[("Modul Daya Stabil 5,0 V", True, False)],
-         "Baterai Li-Ion 18650 (3,7 V, 2600 mAh), modul charger TP4056 USB-C 3-IC, dan step-up boost converter MT3608 (terkalibrasi 5,0 V) ke VIN.",
-         "Menjamin suplai 5,0 V konstan bagi regulator LDO ESP32 sehingga bebas brownout/reset saat BLE/Wi-Fi aktif meski tegangan baterai turun."],
+         "Baterai Li-Ion 18650 (3,7 V, 2600 mAh), charger TP4056 USB-C 3-IC, dan step-up boost converter MT3608 (terkalibrasi 5,0 V) ke pin VIN.",
+         "Menjamin suplai 5,0 V stabil bagi regulator LDO ESP32 sehingga sistem bebas brownout/reset saat radio BLE/Wi-Fi aktif meski baterai menurun."],
     ]
-    add_table_end(doc, comp_headers, comp_rows, [3.1, 5.1, 5.8], font_size=7.9, pad_v=11, repeat_header=True)
+    add_table_end(doc, comp_headers, comp_rows, [3.1, 5.1, 5.8], font_size=7.4, pad_v=6, repeat_header=True)
 
     # 5.3 Arsitektur Pengkabelan, Pemetaan Pin ESP32, dan Desain Pemesinan
     add_rich_paragraph_end(doc, [("5.3 Arsitektur Pengkabelan, Pemetaan Pin ESP32, dan Desain Pemesinan", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=11, space_before=0, space_after=2, keep_with_next=True, page_break_before=True)
@@ -979,7 +988,7 @@ def build_lampiran_teknis() -> None:
         ["GPIO 5", "Kabel Data DS18B20 Waterproof", "Protokol OneWire + resistor pull-up 4,7 kΩ ke 3,3 V"],
         ["GPIO 34", "Pembagi tegangan Fotodioda bening 5 mm", "ADC1_CH6 (ambient subtraction V_ON − V_OFF) + R 10 kΩ"],
         ["GPIO 25", "Anoda LED putih pemancar optik 5 mm", "Output PWM adaptif melalui resistor seri 220 Ω"],
-        ["GPIO 21 / 22", "Layar OLED 0,96\" (SDA / SCL)", "Antarmuka I2C tampilan %FFA, %TPM_eq, suhu, & 4 status"],
+        ["GPIO 21 / 22", "Layar OLED 0,96\" (SDA / SCL)", "Antarmuka I2C tampilan %FFA, %TPM, suhu, & 4 status"],
         ["GPIO 16–19 & 23", "3 LED Status, Buzzer, & Tombol Ukur", "Indikator H/K/M, alarm termal, & pemicu ukur (INPUT_PULLUP)"],
         ["BLE / Wi-Fi", "Antena Internal ESP32 WROOM-32", "Sinkronisasi JSON BLE GATT & fallback Wi-Fi ke MinyCek"],
     ]
@@ -988,18 +997,18 @@ def build_lampiran_teknis() -> None:
     add_fig_end(IMG_L5_BUBUT, 13.6, "Gambar L5.4", "Gambar Kerja Pemesinan Presisi Pipa Stainless Steel 316, As Inti, dan Cincin Penyekat PTFE", page_break=True)
 
     # 5.4 Arsitektur Kalibrasi Lab KAN dan Pipeline Edge Machine Learning
-    add_rich_paragraph_end(doc, [("5.4 Arsitektur Kalibrasi Laboratorium KAN dan Pipeline Edge Machine Learning", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=11, space_before=0, space_after=2, keep_with_next=True, page_break_before=True)
+    add_rich_paragraph_end(doc, [("5.4 Validasi Eksternal Laboratorium KAN (4 Parameter) dan Pipeline Edge Machine Learning", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=11, space_before=0, space_after=2, keep_with_next=True, page_break_before=True)
     add_rich_paragraph_end(
         doc,
-        [("Kalibrasi sistem memanfaatkan tiga sampel jangkar berpasangan (", False, False), ("twin-bottle", False, True), ("): S1 (minyak sawit kemasan SNI baru 0×), S4 (2× goreng ayam berbumbu gelap sebagai ", False, False), ("edge case", False, True), ("), dan S5 (jelantah >8×). Botol B diuji di laboratorium terakreditasi KAN (BSPJI Surabaya / PT Sucofindo Surabaya) mengacu tarif PNBP PP No. 54/2021 untuk memperoleh nilai resmi SNI 7709:2019 (FFA, bilangan peroksida, dan kadar air), sementara Botol A beserta pencampuran gravimetrik (berbasis fraksi massa) S1:S5 (5 rasio) pada lima variasi suhu (35°C–75°C), S4, kontrol air (1%–3%), dan sampel UMKM diukur memakai prototipe hingga terbentuk 170 baris dataset kalibrasi.", False, False)],
-        size=10.2, space_after=3,
+        [("Validasi ", False, False), ("ground truth", False, True), (" kimia diserahkan kepada validator eksternal terakreditasi KAN ISO/IEC 17025 (BSPJI / BB Labkesmas / PT Sucofindo Surabaya) memanfaatkan tiga sampel jangkar berpasangan (", False, False), ("twin-bottle", False, True), ("): S1 (sawit SNI baru 0×), S4 (2× goreng ayam bumbu gelap sebagai ", False, False), ("edge case", False, True), ("), dan S5 (jelantah >8×). Botol B diuji untuk 4 parameter kunci: (1) ", False, False), ("FFA", True, False), (" (SNI ≤0,30%, jangkar regresi hidrolisis); (2) ", False, False), ("Bilangan Peroksida", True, False), (" (SNI ≤10 mek O\u2082/kg, penentu zona oksidasi dini Waspada); (3) ", False, False), ("Kadar Air", True, False), (" (SNI ≤0,10%, validasi ", False, False), ("baseline", False, True), (" kering pemisah Anomali Air ε\u1d63 ≈ 80); dan (4) ", False, False), ("%TPM", True, False), (" (<24%, jangkar fisik kenaikan dielektrik polar; apabila uji kromatografi %TPM belum tersedia dalam pagu Rp1.000.000 di salah satu balai, %TPM divalidasi paralel memakai alat ukur TPM standar terkalibrasi). Botol A beserta pencampuran gravimetrik (fraksi massa) S1:S5 (5 rasio) pada 5 suhu aman (35°C–75°C di dalam ", False, False), ("thermal guard", False, True), (" 30°C–80°C), S4, kontrol air 1%–3%, dan sampel UMKM diukur memakai prototipe hingga terbentuk 170 baris dataset kalibrasi.", False, False)],
+        size=9.9, space_after=3,
     )
     add_rich_paragraph_end(
         doc,
-        [("Pada tahap pemodelan Python (", False, False), ("scipy.stats", False, True), (" dan ", False, False), ("scikit-learn", False, True), ("), sinyal mentah diolah melalui: (1) Kompensasi Suhu Otomatis (ATC) Δf_comp = f_ref(T_oil) − f_raw yang sekaligus mengompensasi parasitik RG174; (2) Atenuasi optik bebas cahaya lingkungan A_opt = −ln(max(V_ON − V_OFF, 10) / V_ref); dan (3) Fitur koreksi silang R_cross = Δf_comp / (A_opt + 0,1) serta ", False, False), ("stall guard", False, True), (" osilasi air. Setelah korelasi dan beda antar-kelas tervalidasi secara statistik (Shapiro–Wilk, Pearson/Spearman, dan ANOVA/Kruskal–Wallis pada p < 0,05), Regresi Polinomial (keluaran primer %FFA berjangkar SNI dengan MAE ≤0,05% disertai pemetaan ekuivalen %TPM_eq dari gabungan kalibrasi Lab KAN & kurva ε\u1d63 literatur) dan ", False, False), ("Decision Tree", False, True), (" (4 kelas) diekspor menjadi C++ statis (<2 KB RAM, <1 ms, luring) pada ESP32 serta tersinkronisasi BLE GATT ke ", False, False), ("MinyCek", True, False), (" (Gambar L5.5).", False, False)],
-        size=10.2, space_after=4,
+        [("Pada tahap pemodelan Python (", False, False), ("scipy.stats", False, True), (" dan ", False, False), ("scikit-learn", False, True), ("), sinyal mentah dari 3 sensor diolah menjadi: (1) Kompensasi Suhu Otomatis (ATC) Δf_comp = f_ref(T_oil) − f_raw yang sekaligus mengompensasi parasitik RG174; (2) Atenuasi optik bebas cahaya lingkungan A_opt = −ln(max(V_ON − V_OFF, 10) / V_ref); dan (3) Rasio koreksi silang R_cross = Δf_comp / (A_opt + 0,1) serta ", False, False), ("stall guard", False, True), (" osilasi air. Setelah korelasi dan beda antar-kelas tervalidasi secara statistik (Shapiro–Wilk, Pearson/Spearman, dan ANOVA/Kruskal–Wallis pada p < 0,05), Regresi Polinomial ganda (keluaran %FFA dengan MAE ≤0,05% dan %TPM dengan MAE ≤2,0%) serta ", False, False), ("Decision Tree", False, True), (" (4 kelas) diekspor menjadi C++ statis (<2 KB RAM, <1 ms, luring) pada ESP32 serta tersinkronisasi BLE GATT ke ", False, False), ("MinyCek", True, False), (" (Gambar L5.5).", False, False)],
+        size=9.9, space_after=4,
     )
-    add_fig_end(IMG_L5_MASTER, 13.0, "Gambar L5.5", "Arsitektur End-to-End Sistem (Perangkat Keras 3-in-1, Kalibrasi Lab KAN, Edge-ML ESP32, dan Aplikasi MinyCek)")
+    add_fig_end(IMG_L5_MASTER, 12.6, "Gambar L5.5", "Arsitektur End-to-End Sistem (Perangkat Keras 3-in-1, Validasi 4 Parameter Lab KAN, Edge-ML ESP32, dan Aplikasi MinyCek)")
 
     OUT_LAMP.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT_LAMP))
