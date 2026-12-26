@@ -41,20 +41,29 @@ flowchart LR
 
 ---
 
-## 2. Mengapa Butuh 4 Parameter dari Lab & Mengapa Suhu Kerja Dikunci `30°C–80°C`?
+## 2. Bagaimana 3 Sensor Menghasilkan 4 Indikator Mutu (*Hybrid Soft-Sensor*) & Kenapa Suhu `30°C–80°C`?
 
-> **Posisi Tegas Anak S1 RPL:** Kita **bukan** sedang melakukan riset kimia murni! **Lab Terakreditasi KAN ISO/IEC 17025** adalah **validator eksternal (*ground truth provider*)**. Tugas kita sebagai anak RPL adalah mengambil 4 angka baku mutu resmi dari lab, lalu membuktikan secara statistik dan *machine learning* bahwa sinyal listrik + optik + suhu dari alat kita berkorelasi akurat terhadap 4 angka tersebut.
+> **Posisi Tegas Anak S1 RPL:** Kita **bukan** sekadar membuat alat "3 sensor di 1 batang", melainkan ***Portable Hybrid Soft-Sensor*** yang memetakan 3 sinyal fisis non-destruktif ($\Delta f_{\text{comp}}, A_{\text{opt}}, T_{\text{oil}}, R_{\text{cross}}$) menjadi **profil mutu 4 parameter menyeluruh** (dari minyak baru standar SNI 7709:2019 hingga minyak pakai ulang standar `%TPM`). **Lab Terakreditasi KAN** (**BB Labkesmas Surabaya [eks BBLK] — WA `0811-3081-0060`, Kadar Air Rp115 rb di katalog publik** — dan/atau **BSPJI Surabaya / UPT PSMB-LT Surabaya**) berperan sebagai **validator kimia eksternal (*ground truth*)**.
 
-### A. Alasan Tiap Parameter (4 Parameter Penuh — Anggaran Rp975.000 = 3 Sampel × Rp325.000)
+### A. Pemetaan Jujur Secara Ilmiah: 3 Sensor → 4 Parameter (Tahan Banting Terhadap Reviewer Kimia!)
 
-| No | Parameter Lab | Standar / Ambang | Kenapa Wajib Diuji di Lab? (Versi Bahasa RPL) | Masuk ke Kalibrasi *Edge-ML* Sebagai Apa? |
+| No | Parameter Lab | Standar / Ambang | Mekanisme Fisik dari 3 Sensor | Keluaran *Multi-Output Edge-ML* di `ESP32` |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | **Asam Lemak Bebas (`FFA` / `ALB`)** | SNI 7709:2019: **$\le 0{,}30\%$** | Mengukur kerusakan **hidrolisis** (lemak pecah karena panas + uap air bahan). Ini standar legal utama mutu minyak goreng di Indonesia. | **Label Target Regresi 1 (`y_ffa`)** (`MAE ≤ 0,05% FFA`) + batas kelas `Layak` vs `Jelantah`. |
-| 2 | **Bilangan Peroksida** | SNI 7709:2019: **$\le 10\text{ mek O}_2/\text{kg}$** | Menangkap **kerusakan oksidasi dini** (minyak mulai tengik/teroksidasi meski warna belum gelap pekat dan FFA baru mulai naik). | **Validator zona transisi `Waspada`** (memastikan minyak yang sudah teroksidasi dini tidak keliru masuk kelas `Layak`). |
-| 3 | **Kadar Air** | SNI 7709:2019: **$\le 0{,}10\%$** | Air punya konstanta dielektrik ekstrem ($\varepsilon_r \approx 80$, ~25× lebih tinggi dari minyak!). Kita wajib memastikan 3 sampel jangkar benar-benar **kering** di awal. | **Validasi *baseline* kering (`S1`, `S4`, `S5`)** sebelum eksperimen tetesan air `1–3%` untuk melatih cabang kelas **`Anomali Air`** (+ deteksi *stall* `TLC555`). |
-| 4 | ***Total Polar Materials* (`%TPM`)** | Internasional: **$< 24\%\text{–}25\%$** | Mengukur **total seluruh senyawa polar** hasil degradasi minyak—inilah besaran kimia yang **paling langsung menaikkan konstanta dielektrik ($\varepsilon_r$)** pada Sensor 1 kita! | **Label Target Regresi 2 (`y_tpm`)** (`MAE ≤ 2,0% TPM`, setara akurasi *testo 270*), tampil berdampingan dengan `%FFA` di OLED & `MinyCek`. |
+| 1 | **`%TPM` (*Total Polar Materials*)** | Minyak pakai ulang: **$< 24\%\text{–}25\%$** | Kenaikan total senyawa polar menaikkan konstanta dielektrik $\varepsilon_r$ (`2,8 → 4,67`) pada Sensor 1 koaksial (`Δf_comp`) setelah dikompensasi suhu (`ATC`). | **Regresi Kuantitatif Primer 1:** Estimasi **`%TPM`** (`MAE ≤ 2,0% TPM`, setara *testo 270*). |
+| 2 | **Asam Lemak Bebas (`%FFA` / `ALB`)** | Minyak baru & pakai (SNI): **$\le 0{,}30\%$** | Hidrolisis trigliserida menghasilkan FFA polar yang bergerak searah dengan akumulasi $\Delta f_{\text{comp}}$ & degradasi optik ($A_{\text{opt}}$) pada seri minyak sawit. | **Regresi Kuantitatif Primer 2:** Estimasi **`%FFA`** (`MAE ≤ 0,05% FFA`), berjangkar langsung LHU Lab KAN. |
+| 3 | **Kadar Air** | Minyak baru & lapangan (SNI): **$\le 0{,}10\%$** | Air punya $\varepsilon_r \approx 80$ (~25× minyak) dan konduktivitas tinggi → memicu lonjakan $\Delta f_{\text{comp}}$ ekstrem atau *stall* osilasi `TLC555CP`. | **Deteksi Ambang Fisik (Status):** `AMAN (<=0,1%)` vs **`ANOMALI AIR`** (jujur tidak mengklaim akurasi oven gravimetri `0,01%`). |
+| 4 | **Bilangan Peroksida (`PV`)** | Oksidasi awal (SNI): **$\le 10\text{ mek O}_2/\text{kg}$** | **WAJIB PAHAM:** Kurva peroksida bersifat **non-monotonik** (naik tajam di gorengan awal `1–4×`, lalu **turun lagi** di suhu tinggi karena terurai jadi aldehida!). Karena itu tidak boleh diklaim regresi linear tunggal, melainkan dipetakan fusi `Δf_comp + A_opt + R_cross` tervalidasi LHU lab! | **Klasifikasi Zona Oksidasi:** `RENDAH (PV OK)` / **`WASPADA DINI`** / **`TINGGI`** (100% aman dari serangan reviewer kimia/pangan!). |
 
-*(Klausul Cadangan Realistis di Proposal: Apabila uji kromatografi kolom ISO 8420 `%TPM` di salah satu balai Surabaya — BSPJI / BB Labkesmas / Sucofindo — belum tersedia dalam pagu Rp1.000.000, maka 3 parameter SNI 7709:2019 tetap dari LHU resmi Lab KAN dan `%TPM` divalidasi paralel memakai alat ukur TPM standar terkalibrasi di lab pangan).*
+*(Klausul Cadangan Realistis: Katalog publik BB Labkesmas Surabaya saat ini baru mencantumkan Kadar Air Rp115 rb/uji, sehingga Daffa mengonfirmasi langsung jalur mahasiswa S1 ke BB Labkesmas [WA `0811-3081-0060`], BSPJI Surabaya, dan UPT PSMB-LT Surabaya; bila uji kromatografi `%TPM` melebihi pagu Rp1 juta di satu balai, `%TPM` divalidasi paralel memakai alat ukur TPM standar terkalibrasi).*
+
+### A2. Mekanisme Tampilan Layar `OLED 0,96"` + 3 LED Fisik + Buzzer (Instan di Dapur UMKM)
+- **Halaman 1 OLED (Ringkasan — Default 3 detik):** Baris 1 `MINYCEK  54.2°C` + ikon BLE · Baris 2 Font Besar **`LAYAK` / `WASPADA` / `JELANTAH` / `ANOMALI AIR` / `TUNGGU <80°C`** · Baris 3 `FFA: 0.14% | TPM: 14%`.
+- **Halaman 2 OLED (Detail 4 Parameter — otomatis 3 dtk / tekan tombol):** `FFA : 0.14% (SNI<=0.3)` · `TPM : 14.2% (<24%)` · `AIR : AMAN (<=0.1%)` · `OKS : RENDAH (PV OK)`.
+- **3 LED Fisik + Buzzer (`GPIO 16–19`):**
+  - 🟢 **Hijau + 1× beep pendek:** `LAYAK` (termasuk bumbu gelap sehat).
+  - 🟡 **Kuning + 2× beep pendek:** `WASPADA` (zona oksidasi dini → jadwalkan ganti minyak).
+  - 🔴 **Merah + 3× beep panjang:** `JELANTAH` (melewati ambang SNI & `%TPM` → setor BSIS di `MinyCek`).
+  - 🔴🟡 **Merah+Kuning Kedip Cepat + beep putus-putus:** `ANOMALI AIR` atau *Thermal Guard* (`<30°C` / `>80°C`).
 
 ### B. Kenapa Suhu Kerja Dikunci `30°C–80°C` (dan Kalibrasi di `35, 45, 55, 65, 75°C`)?
 - **Batas bawah `30°C` (di atas `20°C`):** Minyak goreng sawit Indonesia mulai berkabut/membeku parsial (*cloud point*) di sekitar **`20°C–24°C`**. Jika terlalu dingin, fraksi padat stearin bisa menempel di dinding celah koaksial `2 mm` dan mengacaukan bacaan optik/dielektrik. Mengunci minimal **`30°C`** menjamin minyak **100% cair dan homogen** mengalir lancar lewat 6 lubang `Ø4 mm`.
@@ -255,4 +264,7 @@ Jangan pernah berpura-pura menguasai mekanisme reaksi kimia organik! Gunakan pol
 
 3. **Juri:** *"Kenapa batas suhu kerjanya `30°C–80°C`, bukan dari `20°C` atau langsung `180°C`?"*
    > **Jawaban Cerdas:** *"Minyak sawit Indonesia mulai berkabut/membeku parsial di `20°C–24°C`, jadi batas bawah `30°C` menjamin minyak 100% cair mengalir bebas lewat 6 lubang `Ø4 mm` batang `SS316`. Batas atas `80°C` memberi margin aman di bawah batas epoksi bening `120°C`, dan di lapangan UMKM tetap praktis: cukup ukur pagi saat *pre-heating* atau ambil 1 sendok sayur didiamkan 2–3 menit."*
+
+4. **Juri:** *"Emang 3 sensor dielektrik-optik-suhu bisa ngukur angka Bilangan Peroksida dan Kadar Air persis seperti titrasi/oven lab?"*
+   > **Jawaban Cerdas:** *"Justru itu yang kami jaga ketat secara ilmiah, Pak/Bu! Kami memakai arsitektur **Hybrid Soft-Sensor**: `%TPM` dan `%FFA` diestimasi secara kuantitatif lewat regresi polinomial karena trennya searah dengan kenaikan polaritas, sedangkan **Kadar Air** dibaca sebagai deteksi ambang anomali (memanfaatkan lonjakan ekstrem $\varepsilon_r \approx 80$ & *stall guard* air) dan **Bilangan Peroksida**—karena sifat kimianya non-monotonik (naik di oksidasi awal lalu terurai di suhu tinggi)—kami sajikan sebagai **Zona Risiko Oksidasi** tervalidasi LHU lab, bukan mengklaim akurasi titrasi iodometri."*
 

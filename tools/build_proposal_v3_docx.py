@@ -521,10 +521,11 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
             (" (Testo SE & Co. KGaA, 2024), sedangkan prototipe sensor warna tunggal TCS3200 (Dendi, Sugiarto dan Wiharso, 2024) bias bumbu gelap serta air. Mendukung ", False, False),
             ("Tema 2: Kesehatan dan Gizi Masyarakat", True, False),
             (", program PKM-KC ini mengembangkan ", False, False), ("MINYCEK", True, False),
-            (", prototipe perangkat portabel celup 3-in-1 ekonomis (±Rp650.000/unit) berbasis fusi dielektrik–optik–suhu dan ", False, False),
-            ("Edge Machine Learning", False, True),
-            (" luring ESP32 terintegrasi aplikasi ", False, False), ("MinyCek", True, False),
-            (" sebagai perangkat skrining cepat lapangan (", False, False), ("rapid screening", False, True), ("), bukan pengganti uji sertifikasi lab pangan.", False, False),
+            (", ", False, False), ("portable hybrid soft-sensor", False, True),
+            (" 3-in-1 ekonomis (±Rp650.000/unit) berbasis fusi dielektrik–optik–suhu dan ", False, False),
+            ("Multi-Output Edge Machine Learning", False, True),
+            (" luring ESP32 untuk skrining profil mutu 4 parameter utuh dari minyak baru (SNI) hingga jelantah (%TPM), terintegrasi aplikasi ", False, False), ("MinyCek", True, False),
+            (" sebagai perangkat skrining cepat (", False, False), ("rapid screening", False, True), ("), bukan pengganti uji sertifikasi lab pangan.", False, False),
         ],
         size=12, space_after=2,
     )
@@ -586,9 +587,9 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
         doc, p_bab3,
         ["Parameter", "Minyak Baru (SNI)", "Ambang Rusak / Anomali", "Kanal Sensor & Peran dalam Sistem"],
         [
-            ["FFA / ALB (SNI 7709)", "≤ 0,30%", "> 0,30%", "Validasi hidrolisis Lab KAN (jangkar regresi %FFA)"],
-            ["Peroksida & Kadar Air", "≤ 10 mek/kg; Air ≤ 0,1%", "> 10 mek/kg; Air > 0,1%", "Validasi oksidasi dini (Waspada) & baseline air (ε\u1d63 ≈ 80)"],
-            ["%TPM & Dielektrik (ε\u1d63)", "< 24%; ε\u1d63 2,8–3,2", "≥ 24–25%; ε\u1d63 > 3,5–4,67", "Elektroda SS316–PTFE + TLC555 → jangkar regresi %TPM"],
+            ["FFA / ALB (SNI 7709)", "≤ 0,30%", "> 0,30%", "Regresi kuantitatif Edge-ML (%FFA) berjangkar Lab KAN"],
+            ["Peroksida & Kadar Air", "≤ 10 mek/kg; Air ≤ 0,1%", "> 10 mek/kg; Air > 0,1%", "Zona oksidasi dini (PV non-monotonik) & deteksi ambang air (ε\u1d63≈80)"],
+            ["%TPM & Dielektrik (ε\u1d63)", "< 24%; ε\u1d63 2,8–3,2", "≥ 24–25%; ε\u1d63 > 3,5–4,67", "Elektroda SS316–PTFE + TLC555 → regresi kuantitatif %TPM"],
             ["Transmitansi Optik", "Jernih (tinggi)", "Keruh/gelap (bumbu/polimer)", "LED–fotodioda 5 mm (koreksi silang bias bumbu)"],
             ["Suhu Minyak (T_oil)", "30°C–80°C (kerja)", "< 30°C atau > 80°C", "DS18B20 (ATC & thermal guard > titik beku sawit)"],
         ],
@@ -616,7 +617,7 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
             ["Patil et al. (2023)", "Impedansi + ML (lab)", "R² = 0,93–0,97 (6 minyak)", "Instrumen lab mahal; belum edge & non-UMKM"],
             ["Dendi et al. (2024)", "Warna TCS3200 + Fuzzy", "Klasifikasi warna murah", "Bias berat bumbu gelap; tak deteksi air/TPM"],
             ["testo 270 (Testo, 2024)", "Kapasitif + PTC", "Standar (±2,0% TPM)", "Rp16–19 juta; stand-alone tanpa app/BSIS"],
-            [[("Usulan + MinyCek", True, False)], [("Fusi 3-in-1 + Edge-ML C++ ESP32 + BLE/Wi-Fi", True, False)], [("4 kelas <10 dtk; ±Rp650 rb", True, False)], [("Tahan bumbu & air, validasi 4 param Lab KAN, + App", True, False)]],
+            [[("Usulan + MinyCek", True, False)], [("Hybrid Soft-Sensor 3-in-1 + Edge-ML ESP32", True, False)], [("4 param & 4 kelas <10 dtk; ±Rp650 rb", True, False)], [("Minyak baru s.d. jelantah, tahan bumbu/air, + App", True, False)]],
         ],
         [3.0, 3.2, 3.0, 4.8], font_size=8.2, pad_v=17,
     )
@@ -651,12 +652,12 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
     )
     add_rich_paragraph_before(
         p_bab4,
-        [("2. Pipeline Edge-ML Luring (ESP32, <10 dtk): ", True, False), ("(i) ", False, False), ("Trimmed moving average", False, True), (" 20 sampel; (ii) ", False, False), ("Thermal guard", False, True), (" 30°C–80°C; (iii) 4 fitur (Δf_comp(T_oil), A_opt bebas cahaya lingkungan, T_oil, dan R_cross = Δf_comp / (A_opt + ε) pemisah bumbu gelap sehat vs jelantah); (iv) Dual-model C++ statis: Regresi Polinomial ganda (keluaran %FFA berjangkar SNI 7709:2019 dan %TPM berjangkar polaritas dielektrik) + ", False, False), ("Decision Tree", False, True), (" 4 kelas; dan (v) ", False, False), ("Ring buffer", False, True), (" 200 log NVS/SPIFFS.", False, False)],
+        [("2. Pipeline Multi-Output Edge-ML & Tampilan OLED/LED (ESP32, <10 dtk): ", True, False), ("(i) ", False, False), ("Trimmed moving average", False, True), (" 20 sampel; (ii) ", False, False), ("Thermal guard", False, True), (" 30°C–80°C; (iii) 4 fitur (Δf_comp(T_oil), A_opt bebas cahaya lingkungan, T_oil, dan R_cross = Δf_comp / (A_opt + ε)); (iv) ", False, False), ("Hybrid Soft-Sensor", False, True), (" C++ statis: Regresi Polinomial ganda (%FFA SNI & %TPM polar) + ", False, False), ("Decision Tree", False, True), (" 4 kelas sekaligus memetakan status Kadar Air (Normal vs Anomali Air ε\u1d63≈80) dan Zona Oksidasi/Peroksida (Rendah/Waspada Dini/Tinggi); (v) Layar OLED 2 halaman (H1: suhu, status, %FFA, %TPM; H2: 4 parameter) + 3 LED (Hijau/Kuning/Merah) + ", False, False), ("buzzer", False, True), (" & 200 log NVS.", False, False)],
         size=12, space_after=1.5,
     )
     add_rich_paragraph_before(
         p_bab4,
-        [("3. BLE/Wi-Fi & Aplikasi Pendamping MinyCek (Gambar 7): ", True, False), ("Kirim JSON ({id, ffa, tpm, cls, temp, opt}) via BLE GATT (", False, False), ("fallback", False, True), (" Wi-Fi lokal) ke PWA ", False, False), ("offline-first", False, True), (" ", False, False), ("MinyCek", True, False), (" (tanpa biaya server) berisi 4 modul: dasbor non-teknis, tren 7 hari, direktori setor BSIS/UCollect/TUKR Surabaya, dan edukasi SNI/KAN.", False, False)],
+        [("3. BLE/Wi-Fi & Aplikasi Pendamping MinyCek (Gambar 7): ", True, False), ("Kirim JSON ({id, ffa, tpm, air, oks, cls, temp}) via BLE GATT (", False, False), ("fallback", False, True), (" Wi-Fi lokal) ke PWA ", False, False), ("offline-first", False, True), (" ", False, False), ("MinyCek", True, False), (" (tanpa biaya server) berisi 4 modul: dasbor 4 parameter non-teknis, tren 7 hari, direktori setor BSIS/UCollect/TUKR Surabaya, dan edukasi SNI/KAN.", False, False)],
         size=12, space_after=1.5,
     )
     insert_picture_before(
@@ -668,12 +669,11 @@ def build_v3_inti(toc_override: dict | None = None) -> None:
     add_rich_paragraph_before(
         p_bab4,
         [
-            ("Pengujian kimia diserahkan kepada validator eksternal ", False, False), ("Lab Terakreditasi KAN ISO/IEC 17025 (BSPJI / BB Labkesmas / PT Sucofindo Surabaya)", True, False),
-            (" untuk 4 parameter pada 3 sampel jangkar (S1 baru 0×, S4 bumbu gelap 2×, S5 jelantah >8×): ", False, False),
-            ("FFA", True, False), (" (hidrolisis, jangkar regresi %FFA), ", False, False),
-            ("Bilangan Peroksida", True, False), (" (oksidasi dini penentu zona Waspada), ", False, False),
-            ("Kadar Air", True, False), (" (", False, False), ("baseline", False, True), (" kering pemisah Anomali Air), dan ", False, False),
-            ("%TPM", True, False), (" (senyawa polar jangkar regresi dielektrik; bila uji kromatografi %TPM melebihi pagu di salah satu balai, %TPM divalidasi paralel memakai alat ukur TPM standar terkalibrasi). Pencampuran gravimetrik (fraksi massa) S1:S5 (5 rasio) × 5 suhu (35–75°C) × 5 ulangan + S4 + kontrol air 1–3% + sampel UMKM membentuk 170 titik data, diuji pada ", False, False),
+            ("Pengujian kimia diserahkan ke validator eksternal ", False, False), ("BB Labkesmas Surabaya (eks BBLK) dan/atau BSPJI / UPT PSMB-LT Surabaya (KAN ISO/IEC 17025)", True, False),
+            (" pada 3 sampel jangkar (S1 baru 0×, S4 bumbu gelap 2×, S5 jelantah >8×) untuk 4 parameter mutu utuh: ", False, False),
+            ("FFA", True, False), (" & ", False, False), ("%TPM", True, False), (" (jangkar regresi kuantitatif; bila kromatografi %TPM melebihi pagu di satu balai, %TPM divalidasi paralel memakai alat ukur TPM standar terkalibrasi), ", False, False),
+            ("Bilangan Peroksida", True, False), (" (validasi zona oksidasi dini karena sifat peroksida non-monotonik pada pemanasan lanjut), dan ", False, False),
+            ("Kadar Air", True, False), (" (", False, False), ("baseline", False, True), (" kering pemisah Anomali Air). Pencampuran gravimetrik S1:S5 (5 rasio) × 5 suhu (35–75°C) × 5 ulangan + S4 + kontrol air 1–3% + sampel UMKM membentuk 170 data, diuji pada ", False, False),
             ("Python (scipy.stats)", True, False),
             (": ", False, False), ("Shapiro–Wilk", False, True), (", ", False, False),
             ("Pearson (r) / Spearman (ρ) & regresi (R², p < 0,05)", True, False),
@@ -866,7 +866,7 @@ def build_lampiran_teknis() -> None:
         ["", "Kertas HVS A4 (2 rim) & alat tulis kantor (spidol permanen anti-minyak, label tahan panas, buku log uji)", "2 paket", "105.000", "210.000"],
         ["", [("SUB TOTAL 1", True, False)], "", "", [("4.560.000", True, False)]],
         [[("2", True, False)], [("Belanja Sewa dan Jasa (maks. 15%)", True, False)], "", "", ""],
-        ["", "Uji Laboratorium Terakreditasi KAN (BSPJI / BB Labkesmas / PT Sucofindo Surabaya — 4 parameter: FFA, Bilangan Peroksida, Kadar Air, & %TPM; acuan SNI 7709:2019 & PP No. 54/2021; maks. Rp1.000.000)", "3 sampel", "325.000", "975.000"],
+        ["", "Uji Laboratorium Terakreditasi KAN (BB Labkesmas Surabaya [eks BBLK] dan/atau BSPJI / UPT PSMB-LT Surabaya — 4 parameter: FFA, Bilangan Peroksida, Kadar Air, & %TPM; maks. Rp1.000.000)", "3 sampel", "325.000", "975.000"],
         ["", "Jasa bengkel bubut presisi pipa Stainless Steel 316, as inti, & cincin penyekat PTFE", "3 set", "55.000", "165.000"],
         ["", "Jasa fabrikasi papan PCB lokal (pengondisi sinyal TLC555CP & konektor sensor)", "1 batch", "60.000", "60.000"],
         ["", [("SUB TOTAL 2", True, False)], "", "", [("1.200.000", True, False)]],
@@ -968,8 +968,8 @@ def build_lampiran_teknis() -> None:
          "ESP32 DevKitC dual-core 240 MHz, Flash 4 MB, Hardware PCNT, ADC1 12-bit, memori NVS/SPIFFS, serta radio BLE 4.2 & Wi-Fi 2,4 GHz.",
          "Otak komputasi: mencacah frekuensi, menjalankan Edge-ML C++ luring (<1 ms) menghasilkan %FFA, %TPM, & 4 kelas, simpan 200 log, serta kirim BLE ke MinyCek."],
         [[("Antarmuka & Indikator Lokal", True, False)],
-         "Layar OLED 0,96\" I2C (128×64 piksel), 3 LED status (Hijau/Kuning/Merah), active buzzer 3,3 V, dan tombol pemicu ukur.",
-         "Menampilkan instan estimasi %FFA, %TPM, suhu minyak, peringatan suhu, dan 4 status kelayakan langsung di dapur UMKM tanpa wajib membuka ponsel."],
+         "Layar OLED 0,96\" I2C (2 halaman otomatis 3 dtk/tombol), 3 LED status (Hijau/Kuning/Merah), active buzzer 3,3 V, & tombol ukur.",
+         "H1 OLED: suhu, status, %FFA, %TPM; H2: 4 param (FFA, TPM, status Air, Zona Oksidasi/PV). 3 LED+buzzer: Hijau (1× beep), Kuning (2×), Merah (3×), Kedip (Air/Termal)."],
         [[("Modul Daya Stabil 5,0 V", True, False)],
          "Baterai Li-Ion 18650 (3,7 V, 2600 mAh), charger TP4056 USB-C 3-IC, dan step-up boost converter MT3608 (terkalibrasi 5,0 V) ke pin VIN.",
          "Menjamin suplai 5,0 V stabil bagi regulator LDO ESP32 sehingga sistem bebas brownout/reset saat radio BLE/Wi-Fi aktif meski baterai menurun."],
@@ -997,18 +997,18 @@ def build_lampiran_teknis() -> None:
     add_fig_end(IMG_L5_BUBUT, 13.6, "Gambar L5.4", "Gambar Kerja Pemesinan Presisi Pipa Stainless Steel 316, As Inti, dan Cincin Penyekat PTFE", page_break=True)
 
     # 5.4 Arsitektur Kalibrasi Lab KAN dan Pipeline Edge Machine Learning
-    add_rich_paragraph_end(doc, [("5.4 Validasi Eksternal Laboratorium KAN (4 Parameter) dan Pipeline Edge Machine Learning", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=11, space_before=0, space_after=2, keep_with_next=True, page_break_before=True)
+    add_rich_paragraph_end(doc, [("5.4 Validasi Eksternal Laboratorium KAN (4 Parameter) dan Pipeline Hybrid Soft-Sensor Edge-ML", True, False)], align=WD_ALIGN_PARAGRAPH.LEFT, size=11, space_before=0, space_after=2, keep_with_next=True, page_break_before=True)
     add_rich_paragraph_end(
         doc,
-        [("Validasi ", False, False), ("ground truth", False, True), (" kimia diserahkan kepada validator eksternal terakreditasi KAN ISO/IEC 17025 (BSPJI / BB Labkesmas / PT Sucofindo Surabaya) memanfaatkan tiga sampel jangkar berpasangan (", False, False), ("twin-bottle", False, True), ("): S1 (sawit SNI baru 0×), S4 (2× goreng ayam bumbu gelap sebagai ", False, False), ("edge case", False, True), ("), dan S5 (jelantah >8×). Botol B diuji untuk 4 parameter kunci: (1) ", False, False), ("FFA", True, False), (" (SNI ≤0,30%, jangkar regresi hidrolisis); (2) ", False, False), ("Bilangan Peroksida", True, False), (" (SNI ≤10 mek O\u2082/kg, penentu zona oksidasi dini Waspada); (3) ", False, False), ("Kadar Air", True, False), (" (SNI ≤0,10%, validasi ", False, False), ("baseline", False, True), (" kering pemisah Anomali Air ε\u1d63 ≈ 80); dan (4) ", False, False), ("%TPM", True, False), (" (<24%, jangkar fisik kenaikan dielektrik polar; apabila uji kromatografi %TPM belum tersedia dalam pagu Rp1.000.000 di salah satu balai, %TPM divalidasi paralel memakai alat ukur TPM standar terkalibrasi). Botol A beserta pencampuran gravimetrik (fraksi massa) S1:S5 (5 rasio) pada 5 suhu aman (35°C–75°C di dalam ", False, False), ("thermal guard", False, True), (" 30°C–80°C), S4, kontrol air 1%–3%, dan sampel UMKM diukur memakai prototipe hingga terbentuk 170 baris dataset kalibrasi.", False, False)],
-        size=9.9, space_after=3,
+        [("Validasi ", False, False), ("ground truth", False, True), (" kimia diserahkan kepada validator eksternal terakreditasi KAN ISO/IEC 17025 (", False, False), ("BB Labkesmas Surabaya [eks BBLK] dan/atau BSPJI / UPT PSMB-LT Surabaya", True, False), (") memanfaatkan 3 sampel jangkar berpasangan (", False, False), ("twin-bottle", False, True), ("): S1 (sawit baru 0×), S4 (2× goreng bumbu gelap, ", False, False), ("edge case", False, True), ("), dan S5 (jelantah >8×). Botol B diuji untuk 4 parameter mutu utuh (minyak baru SNI s.d. jelantah): (1) ", False, False), ("FFA", True, False), (" (SNI ≤0,30%, jangkar regresi kuantitatif %FFA); (2) ", False, False), ("%TPM", True, False), (" (<24%, jangkar regresi dielektrik polar; bila kromatografi %TPM melebihi pagu Rp1 juta di satu balai, %TPM divalidasi paralel memakai alat ukur TPM standar terkalibrasi); (3) ", False, False), ("Kadar Air", True, False), (" (SNI ≤0,10%, ", False, False), ("baseline", False, True), (" kering untuk deteksi ambang Anomali Air ε\u1d63 ≈ 80); dan (4) ", False, False), ("Bilangan Peroksida", True, False), (" (SNI ≤10 mek O\u2082/kg, validasi zona oksidasi dini karena kurva peroksida bersifat non-monotonik pada pemanasan lanjut). Botol A + pencampuran gravimetrik S1:S5 (5 rasio) × 5 suhu (35–75°C dalam ", False, False), ("thermal guard", False, True), (" 30–80°C) + S4 + kontrol air 1–3% + sampel UMKM membentuk 170 baris dataset kalibrasi.", False, False)],
+        size=9.7, space_after=2.5,
     )
     add_rich_paragraph_end(
         doc,
-        [("Pada tahap pemodelan Python (", False, False), ("scipy.stats", False, True), (" dan ", False, False), ("scikit-learn", False, True), ("), sinyal mentah dari 3 sensor diolah menjadi: (1) Kompensasi Suhu Otomatis (ATC) Δf_comp = f_ref(T_oil) − f_raw yang sekaligus mengompensasi parasitik RG174; (2) Atenuasi optik bebas cahaya lingkungan A_opt = −ln(max(V_ON − V_OFF, 10) / V_ref); dan (3) Rasio koreksi silang R_cross = Δf_comp / (A_opt + 0,1) serta ", False, False), ("stall guard", False, True), (" osilasi air. Setelah korelasi dan beda antar-kelas tervalidasi secara statistik (Shapiro–Wilk, Pearson/Spearman, dan ANOVA/Kruskal–Wallis pada p < 0,05), Regresi Polinomial ganda (keluaran %FFA dengan MAE ≤0,05% dan %TPM dengan MAE ≤2,0%) serta ", False, False), ("Decision Tree", False, True), (" (4 kelas) diekspor menjadi C++ statis (<2 KB RAM, <1 ms, luring) pada ESP32 serta tersinkronisasi BLE GATT ke ", False, False), ("MinyCek", True, False), (" (Gambar L5.5).", False, False)],
-        size=9.9, space_after=4,
+        [("Pada pemodelan Python (", False, False), ("scipy.stats", False, True), (" & ", False, False), ("scikit-learn", False, True), ("), 3 sinyal fisik diubah menjadi 4 fitur (Δf_comp = f_ref(T_oil) − f_raw, A_opt = −ln(max(V_ON − V_OFF, 10) / V_ref), T_oil, dan R_cross = Δf_comp / (A_opt + 0,1) + ", False, False), ("stall guard", False, True), (" air). Setelah tervalidasi statistik (Shapiro–Wilk, Pearson/Spearman, ANOVA/Kruskal–Wallis pada p < 0,05), arsitektur ", False, False), ("Multi-Output Hybrid Soft-Sensor", True, False), (" (Regresi Polinomial ganda %FFA [MAE ≤0,05%] & %TPM [MAE ≤2,0%] + ", False, False), ("Decision Tree", False, True), (" 4 kelas sekaligus keluaran status Air & Zona Oksidasi/PV) diekspor ke C++ statis (<2 KB RAM, <1 ms, luring) pada ESP32, tampil pada OLED 2 halaman + 3 LED/buzzer, dan tersinkronisasi BLE GATT ke ", False, False), ("MinyCek", True, False), (" (Gambar L5.5).", False, False)],
+        size=9.7, space_after=3.5,
     )
-    add_fig_end(IMG_L5_MASTER, 12.6, "Gambar L5.5", "Arsitektur End-to-End Sistem (Perangkat Keras 3-in-1, Validasi 4 Parameter Lab KAN, Edge-ML ESP32, dan Aplikasi MinyCek)")
+    add_fig_end(IMG_L5_MASTER, 12.2, "Gambar L5.5", "Arsitektur End-to-End Hybrid Soft-Sensor 4-Parameter (Hardware 3-in-1, Validasi Lab KAN, Edge-ML ESP32, & MinyCek)")
 
     OUT_LAMP.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT_LAMP))
